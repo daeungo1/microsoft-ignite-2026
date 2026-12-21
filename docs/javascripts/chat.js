@@ -51,11 +51,17 @@
 
   // The relay URL comes from agent.json, written at deploy time from the repository variable
   // AGENT_RELAY_URL (not committed). Without it, sign-in reports that login isn't set up.
-  var relayReq = null;
+  var configReq = null;
+  var hostedAgent = null;
+  var configReady = false;
+  function agentConfig() {
+    configReq = configReq || fetch(SITE_ROOT + "agent.json").then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (c) { return c || {}; }, function () { return {}; });
+    return configReq;
+  }
+
   function relay() {
-    relayReq = relayReq || fetch(SITE_ROOT + "agent.json").then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (c) { return (c && c.relay) || ""; }, function () { return ""; });
-    return relayReq;
+    return agentConfig().then(function (c) { return c.relay || ""; });
   }
 
   // GitHub App tokens expire (8h); refresh a few minutes early through the relay.
@@ -100,7 +106,7 @@
     el("span", { "aria-hidden": "true", text: "💬" }), el("span", { text: "노트에 물어보기" })
   ]);
   var userBox = el("div", { class: "icn-chat__user" });
-  var newBtn = el("button", { class: "icn-chat__icon", type: "button", title: "새 대화", "aria-label": "새 대화", text: "↺", onclick: function () { resetChat(); } });
+  var newBtn = el("button", { class: "icn-chat__icon", type: "button", title: "새 대화", "aria-label": "새 대화", text: "↺", onclick: function () { if (hostedAgent) hostedAgent.reset(); else resetChat(); } });
   var closeBtn = el("button", { class: "icn-chat__icon", type: "button", title: "닫기", "aria-label": "닫기", text: "✕", onclick: function () { toggle(false); } });
   var body = el("div", { class: "icn-chat__body", "aria-live": "polite" });
   var guideHost = el("section", { class: "icn-chat-guide", "aria-label": "세션 읽기 가이드", hidden: "" });
@@ -167,11 +173,28 @@
     if (show) {
       loadGuide();
       render();
-      if (focus !== false) setTimeout(function () { (token() ? input : body.querySelector("button, a") || closeBtn).focus(); }, 0);
+      if (focus !== false) setTimeout(function () {
+        if (hostedAgent) hostedAgent.focus();
+        else (token() ? input : body.querySelector("button, a") || closeBtn).focus();
+      }, 0);
     }
   }
 
   function render() {
+    closeBtn.hidden = inline;
+    if (!configReady) {
+      foot.hidden = newBtn.hidden = true;
+      body.replaceChildren(el("p", { class: "icn-chat__status", text: "노트 Agent를 불러오는 중…" }));
+      return;
+    }
+    if (hostedAgent) {
+      foot.hidden = guideHost.hidden = true;
+      newBtn.hidden = false;
+      panel.classList.remove("icn-chat--empty");
+      userBox.textContent = "GenUI";
+      hostedAgent.mount();
+      return;
+    }
     var t = token();
     foot.hidden = !t;
     newBtn.hidden = !t;
@@ -536,6 +559,7 @@
   }
 
   function loadGuide() {
+    if (hostedAgent) return;
     var page = guidePage;
     if (!page || page.request) return;
     page.request = loadKnowledge().then(function (k) {
@@ -564,6 +588,7 @@
   }
 
   function renderGuide() {
+    if (hostedAgent) return;
     var page = guidePage;
     var guide = page && page.guide;
     guideHost.textContent = "";
@@ -852,7 +877,8 @@
           // The transition runs this a frame later; the page may have been swapped out by then.
           if (!stage.isConnected) return;
           applyHomeMode(o[0], stage, true);
-          if (o[0] === "chat" && token()) input.focus();
+          if (o[0] === "chat" && hostedAgent) hostedAgent.focus();
+          else if (o[0] === "chat" && token()) input.focus();
         };
         // Cross-fade the two views where the browser can; otherwise switch at once.
         var animated = inline !== (o[0] === "chat") && document.startViewTransition &&
@@ -915,12 +941,22 @@
   // sending it is the reader's call, since the answer spends their Copilot requests.
   window.IgniteChat = { ask: function (text) {
     toggle(true);
-    guideDraft = null;
-    input.value = text;
-    if (token()) setTimeout(function () { input.focus(); }, 0);
+    agentConfig().then(function () {
+      if (hostedAgent) { hostedAgent.ask(text); return; }
+      guideDraft = null;
+      input.value = text;
+      if (token()) input.focus();
+    });
   } };
   document.dispatchEvent(new CustomEvent("icn:chatready"));   // site.js may have rendered before this script ran
 
+  agentConfig().then(function (config) {
+    if (window.IgniteGenui && Array.isArray(config.genui && config.genui.models) && config.genui.models.length) {
+      hostedAgent = window.IgniteGenui.create(config.genui, body, SITE_ROOT);
+    }
+    configReady = true;
+    if (!panel.hidden) render();
+  });
   document.body.appendChild(fab);
   document.body.appendChild(panel);
   captureGuidePage();

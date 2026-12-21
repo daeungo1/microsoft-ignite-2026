@@ -4,13 +4,13 @@
 
 모든 노트는 해당 세션의 영상·트랜스크립트·슬라이드로 추적 가능한 내용만 담습니다. 인용할 때는 노트 URL 을 함께 쓰고, 노트가 없는 세션은 카탈로그 정보(제목·발표자·세션 페이지)만 쓰세요. 카탈로그 초록은 세션에서 다룰 예정이라고 소개된 내용이지 발표 내용이 아닙니다.
 
-사이트 지도: https://caldova-kr.github.io/microsoft-ignite-2026/llms.txt
+사이트 지도: https://daeungo1.github.io/microsoft-ignite-2026/llms.txt
 
 ---
 
 # [BRK243] How much should you own? Choosing the right agent architecture
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK243-how-much-should-you-own-choosing-right-agent/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK243-how-much-should-you-own-choosing-right-agent/
 - Session: BRK243 · Breakout · Glenn Condron, Amanda Foster, Lakshmi Ramakrishnan, Jeffrey Quesnelle · https://ignite.microsoft.com/en-US/sessions/BRK243
 - Status: done · Sources: catalog, video, slides · Updated: 2026-11-30
 
@@ -70,14 +70,14 @@ Daily Briefing은 **본인 전용**으로 Teams에 게시했고, 조직 전체�
 
 ## Related sessions
 
-- [BRK253: Operate AI at enterprise scale with Microsoft Foundry](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry/)
+- [BRK253: Operate AI at enterprise scale with Microsoft Foundry](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry/)
 - [BRK244: Voice agents in Microsoft Foundry: Prototype to production in 45 mins](https://ignite.microsoft.com/en-US/sessions/BRK244)
 
 ---
 
 # [BRK244] Voice agents in Microsoft Foundry: Prototype to production in 45 mins
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK244-voice-agents-microsoft-foundry-prototype-production-45-mins/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK244-voice-agents-microsoft-foundry-prototype-production-45-mins/
 - Session: BRK244 · Breakout · Yiwen Rong, Archer Zhao, Marvin Hsu, Matt Landis · https://ignite.microsoft.com/en-US/sessions/BRK244
 - Status: done · Sources: catalog, video, slides · Updated: 2026-11-30
 
@@ -147,14 +147,14 @@ Foundry 포털의 **Channels**에서 전화번호, Teams·Microsoft 365, 웹 앱
 
 ## Related sessions
 
-- [BRK243: How much should you own? Choosing the right agent architecture](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK243-how-much-should-you-own-choosing-right-agent/)
-- [BRK249: From traces to better agents: The Foundry improvement loop](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/)
+- [BRK243: How much should you own? Choosing the right agent architecture](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK243-how-much-should-you-own-choosing-right-agent/)
+- [BRK249: From traces to better agents: The Foundry improvement loop](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/)
 
 ---
 
 # [BRK245] Trusted agents need Document Intelligence & Content Understanding
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK245-trusted-agents-need-document-intelligence-content-understanding/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK245-trusted-agents-need-document-intelligence-content-understanding/
 - Session: BRK245 · Breakout · Chu Lahlou, Krishna Doss Mohan, Aman Dhesi · https://ignite.microsoft.com/en-US/sessions/BRK245
 - Status: done · Sources: catalog, video, slides · Updated: 2026-11-30
 
@@ -234,7 +234,7 @@ Foundry 포털의 **Channels**에서 전화번호, Teams·Microsoft 365, 웹 앱
 
 # [BRK247] Token economics: Get more from your production AI budget
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK247-token-economics-get-more-from-production-ai-budget/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK247-token-economics-get-more-from-production-ai-budget/
 - Session: BRK247 · Breakout · Chris Hoder, Kosti Vasilakakis, SukYeon Jung, Alex Tyrrell · https://ignite.microsoft.com/en-US/sessions/BRK247
 - Status: done · Sources: catalog, video, slides · Updated: 2026-11-30
 
@@ -313,14 +313,14 @@ Enhans의 자체 제품 AgentOS는 기업 데이터와 업무 규칙을 온톨�
 
 ## Related sessions
 
-- [BRK249: From traces to better agents: The Foundry improvement loop](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/)
-- [BRK253: Operate AI at enterprise scale with Microsoft Foundry](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry/)
+- [BRK249: From traces to better agents: The Foundry improvement loop](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/)
+- [BRK253: Operate AI at enterprise scale with Microsoft Foundry](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry/)
 
 ---
 
 # [BRK249] From traces to better agents: The Foundry improvement loop
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/
 - Session: BRK249 · Breakout · Avinav Jami, Charles Kim, Takashi Okamoto, Yuji Shono · https://ignite.microsoft.com/en-US/sessions/BRK249
 - Status: done · Sources: catalog, video, slides · Updated: 2026-11-30
 
@@ -434,7 +434,7 @@ Charles Kim이 던진 질문은 R&D 프로그램의 현황을 알려 달라는 �
 
 # [BRK251] Agents in production: Observe, evaluate, and optimize with Foundry
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK251-agents-production-observe-evaluate-optimize-foundry/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK251-agents-production-observe-evaluate-optimize-foundry/
 - Session: BRK251 · Breakout · Han Che, Divya Chirasani, Deepraj Khot · https://ignite.microsoft.com/en-US/sessions/BRK251
 - Status: done · Sources: catalog, video, slides · Updated: 2026-11-29
 
@@ -529,7 +529,7 @@ Charles Kim이 던진 질문은 R&D 프로그램의 현황을 알려 달라는 �
 
 **공식 소개 글**
 
-- [Continuous improvement comes to Microsoft Foundry](https://azure.microsoft.com/en-us/blog/continuous-improvement-comes-to-microsoft-foundry/) — 슬라이드의 aka.ms/ignite26foundry 가 가리키는 글. 기능별 Learn 문서는 [Session summary](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK251-agents-production-observe-evaluate-optimize-foundry/#session-summary) 에서 연결
+- [Continuous improvement comes to Microsoft Foundry](https://azure.microsoft.com/en-us/blog/continuous-improvement-comes-to-microsoft-foundry/) — 슬라이드의 aka.ms/ignite26foundry 가 가리키는 글. 기능별 Learn 문서는 [Session summary](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK251-agents-production-observe-evaluate-optimize-foundry/#session-summary) 에서 연결
 
 ## Related sessions
 
@@ -543,7 +543,7 @@ Charles Kim이 던진 질문은 R&D 프로그램의 현황을 알려 달라는 �
 
 # [BRK252] Turn your data into AI advantage with Training in Microsoft Foundry
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK252-turn-data-into-ai-advantage-training-microsoft-foundry/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK252-turn-data-into-ai-advantage-training-microsoft-foundry/
 - Session: BRK252 · Breakout · Vijay Aski, Meng Tang, Shengtao Ma, Simon Zhao · https://ignite.microsoft.com/en-US/sessions/BRK252
 - Status: done · Sources: catalog, video, slides · Updated: 2026-11-30
 
@@ -614,15 +614,15 @@ Foundry 파트너인 Whitney AI의 코드 리뷰 사례는 **어떤 코멘트가
 
 ## Related sessions
 
-- [BRK249: From traces to better agents: The Foundry improvement loop](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/)
-- [BRK247: Token economics: Get more from your production AI budget](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK247-token-economics-get-more-from-production-ai-budget/)
-- [BRK253: Operate AI at enterprise scale with Microsoft Foundry](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry/)
+- [BRK249: From traces to better agents: The Foundry improvement loop](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/)
+- [BRK247: Token economics: Get more from your production AI budget](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK247-token-economics-get-more-from-production-ai-budget/)
+- [BRK253: Operate AI at enterprise scale with Microsoft Foundry](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry/)
 
 ---
 
 # [BRK253] Operate AI at enterprise scale with Microsoft Foundry
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry/
 - Session: BRK253 · Breakout · Mayunk Jain, Rong Lu, Mehrnoosh Sameki · https://ignite.microsoft.com/en-US/sessions/BRK253
 - Status: done · Sources: catalog, video, slides · Updated: 2026-11-30
 
@@ -716,7 +716,7 @@ Foundry의 비용 화면에서는 지출을 프로젝트·모델·에이전트�
 
 # [BRK256] Video AI at scale with Microsoft Foundry and fal
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK256-video-ai-scale-microsoft-foundry-fal/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK256-video-ai-scale-microsoft-foundry-fal/
 - Session: BRK256 · Breakout · Alexander Hughes, Naomi Moneypenny, Burkay Gur, Lovis Odin Odin · https://ignite.microsoft.com/en-US/sessions/BRK256
 - Status: done · Sources: catalog, transcript, video, slides · Updated: 2026-11-29
 
@@ -727,9 +727,9 @@ Foundry의 비용 화면에서는 지출을 프로젝트·모델·에이전트�
 (이미지: Announcing New video models from fal 슬라이드. Kling Video v3(Pro, Standard, Turbo), MiniMax H3(H3 Max, H3 Turbo), LTX-2.5(Pro, Fast) 세 계열이 각각 New 로 표시됨 — 슬라이드 #11 — New video models from fal)
 
 **세션 외 보충 · 이 발표의 의미 (Microsoft Learn · 작성자 확인, 2026-11-28)**
-Foundry 에서 바로 배포해 쓰는 콘텐츠 제작용 영상 생성 모델은 `sora-2` 가 2026-11-02 에 종료된 뒤로 **fal 의 5종뿐**입니다. Foundry 에서 영상 생성을 하려는 팀에게 다시 고려해 볼 선택지가 생겼다는 것이 이 발표의 의미입니다. → [근거](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK256-video-ai-scale-microsoft-foundry-fal/#foundry-video-options)
+Foundry 에서 바로 배포해 쓰는 콘텐츠 제작용 영상 생성 모델은 `sora-2` 가 2026-11-02 에 종료된 뒤로 **fal 의 5종뿐**입니다. Foundry 에서 영상 생성을 하려는 팀에게 다시 고려해 볼 선택지가 생겼다는 것이 이 발표의 의미입니다. → [근거](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK256-video-ai-scale-microsoft-foundry-fal/#foundry-video-options)
 
-**한국 리전(Korea Central)에서는 배포할 수 없습니다.** → [가용 리전](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK256-video-ai-scale-microsoft-foundry-fal/#availability)
+**한국 리전(Korea Central)에서는 배포할 수 없습니다.** → [가용 리전](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK256-video-ai-scale-microsoft-foundry-fal/#availability)
 
 ## Top highlights
 
@@ -830,7 +830,7 @@ fal 의 설명을 모은 표이고, 속도 · 비용 수치는 조건 없이 든
 | MiniMax H3 | Public Preview | 슬라이드 #10 · #11 "New" | open source, fal 의 post-training · 속도 최적화 적용. 슬라이드에 소개된 변형은 H3 Max · H3 Turbo |
 | LTX-2.5 | Public Preview | 슬라이드 #10 · #11 "New" | open model, 제어 중심. 슬라이드에 소개된 변형은 Pro · Fast |
 
-상태는 계열 단위의 발표 기준입니다. 변형마다 지금 배포할 수 있는지는 [현재 확인한 목록](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK256-video-ai-scale-microsoft-foundry-fal/#model-comparison)을 보세요.
+상태는 계열 단위의 발표 기준입니다. 변형마다 지금 배포할 수 있는지는 [현재 확인한 목록](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK256-video-ai-scale-microsoft-foundry-fal/#model-comparison)을 보세요.
 
 ## Architecture
 
@@ -875,7 +875,7 @@ fal 의 설명을 모은 표이고, 속도 · 비용 수치는 조건 없이 든
 
 # [BRK263] Master AI spend management with Agent 365: Govern your AI budget
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK263-master-ai-spend-management-agent-365-govern-ai/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK263-master-ai-spend-management-agent-365-govern-ai/
 - Session: BRK263 · Breakout · Shilpi Sinha, Caroline Stanford · https://ignite.microsoft.com/en-US/sessions/BRK263
 - Status: done · Sources: catalog, video, transcript · Updated: 2026-12-06
 
@@ -912,7 +912,7 @@ fal 의 설명을 모은 표이고, 속도 · 비용 수치는 조건 없이 든
 | [Spending Policy & Chargeback](https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits) | 미언급 | 환경 전체(예: Copilot Studio 환경)나 개별 에이전트, Microsoft Foundry 에이전트, 외부 플랫폼 단위로 월 한도와 임계치 알림(예: 80%)을 설정합니다. Microsoft 플랫폼은 한도에 도달하면 관리자가 크레딧을 추가할 때까지 사용이 **강제 차단(binding)** 되지만, 외부 플랫폼은 알림만 보내고 과금·사용은 해당 플랫폼 정책을 따릅니다. Billing Method에서 사업부 Azure 구독을 지정해 직접 Chargeback할 수 있습니다. |
 | [Delegation & Spend Policy Groups](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) | Announced | 일부 고객은 Spending Policy만 9,000개 이상 운영할 정도로 중앙 IT 부담이 큽니다. 조직 계층을 반영한 부모-자식 정책 그룹을 만들어 중앙 IT가 총 예산 상한, 위임 역할(Reader · Policy Creator · 재위임 가능한 Delegator), 사업부 자체 구독 연결 강제 여부, 허용 제품 범위를 가드레일로 고정하고 하위 정책 관리를 사업부에 넘깁니다. |
 | [Model Templates](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) | Preview | 조직이나 위임 대상별로 노출할 모델 묶음을 제한해 단순 업무에 고가 모델이 남용되지 않도록 돕습니다. 기본으로 **Balanced(default)**, **Cost-optimized**, **Advanced reasoning** 세 템플릿을 제공하며, 위임자가 허용 목록에서 고르게 하거나 단일 템플릿으로 고정할 수 있습니다. |
-| [Action Center](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) | Announced (12월/1월 순차 출시) | 수천~수만 개 에이전트 가운데 비용 급증이나 저가치로 주의가 필요한 대상만 먼저 추려 대응 우선순위를 제시합니다. 세부 탐지 기준과 완화 조치는 아래 [Demo highlights](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK263-master-ai-spend-management-agent-365-govern-ai/#demo-highlights) 에서 다룹니다. |
+| [Action Center](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) | Announced (12월/1월 순차 출시) | 수천~수만 개 에이전트 가운데 비용 급증이나 저가치로 주의가 필요한 대상만 먼저 추려 대응 우선순위를 제시합니다. 세부 탐지 기준과 완화 조치는 아래 [Demo highlights](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK263-master-ai-spend-management-agent-365-govern-ai/#demo-highlights) 에서 다룹니다. |
 | [Multi-tenant AI management](https://techcommunity.microsoft.com/blog/microsoft_365blog/multi-tenant-management-tenants-agents-and-ai-spend-in-one-place/4573372) | Public Preview | 자회사·지역별 등으로 여러 Microsoft 365 테넌트를 운영하는 조직이 부모-자식 테넌트 매핑을 완료하면, Microsoft 365 Admin Center 한곳에서 여러 테넌트의 에이전트와 관련 비용을 함께 관리합니다. |
 
 **세션 외 보충 · Ignite 2026 공식 블로그 · Microsoft Learn (확인 2026-12-06)**
@@ -1003,10 +1003,10 @@ M365 Admin Center 접근 권한을 열지 않고도 사업부 리더가 자기 �
 
 ## Related sessions
 
-- [BRK247 — Token economics: Get more from your production AI budget](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK247-token-economics-get-more-from-production-ai-budget/) — 개별 앱·에이전트 단위의 모델 선택·프롬프트 캐시·PTU 최적화로, 본 세션의 조직 단위 예산 거버넌스와 상호 보완 관계
-- [BRK253 — Operate AI at enterprise scale with Microsoft Foundry](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry/) — Microsoft Foundry 운영과 Agent 365 거버넌스 정책 연계
-- [BRK251 — Agents in production: Observe, evaluate, and optimize with Foundry](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK251-agents-production-observe-evaluate-optimize-foundry/) — 에이전트 트레이스 평가, Agent Optimizer 및 Fleet cost 운영 루프
-- [KEY01 — Microsoft Ignite opening keynote](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/) — Agent 365 Business Analytics와 에이전트 control plane 발표 맥락
+- [BRK247 — Token economics: Get more from your production AI budget](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK247-token-economics-get-more-from-production-ai-budget/) — 개별 앱·에이전트 단위의 모델 선택·프롬프트 캐시·PTU 최적화로, 본 세션의 조직 단위 예산 거버넌스와 상호 보완 관계
+- [BRK253 — Operate AI at enterprise scale with Microsoft Foundry](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry/) — Microsoft Foundry 운영과 Agent 365 거버넌스 정책 연계
+- [BRK251 — Agents in production: Observe, evaluate, and optimize with Foundry](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK251-agents-production-observe-evaluate-optimize-foundry/) — 에이전트 트레이스 평가, Agent Optimizer 및 Fleet cost 운영 루프
+- [KEY01 — Microsoft Ignite opening keynote](https://daeungo1.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/) — Agent 365 Business Analytics와 에이전트 control plane 발표 맥락
 - [BRK260 — The next evolution of AI FinOps: From cost to value](https://ignite.microsoft.com/en-US/sessions/BRK260) — 비용에서 가치 중심으로 확장하는 AI FinOps 전략 세션
 - [BRK345 — Master Agent Governance with Agent 365](https://ignite.microsoft.com/en-US/sessions/BRK345) — Agent 365의 거버넌스·라이프사이클 관리 심화 세션
 
@@ -1014,7 +1014,7 @@ M365 Admin Center 접근 권한을 열지 않고도 사업부 리더가 자기 �
 
 # [BRK277] Hack the harness: Copilot SDK agents from prototype to production
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK277-hack-harness-copilot-sdk-agents-from-prototype-production/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK277-hack-harness-copilot-sdk-agents-from-prototype-production/
 - Session: BRK277 · Breakout · Patrick Nikoletich, Steve Sanderson · https://ignite.microsoft.com/en-US/sessions/BRK277
 - Status: done · Sources: catalog, transcript, slides · Updated: 2026-12-10
 
@@ -1067,7 +1067,7 @@ Microsoft Copilot SDK 2.0 런타임은 한 프로세스에서 여러 세션을 �
 
 # [BRK278] Inside Copilot code review: From context to approval
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK278-inside-copilot-code-review-from-context-approval/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK278-inside-copilot-code-review-from-context-approval/
 - Session: BRK278 · Breakout · David Apirian, Ria Gopu · https://ignite.microsoft.com/en-US/sessions/BRK278
 - Status: done · Sources: catalog, video · Updated: 2026-11-29
 
@@ -1110,7 +1110,7 @@ Microsoft Copilot SDK 2.0 런타임은 한 프로세스에서 여러 세션을 �
 - **입력**: PR 제목 · 설명 · diff 에 이전 코멘트와 커밋 이력까지 모아, 각 에이전트에 맞게 추린 컨텍스트를 넘깁니다.
 - **main review agents 는 ensemble** 입니다. tier 에 따라 같은 모델을 여러 번 돌리기도 하고 다른 모델을 섞기도 합니다. 한 모델이 놓친 문제를 다른 모델이 찾고, 같은 모델을 여러 번 돌려도 빈틈이 메워진다는 것이 그 이유입니다.
 - **aggregation agent** 가 각 에이전트의 결과를 같은 형식으로 맞추고, **심각도**(운영에 들어갔을 때의 영향 기준 high · medium · low)를 매깁니다. 중복과 품질 기준에 못 미치는 지적은 걸러 냅니다.
-- 마지막에 리뷰 하나로 합치면서 **verdict** 를 냅니다 → [Verdict 와 실제 승인](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK278-inside-copilot-code-review-from-context-approval/#approval)
+- 마지막에 리뷰 하나로 합치면서 **verdict** 를 냅니다 → [Verdict 와 실제 승인](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK278-inside-copilot-code-review-from-context-approval/#approval)
 
 리뷰 품질을 모델 하나가 아니라 **에이전트 구성**으로 관리합니다. 새 모델이 나오면 GitHub 가 구성을 바꾸고, 사용자는 리뷰 수준만 고르면 됩니다.
 
@@ -1209,7 +1209,7 @@ PR 에서 바뀐 줄에 들어간 비밀 정보를 **일반 리뷰 코멘트처�
 
 # [BRK284] Production-ready Microsoft Foundry agents with Azure AI Landing Zones
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK284-production-ready-microsoft-foundry-agents-azure-ai-landing/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK284-production-ready-microsoft-foundry-agents-azure-ai-landing/
 - Session: BRK284 · Breakout · Ofek Ben Eliezer, Vlad Borys, Ben Brauer, Paulo Lacerda · https://ignite.microsoft.com/en-US/sessions/BRK284
 - Status: done · Sources: catalog, video, slides · Updated: 2026-12-06
 
@@ -1379,10 +1379,10 @@ Q&A에서 언급된 신규 리소스는 Ignite 2026에서 독립 Azure 서비스
 
 ## Related sessions
 
-- [BRK243 — How much should you own? Choosing the right agent architecture](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK243-how-much-should-you-own-choosing-right-agent/) — 설계 결정 4(Prompt · Hosted · Self-hosted 런타임 선택)를 실행 순서와 하네스 관리 책임 기준으로 더 깊이 비교합니다.
-- [BRK253 — Operate AI at enterprise scale with Microsoft Foundry](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry/) — Foundry 구독 거버넌스, AI Gateway, Microsoft Agent 365 테넌트 정책의 운영 경계를 시연으로 살펴봅니다.
-- [BRK300 — Building agentic retrieval: From DIY to Foundry IQ](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq/) — 설계 결정 5(Grounding)의 핵심인 Foundry IQ 지식 베이스와 에이전트 검색 구조를 자세히 다룹니다.
-- [BRK251 — Agents in production: Observe, evaluate, and optimize with Foundry](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK251-agents-production-observe-evaluate-optimize-foundry/) — 프로덕션 에이전트의 관측성과 품질 유지를 위한 Foundry 트레이싱 · 모니터링 · 평가 · 최적화 루프를 상세히 설명합니다.
+- [BRK243 — How much should you own? Choosing the right agent architecture](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK243-how-much-should-you-own-choosing-right-agent/) — 설계 결정 4(Prompt · Hosted · Self-hosted 런타임 선택)를 실행 순서와 하네스 관리 책임 기준으로 더 깊이 비교합니다.
+- [BRK253 — Operate AI at enterprise scale with Microsoft Foundry](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry/) — Foundry 구독 거버넌스, AI Gateway, Microsoft Agent 365 테넌트 정책의 운영 경계를 시연으로 살펴봅니다.
+- [BRK300 — Building agentic retrieval: From DIY to Foundry IQ](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq/) — 설계 결정 5(Grounding)의 핵심인 Foundry IQ 지식 베이스와 에이전트 검색 구조를 자세히 다룹니다.
+- [BRK251 — Agents in production: Observe, evaluate, and optimize with Foundry](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK251-agents-production-observe-evaluate-optimize-foundry/) — 프로덕션 에이전트의 관측성과 품질 유지를 위한 Foundry 트레이싱 · 모니터링 · 평가 · 최적화 루프를 상세히 설명합니다.
 - [BRK425 — Secure and manage AI workloads at enterprise scale with AI Gateway](https://ignite.microsoft.com/en-US/sessions/BRK425) — Q&A에서 논의된 AI Gateway의 엔터프라이즈 보안 · 트래픽 · 비용 제어를 집중적으로 다룹니다.
 - [BRK433 — How Azure Networking is ready for the next generation of AI solutions](https://ignite.microsoft.com/en-US/sessions/BRK433) — AI 워크로드를 위한 Azure 네트워킹과 프라이빗 격리 아키텍처를 함께 살펴볼 수 있습니다.
 
@@ -1390,7 +1390,7 @@ Q&A에서 언급된 신규 리소스는 Ignite 2026에서 독립 Azure 서비스
 
 # [BRK290] Humans, agents, and a game plan: AI governance with GitHub Enterprise
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/
 - Session: BRK290 · Breakout · Greg Padak, Amrita Yellepeddy · https://ignite.microsoft.com/en-US/sessions/BRK290
 - Status: done · Sources: catalog, video, slides · Updated: 2026-11-30
 
@@ -1412,13 +1412,13 @@ Q&A에서 언급된 신규 리소스는 Ignite 2026에서 독립 Azure 서비스
 
 | 설정 | 위치 | 관리자가 정하는 것 | 개발자에게는 |
 |---|---|---|---|
-| [① 기능 · 클라이언트 정책](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#features) | AI Controls → Copilot → Features & clients | 새 GA 기능 · 클라이언트의 기본값과 기능별 예외 | 새 기능이 기본값대로 켜지거나 꺼진 채로 옵니다. |
-| [② 모델 정책](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#models) | AI Controls → Copilot → Configure models | 엔터프라이즈 전체가 쓸 모델, 팀에 넘길 모델 | 켠 모델만 쓸 수 있습니다. |
-| [③ 엔터프라이즈 팀](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#enterprise-teams) | Enterprise teams → 팀 → Models 탭 | 팀에 넘긴 모델 중 그 팀에 열 모델 | 팀원은 공통 모델에 더해 팀 모델을 씁니다. |
-| [④ Fusion 후보](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#fusion-models) | AI Controls → Copilot → Configure Copilot Fusion models | 쓸 수 있는 모델 중 Fusion 이 고를 후보 | Fusion 이 이 후보 안에서 고릅니다. |
-| [⑤ Managed settings](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#managed-settings) | 설정 저장소의 `managed-settings.json` (AI Controls → Agents 에서 출처 · 오류 확인) | 클라이언트의 기본 모델 · 권한 · sandbox · plugin · MCP | 새 세션이 엔터프라이즈 기본값으로 시작하고, 에이전트는 허용된 범위 안에서 동작합니다. |
-| [⑥ 조직 팀 커스터마이징](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#plugins) | 조직 팀 → Customize Copilot | 팀원에게 기본으로 켤 plugin | 팀용 plugin · skill 이 처음부터 켜져 있습니다. |
-| [⑦ 관찰](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#observability) | session streaming · OpenTelemetry, AI Controls 의 새 Insights | — | 세션 활동이 관리자에게 전달됩니다. |
+| [① 기능 · 클라이언트 정책](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#features) | AI Controls → Copilot → Features & clients | 새 GA 기능 · 클라이언트의 기본값과 기능별 예외 | 새 기능이 기본값대로 켜지거나 꺼진 채로 옵니다. |
+| [② 모델 정책](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#models) | AI Controls → Copilot → Configure models | 엔터프라이즈 전체가 쓸 모델, 팀에 넘길 모델 | 켠 모델만 쓸 수 있습니다. |
+| [③ 엔터프라이즈 팀](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#enterprise-teams) | Enterprise teams → 팀 → Models 탭 | 팀에 넘긴 모델 중 그 팀에 열 모델 | 팀원은 공통 모델에 더해 팀 모델을 씁니다. |
+| [④ Fusion 후보](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#fusion-models) | AI Controls → Copilot → Configure Copilot Fusion models | 쓸 수 있는 모델 중 Fusion 이 고를 후보 | Fusion 이 이 후보 안에서 고릅니다. |
+| [⑤ Managed settings](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#managed-settings) | 설정 저장소의 `managed-settings.json` (AI Controls → Agents 에서 출처 · 오류 확인) | 클라이언트의 기본 모델 · 권한 · sandbox · plugin · MCP | 새 세션이 엔터프라이즈 기본값으로 시작하고, 에이전트는 허용된 범위 안에서 동작합니다. |
+| [⑥ 조직 팀 커스터마이징](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#plugins) | 조직 팀 → Customize Copilot | 팀원에게 기본으로 켤 plugin | 팀용 plugin · skill 이 처음부터 켜져 있습니다. |
+| [⑦ 관찰](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#observability) | session streaming · OpenTelemetry, AI Controls 의 새 Insights | — | 세션 활동이 관리자에게 전달됩니다. |
 
 ### 관리 ① 기능 · 클라이언트 정책 
 
@@ -1515,11 +1515,11 @@ Managed settings 는 VS Code · Copilot CLI · Copilot app 같은 **클라이언
 
 | 기능 | 쓰는 곳 | 영향을 주는 관리 설정 |
 |---|---|---|
-| [① Copilot Fusion · model picker](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#fusion) | VS Code · Copilot CLI · GitHub Copilot app · JetBrains IDE | ② 모델 정책 · ③ 엔터프라이즈 팀이 연 모델 안에서, Fusion 은 ④ 후보 안에서 고릅니다. 새 세션의 기본값은 ⑤ |
-| [② 팀 plugin · skill](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#team-plugins) | 지원되는 Copilot 클라이언트 | ⑥ 조직 팀이 고르고, ⑤ 가 허용 marketplace · MCP 의 경계를 정합니다. |
-| [③ 로컬 sandbox](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#sandbox) | Copilot CLI · Copilot app · VS Code Agent Host sessions | ⑤ 로 요구하고 팀별 예외를 둡니다. |
-| [③ Cloud sandbox](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#sandbox) | GitHub 호스팅 격리 Linux 환경 | ⑤ 의 sandbox 설정이 아니라, 작업을 원격 환경에서 실행하는 방식입니다. |
-| [④ Policy diagnostics](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#policy-diagnostics) | VS Code (Copilot app · CLI 는 예정) | ⑤ 와 엔터프라이즈 팀 설정이 합쳐진 결과를 보여 줍니다. |
+| [① Copilot Fusion · model picker](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#fusion) | VS Code · Copilot CLI · GitHub Copilot app · JetBrains IDE | ② 모델 정책 · ③ 엔터프라이즈 팀이 연 모델 안에서, Fusion 은 ④ 후보 안에서 고릅니다. 새 세션의 기본값은 ⑤ |
+| [② 팀 plugin · skill](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#team-plugins) | 지원되는 Copilot 클라이언트 | ⑥ 조직 팀이 고르고, ⑤ 가 허용 marketplace · MCP 의 경계를 정합니다. |
+| [③ 로컬 sandbox](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#sandbox) | Copilot CLI · Copilot app · VS Code Agent Host sessions | ⑤ 로 요구하고 팀별 예외를 둡니다. |
+| [③ Cloud sandbox](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#sandbox) | GitHub 호스팅 격리 Linux 환경 | ⑤ 의 sandbox 설정이 아니라, 작업을 원격 환경에서 실행하는 방식입니다. |
+| [④ Policy diagnostics](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/#policy-diagnostics) | VS Code (Copilot app · CLI 는 예정) | ⑤ 와 엔터프라이즈 팀 설정이 합쳐진 결과를 보여 줍니다. |
 
 ### 개발자 ① Copilot Fusion · model picker 
 
@@ -1589,7 +1589,7 @@ Managed settings 는 VS Code · Copilot CLI · Copilot app 같은 **클라이언
 
 # [BRK297] The shift from RAG to context: Grounding agents with Foundry IQ
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK297-shift-from-rag-context-grounding-agents-foundry-iq/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK297-shift-from-rag-context-grounding-agents-foundry-iq/
 - Session: BRK297 · Breakout · Pablo Castro · https://ignite.microsoft.com/en-US/sessions/BRK297
 - Status: review · Sources: catalog, video, transcript · Updated: 2026-12-06
 
@@ -1699,8 +1699,8 @@ Managed settings 는 VS Code · Copilot CLI · Copilot app 같은 **클라이언
 
 ## Related sessions
 
-- [BRK300: Building agentic retrieval: From DIY to Foundry IQ](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq/) — 직접 구현한 검색 루프와 Foundry IQ Auto · Microsoft Retriever 1의 지연·비용·재현율 비교
-- [BRK310: The evaluation loop for Microsoft IQ](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK310-evaluation-loop-microsoft-iq/) — Microsoft IQ 컨텍스트 계층의 품질 평가 루프
+- [BRK300: Building agentic retrieval: From DIY to Foundry IQ](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq/) — 직접 구현한 검색 루프와 Foundry IQ Auto · Microsoft Retriever 1의 지연·비용·재현율 비교
+- [BRK310: The evaluation loop for Microsoft IQ](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK310-evaluation-loop-microsoft-iq/) — Microsoft IQ 컨텍스트 계층의 품질 평가 루프
 - [BRK307: Foundry IQ: Knowledge graphs for better enterprise context](https://ignite.microsoft.com/en-US/sessions/BRK307) — Entity·Topic Knowledge Graphs와 GQL 심화 세션
 - [INV641: Harnessing Your IQ with a continuously improving agent platform](https://ignite.microsoft.com/en-US/sessions/INV641) — Microsoft IQ와 지속 개선 에이전트 플랫폼 개요
 - [LAB673: Foundry IQ: Hands-on with knowledge graphs and agentic retrieval](https://ignite.microsoft.com/en-US/sessions/LAB673) — Knowledge Graphs와 Agentic retrieval 실습 랩
@@ -1710,7 +1710,7 @@ Managed settings 는 VS Code · Copilot CLI · Copilot app 같은 **클라이언
 
 # [BRK300] Building agentic retrieval: From DIY to Foundry IQ
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq/
 - Session: BRK300 · Breakout · Pamela Fox, Matt Gotteiner · https://ignite.microsoft.com/en-US/sessions/BRK300
 - Status: done · Sources: catalog, video, slides · Updated: 2026-11-30
 
@@ -1772,15 +1772,15 @@ Managed settings 는 VS Code · Copilot CLI · Copilot app 같은 **클라이언
 
 ## Related sessions
 
-- [BRK310: The evaluation loop for Microsoft IQ](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK310-evaluation-loop-microsoft-iq/)
-- [BRK245: Trusted agents need Document Intelligence & Content Understanding](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK245-trusted-agents-need-document-intelligence-content-understanding/)
+- [BRK310: The evaluation loop for Microsoft IQ](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK310-evaluation-loop-microsoft-iq/)
+- [BRK245: Trusted agents need Document Intelligence & Content Understanding](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK245-trusted-agents-need-document-intelligence-content-understanding/)
 - [LAB673: Foundry IQ: Hands-on with knowledge graphs and agentic retrieval](https://ignite.microsoft.com/en-US/sessions/LAB673)
 
 ---
 
 # [BRK306] Fabric IQ: Trusted business context for enterprise AI
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK306-fabric-iq-trusted-business-context-enterprise-ai/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK306-fabric-iq-trusted-business-context-enterprise-ai/
 - Session: BRK306 · Breakout · Bogdan Crivat, Chafia Aouissi, Sara Vredevoogd, Hiroaki Kimura · https://ignite.microsoft.com/en-US/sessions/BRK306
 - Status: review · Sources: catalog, video, transcript, slides · Updated: 2026-12-06
 
@@ -1908,8 +1908,8 @@ Toyota 사례는 Fabric IQ가 분석 플랫폼을 넘어 **Microsoft Foundry 에
 
 ## Related sessions
 
-- [BRK300 — Building agentic retrieval: From DIY to Foundry IQ](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq/) — 비정형 문서·지식 검색을 맡는 Foundry IQ를 직접 구현과 비교한 세션
-- [BRK310 — The evaluation loop for Microsoft IQ](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK310-evaluation-loop-microsoft-iq/) — Microsoft IQ 기반 에이전트의 평가·개선 루프를 다룬 세션
+- [BRK300 — Building agentic retrieval: From DIY to Foundry IQ](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq/) — 비정형 문서·지식 검색을 맡는 Foundry IQ를 직접 구현과 비교한 세션
+- [BRK310 — The evaluation loop for Microsoft IQ](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK310-evaluation-loop-microsoft-iq/) — Microsoft IQ 기반 에이전트의 평가·개선 루프를 다룬 세션
 - [BRK360 — The semantic layer for the AI era with Power BI and Microsoft Fabric](https://ignite.microsoft.com/en-US/sessions/BRK360) — Power BI 시맨틱 모델과 Apache Ossie Semantic Views를 깊이 다룬 세션
 - [BRK240 — Build and scale the next generation of AI agents in Microsoft Foundry](https://ignite.microsoft.com/en-US/sessions/BRK240) — Toyota 사례에서 온톨로지와 함께 언급된 Foundry 기반 에이전트 검증·평가 세션
 - [BRK298 — Bringing conversational analytics to where decisions happen](https://ignite.microsoft.com/en-US/sessions/BRK298) — 업무 흐름 속 대화형 분석과 데이터 에이전트 활용을 다룬 세션
@@ -1920,7 +1920,7 @@ Toyota 사례는 Fabric IQ가 분석 플랫폼을 넘어 **Microsoft Foundry 에
 
 # [BRK307] Foundry IQ: Knowledge graphs for better enterprise context
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK307-foundry-iq-knowledge-graphs-better-enterprise-context/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK307-foundry-iq-knowledge-graphs-better-enterprise-context/
 - Session: BRK307 · Breakout · Matt Gotteiner, Lewis Liu · https://ignite.microsoft.com/en-US/sessions/BRK307
 - Status: done · Sources: catalog, transcript, slides · Updated: 2026-12-06
 
@@ -2051,8 +2051,8 @@ Topic Graph는 코퍼스 전체의 **목차(table of contents / sitemap)** 역�
 
 ## Related sessions
 
-- [BRK300: Building agentic retrieval: From DIY to Foundry IQ](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq/) — Knowledge Graph 이전 단계의 에이전틱 검색(Auto · Microsoft Retriever 1)과 DIY 비교
-- [BRK310: The evaluation loop for Microsoft IQ](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK310-evaluation-loop-microsoft-iq/) — 검색 품질과 답변 근거 활용을 분리해 평가하는 Microsoft IQ 운영 루프
+- [BRK300: Building agentic retrieval: From DIY to Foundry IQ](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq/) — Knowledge Graph 이전 단계의 에이전틱 검색(Auto · Microsoft Retriever 1)과 DIY 비교
+- [BRK310: The evaluation loop for Microsoft IQ](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK310-evaluation-loop-microsoft-iq/) — 검색 품질과 답변 근거 활용을 분리해 평가하는 Microsoft IQ 운영 루프
 - [LAB673: Foundry IQ: Hands-on with knowledge graphs and agentic retrieval](https://ignite.microsoft.com/en-US/sessions/LAB673) — Knowledge Graph와 에이전틱 검색을 직접 구성하는 실습 세션
 - [INV641: Harnessing Your IQ with a continuously improving agent platform](https://ignite.microsoft.com/en-US/sessions/INV641) — Microsoft IQ와 지속 개선 에이전트 플랫폼을 다루는 이노베이션 세션
 
@@ -2060,7 +2060,7 @@ Topic Graph는 코퍼스 전체의 **목차(table of contents / sitemap)** 역�
 
 # [BRK310] The evaluation loop for Microsoft IQ
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK310-evaluation-loop-microsoft-iq/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK310-evaluation-loop-microsoft-iq/
 - Session: BRK310 · Breakout · Divya Chirasani, Ahmad Qardahji · https://ignite.microsoft.com/en-US/sessions/BRK310
 - Status: done · Sources: catalog, video, slides · Updated: 2026-11-30
 
@@ -2121,14 +2121,14 @@ Microsoft IQ는 웹(Web IQ), 업무 맥락(Work IQ), 비즈니스 데이터(Fabr
 
 ## Related sessions
 
-- [BRK249: From traces to better agents: The Foundry improvement loop](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/)
-- [BRK416: Drive modern operations with Azure Monitor](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK416-drive-modern-operations-azure-monitor/)
+- [BRK249: From traces to better agents: The Foundry improvement loop](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/)
+- [BRK416: Drive modern operations with Azure Monitor](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK416-drive-modern-operations-azure-monitor/)
 
 ---
 
 # [BRK361] Azure HorizonDB: Deep dive into architecture and internals
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/
 - Session: BRK361 · Breakout · Sandeep Lingam, Rajesh Setlem, Dave Byrne · https://ignite.microsoft.com/en-US/sessions/BRK361
 - Status: done · Sources: catalog, video · Updated: 2026-11-29
 
@@ -2200,7 +2200,7 @@ storage 의 세 층은 **기본으로 모두 zone redundant** 이고, 선택하�
 
 - **운영**: Flexible Server 는 VM 계열 · storage 크기 · IOPS · HA · replica 를 사용자가 정하고, IOPS 를 낮게 잡으면 성능이 떨어집니다. HorizonDB 는 vCore 만 고르면 메모리는 1:8 로 따라오고, storage 와 IOPS 는 서비스가 관리합니다.
 - **비용 구조**: vCore 단가만 비교할 수 없습니다(슬라이드의 compute 단가는 HorizonDB 가 E series 대비 약 23% 높음). Flexible Server 는 primary · standby · replica 가 각자 storage 를 가져, primary + standby + replica 구성이면 storage 를 세 벌 냅니다. 프로비저닝한 IOPS 도 쓰지 않아도 냅니다. HorizonDB 는 **데이터 한 벌만, IOPS 는 따로 내지 않습니다.** 그래서 HA · 성능 요구가 같은 구성에서는 HorizonDB 가 더 쌀 수도 있습니다.
-- **AI**: 둘 다 `azure_ai` 확장으로 SQL 에서 모델을 부를 수 있습니다. Flexible Server 는 Foundry 에 모델을 배포하고 PostgreSQL 에 등록해야 하고, HorizonDB 는 체크박스로 모델을 붙입니다 → [AI 기능](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/#ai)
+- **AI**: 둘 다 `azure_ai` 확장으로 SQL 에서 모델을 부를 수 있습니다. Flexible Server 는 Foundry 에 모델을 배포하고 PostgreSQL 에 등록해야 하고, HorizonDB 는 체크박스로 모델을 붙입니다 → [AI 기능](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/#ai)
 - **옮겨 가기**: Azure PostgreSQL 마이그레이션 도구로 Flexible Server 에서 HorizonDB 로 사실상 중단 없이 옮길 수 있어, **작게 Flexible Server 로 시작해 커지면 HorizonDB 로** 가는 길도 열려 있습니다.
 
 (이미지: Lead with Azure HorizonDB When 슬라이드. Oracle workloads(노드당 192 vCores, Oracle → PG), New AI applications(relational, vector, graph, document 를 한 엔진에서 4-in-1), Fast failover and HA(약 5초, 99.995% SLA), Read scale-out(공유 사본 하나 위 readable replica 15개), Write-heavy spiky IO(1ms 미만 commit, IOPS 프로비저닝 없음), Unpredictable storage(128 TB 까지 자동 증가). The better fit for memory-optimized, Tier-1 workloads — ▶ THR884 영상 — Lead with Azure HorizonDB When…)
@@ -2249,9 +2249,9 @@ storage 의 세 층은 **기본으로 모두 zone redundant** 이고, 선택하�
 
 | 항목 | 상태 | 설명 |
 |---|---|---|
-| [Azure HorizonDB](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498) | GA | → [아키텍처](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/#architecture) · [성능](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/#performance) · [Flexible Server 와의 차이](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/#vs-flexible) |
-| [Microsoft Fabric HorizonDB](https://techcommunity.microsoft.com/blog/ADforPostgreSQL/introducing-microsoft-fabric-horizondb-serverless-postgresql-for-applications-an/4572455) | Public Preview | → [아래에서 따로 소개](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/#fabric) |
-| [AI model management](https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-model-management) | Public Preview | → [AI 기능](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/#ai) |
+| [Azure HorizonDB](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498) | GA | → [아키텍처](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/#architecture) · [성능](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/#performance) · [Flexible Server 와의 차이](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/#vs-flexible) |
+| [Microsoft Fabric HorizonDB](https://techcommunity.microsoft.com/blog/ADforPostgreSQL/introducing-microsoft-fabric-horizondb-serverless-postgresql-for-applications-an/4572455) | Public Preview | → [아래에서 따로 소개](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/#fabric) |
+| [AI model management](https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-model-management) | Public Preview | → [AI 기능](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/#ai) |
 
 **세션 외 보충 · Microsoft Community Hub (2026-11-17)**
 [HorizonDB: PostgreSQL for enterprises, developers, and agents on Azure and Fabric](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498)
@@ -2276,7 +2276,7 @@ Azure HorizonDB 와 **같은 아키텍처**를 쓰지만, vCore 를 정하고 �
 
 ## Caveats & open questions
 
-- 성능 수치는 모두 Microsoft · 고객의 자체 테스트입니다. 8배는 [위 조건](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/#performance)에서 돌린 HammerDB TPROC-C 결과(공식 TPC-C 결과 아님)이고, LSEG 수치는 "comparable systems tested" 대비이고 비교 대상 시스템은 밝히지 않았습니다.
+- 성능 수치는 모두 Microsoft · 고객의 자체 테스트입니다. 8배는 [위 조건](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/#performance)에서 돌린 HammerDB TPROC-C 결과(공식 TPC-C 결과 아님)이고, LSEG 수치는 "comparable systems tested" 대비이고 비교 대상 시스템은 밝히지 않았습니다.
 - **PostgreSQL 버전**: 17 · 18 을 고를 수 있지만, Flexible Server 와의 비교표(THR884)는 18 을 "GA 시점 Preview" 로 표시합니다. 새 버전이 필요하면 지원 상태를 먼저 확인해야 합니다.
 - 가격은 THR884 슬라이드 기준 **East US, pay-as-you-go, compute 만**입니다. storage · 백업 · AI 모델 사용료는 포함되지 않았고, 한국 리전 가격과 제공 여부는 따로 확인해야 합니다.
 - AI pipelines · hybrid search · knowledge graph 의 제공 상태(GA · Preview)는 확인되지 않았습니다.
@@ -2308,7 +2308,7 @@ Azure HorizonDB 와 **같은 아키텍처**를 쓰지만, vCore 를 정하고 �
 
 # [BRK367] Designing the data layer for AI apps and agents with Azure Cosmos DB
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK367-designing-data-layer-ai-apps-agents-azure-cosmos/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK367-designing-data-layer-ai-apps-agents-azure-cosmos/
 - Session: BRK367 · Breakout · Madeline Egan, Gahl Levy, Nick Blake, Loveleen Rekhi · https://ignite.microsoft.com/en-US/sessions/BRK367
 - Status: done · Sources: catalog, transcript, slides · Updated: 2026-12-09
 
@@ -2473,16 +2473,16 @@ Nick Blake는 이 슬라이드에서 오래 머물지는 않았지만, **본문 
 ## Related sessions
 
 - [BRK365 — Build self-optimizing AI agents with Azure Cosmos DB and Fabric](https://ignite.microsoft.com/en-US/sessions/BRK365) — Cosmos DB와 Microsoft Fabric을 결합해 멀티 에이전트의 성능·비용·지연을 관측하고 자기 최적화 피드백 루프를 구축하는 세션
-- [BRK300 — Building agentic retrieval: From DIY to Foundry IQ](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq/) — Q&A에서 대비된 Azure AI Search·Foundry IQ 기반 분산 기업 데이터 대상 agentic retrieval 설계
-- [BRK297 — The shift from RAG to context: Grounding agents with Foundry IQ](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK297-shift-from-rag-context-grounding-agents-foundry-iq/) — 단순 RAG를 넘어 다중 지식 소스를 에이전트 컨텍스트로 통합하는 Foundry IQ 접근법
-- [BRK361 — Azure HorizonDB: Deep dive into architecture and internals](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/) — PostgreSQL 기반 클라우드 네이티브 AI 데이터 레이어 선택지인 Azure HorizonDB(GA)의 아키텍처와 AI 기능
-- [BRK306 — Fabric IQ: Trusted business context for enterprise AI](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK306-fabric-iq-trusted-business-context-enterprise-ai/) — Power BI 시맨틱 모델과 Fabric IQ 온톨로지로 운영 비즈니스 규칙·컨텍스트를 에이전트에 공급하는 구조
+- [BRK300 — Building agentic retrieval: From DIY to Foundry IQ](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq/) — Q&A에서 대비된 Azure AI Search·Foundry IQ 기반 분산 기업 데이터 대상 agentic retrieval 설계
+- [BRK297 — The shift from RAG to context: Grounding agents with Foundry IQ](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK297-shift-from-rag-context-grounding-agents-foundry-iq/) — 단순 RAG를 넘어 다중 지식 소스를 에이전트 컨텍스트로 통합하는 Foundry IQ 접근법
+- [BRK361 — Azure HorizonDB: Deep dive into architecture and internals](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/) — PostgreSQL 기반 클라우드 네이티브 AI 데이터 레이어 선택지인 Azure HorizonDB(GA)의 아키텍처와 AI 기능
+- [BRK306 — Fabric IQ: Trusted business context for enterprise AI](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK306-fabric-iq-trusted-business-context-enterprise-ai/) — Power BI 시맨틱 모델과 Fabric IQ 온톨로지로 운영 비즈니스 규칙·컨텍스트를 에이전트에 공급하는 구조
 
 ---
 
 # [BRK416] Drive modern operations with Azure Monitor
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK416-drive-modern-operations-azure-monitor/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK416-drive-modern-operations-azure-monitor/
 - Session: BRK416 · Breakout · Rahul Bagaria, Evgeny Ternovsky · https://ignite.microsoft.com/en-US/sessions/BRK416
 - Status: done · Sources: catalog, video, slides · Updated: 2026-11-30
 
@@ -2555,14 +2555,14 @@ OpenTelemetry는 수집에 쓰이는 공통 기반입니다. 에이전트 개발
 
 ## Related sessions
 
-- [BRK247: Token economics: Get more from your production AI budget](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK247-token-economics-get-more-from-production-ai-budget/)
-- [BRK253: Operate AI at enterprise scale with Microsoft Foundry](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry/)
+- [BRK247: Token economics: Get more from your production AI budget](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK247-token-economics-get-more-from-production-ai-budget/)
+- [BRK253: Operate AI at enterprise scale with Microsoft Foundry](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry/)
 
 ---
 
 # [BRK417] Scale operations, not toil, with your AI SRE teammate
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK417-scale-operations-not-toil-ai-sre-teammate/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK417-scale-operations-not-toil-ai-sre-teammate/
 - Session: BRK417 · Breakout · Nir Mashkowski, Sanchit Mehta, Babji Talluri · https://ignite.microsoft.com/en-US/sessions/BRK417
 - Status: done · Sources: catalog, slides, video · Updated: 2026-11-30
 
@@ -2650,7 +2650,7 @@ Microsoft 내부의 동일 유형 인시던트 비교에서 완화 시간 중앙
 
 # [BRK420] Deploy and run Microsoft Foundry models and agents on AKS
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks/
 - Session: BRK420 · Breakout · Brendan Burns, Jorge Palma · https://ignite.microsoft.com/en-US/sessions/BRK420
 - Status: done · Sources: catalog, video, slides · Updated: 2026-11-30
 
@@ -2692,7 +2692,7 @@ Microsoft 내부의 동일 유형 인시던트 비교에서 완화 시간 중앙
 
 데모에서는 기존 AKS 클러스터를 Foundry 에 연결해 추론 · 파인튜닝 · 엣지 비전 분석 · 격리 에이전트를 한 운영 모델로 묶었습니다. 기본 `Llama 3.3 70B Instruct` 는 공장 설비 맥락이 부족해 검토된 사내 장애 이력으로 SFT LoRA 파인튜닝을 거쳤습니다(데모 학습 지표 기준 Loss 0.43, 70% 감소). 공장 CCTV 영상은 로컬 엣지 비전 모델에서 처리해 원본이 클라우드로 나가지 않게 했습니다.
 
-에이전트는 AKS micro-VM 샌드박스에서 실행하며 외부 공급사 진단 호출을 차단했습니다. 그 결과 장애 조사 시간이 수 시간에서 **4분**으로 줄었고, 규제 변경을 가정한 온프레미스 베어메탈 이전까지 한 흐름으로 검증했습니다(세부 구성 패턴은 [Demo highlights](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks/#demo-highlights) 참고).
+에이전트는 AKS micro-VM 샌드박스에서 실행하며 외부 공급사 진단 호출을 차단했습니다. 그 결과 장애 조사 시간이 수 시간에서 **4분**으로 줄었고, 규제 변경을 가정한 온프레미스 베어메탈 이전까지 한 흐름으로 검증했습니다(세부 구성 패턴은 [Demo highlights](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks/#demo-highlights) 참고).
 
 *적용 아이디어* — 이미 AKS 규제 승인을 마쳤고 CCTV · 센서 같은 현장 데이터를 외부로 보내기 어려운 제조 · 의료 · 금융 고객이 참고할 만한 구조입니다. 중앙 LLM 추론 · 에이전트 통제와 현장 로컬 전처리를 하나의 AKS 운영 모델로 묶을 수 있습니다.
 
@@ -2787,14 +2787,14 @@ Caldova 데모에서 실무에 그대로 가져갈 만한 패턴은 네 가지�
 - [BRK422 — Run open-weight models, post-training, and agents on AKS](https://ignite.microsoft.com/en-US/sessions/BRK422) — 오픈웨이트 모델 서빙 · Ray 분산 파인튜닝 · Harvey AI 고객 사례와 세부 빌딩 블록 심화
 - [BRK421 — Operate a global AKS fleet across regions, edge, and sovereign clouds](https://ignite.microsoft.com/en-US/sessions/BRK421) — Fleet Manager 기반 리전 · 엣지 · 소버린 클라우드 멀티클러스터 운영
 - [LTG1298 — Run clusters at the edge with AKS Flex Nodes](https://ignite.microsoft.com/en-US/sessions/LTG1298) — AKS Flex Nodes 기반 엣지 클러스터 구성
-- [BRK542 — Inside Azure with Mark Russinovich](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK542-inside-azure-mark-russinovich/) — DACS 모델 가중치 캐시, ACI AI 샌드박스, Agent Grid 아키텍처 심화
-- [BRK243 — How much should you own? Choosing the right agent architecture](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK243-how-much-should-you-own-choosing-right-agent/) — 에이전트 아키텍처 소유 범위(관리형 vs 직접 관리) 선택 프레임워크
+- [BRK542 — Inside Azure with Mark Russinovich](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK542-inside-azure-mark-russinovich/) — DACS 모델 가중치 캐시, ACI AI 샌드박스, Agent Grid 아키텍처 심화
+- [BRK243 — How much should you own? Choosing the right agent architecture](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK243-how-much-should-you-own-choosing-right-agent/) — 에이전트 아키텍처 소유 범위(관리형 vs 직접 관리) 선택 프레임워크
 
 ---
 
 # [BRK423] Build AI-native with Azure's agentic application platform
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK423-build-ai-native-azure-s-agentic-application-platform/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK423-build-ai-native-azure-s-agentic-application-platform/
 - Session: BRK423 · Breakout · Bilal Alam, Nir Mashkowski, Paul Yuknewicz, Bijoy Boban, Greg Homen · https://ignite.microsoft.com/en-US/sessions/BRK423
 - Status: done · Sources: catalog, video, transcript · Updated: 2026-12-09
 
@@ -2824,7 +2824,7 @@ Caldova 데모에서 실무에 그대로 가져갈 만한 패턴은 네 가지�
 
 - **대규모 PaaS 운영 부담에서 출발한 실전 에이전트**: 발표 팀은 App Service(830만 앱) · Functions(900만 앱) · Container Apps(190만 앱) · API Management(6.2조 요청) · Logic Apps(3.12억 워크플로)에 걸친 수천만 VM 코어와 수백만 VM을 세 자릿수 초반 인력으로 24시간 운영하며 쌓인 운영 부담(toil)을 줄이기 위해 Azure SRE Agent를 직접 구축했습니다.
 - **내부 자발적 확산과 비즈니스 감시 확장**: 별도 사내 영업 없이 Microsoft 전반으로 확산해 최근 한 달 373만 건의 인시던트를 처리했고, 자동 완화를 적용한 동일 유형 인시던트에서 사람 중앙값 100분 대비 에이전트 중앙값 4분을 기록했습니다. 세션 후반 데모에서는 기술 장애뿐 아니라 딜러십 차종별 재고 부족을 감지해 발주 워크플로를 기안하고 관리자 승인을 기다리는 자율 운영까지 보여 줬습니다.
-- **의미**: 고객이 바로 도입해 운영 부담을 덜 수 있는 제품(세부 운영 모드와 승인 경계는 [BRK417 노트](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK417-scale-operations-not-toil-ai-sre-teammate/) 참고)이자, 이번 세션에 공개된 Zero trust · Governance · Identity 빌딩 블록을 실전 프로덕션에서 검증해 낸 출발점입니다.
+- **의미**: 고객이 바로 도입해 운영 부담을 덜 수 있는 제품(세부 운영 모드와 승인 경계는 [BRK417 노트](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK417-scale-operations-not-toil-ai-sre-teammate/) 참고)이자, 이번 세션에 공개된 Zero trust · Governance · Identity 빌딩 블록을 실전 프로덕션에서 검증해 낸 출발점입니다.
 
 ### 3. Azure Container Apps Sandboxes — 에이전트 실행을 코드가 아닌 하이퍼바이저로 격리
 
@@ -2854,7 +2854,7 @@ Bilal Alam은 에이전트 인프라를 설계한 과정을 **Select → Solve �
 
 (이미지: Step 3 Share — Share the benefits with customers 슬라이드. 가운데 Azure SRE Agent를 둘러싸고 Zero trust(Hardware Isolation, Secretless, Brokered egress), Governance(API: Azure Policy와 A365, Data: AI Gateway와 Purview), Identity(Agent ID) 세 축의 고객용 빌딩 블록이 제시됨 — ▶ 영상 — Step 3(Share): 내부 SRE Agent로 4대 난제를 해결한 뒤 고객용으로 제품화한 Zero trust · Governance · Identity 세 축)
 
-아키텍트 관점에서 이번 발표의 실질적인 가치는 두 가지입니다. 첫째, AI 에이전트를 도입하려고 기존 App Service · Container Apps · Functions 애플리케이션을 다른 플랫폼으로 전면 이전할 필요가 없습니다. 둘째, Kubernetes 클러스터와 오픈소스 스택을 직접 통제해야 한다면 [BRK420(AKS 기반 Foundry 모델 · 에이전트 운영)](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks/) 경로가 적합하지만, 클러스터 운영 부담 없이 관리형 PaaS 위에서 격리 · 거버넌스 · 자율 운영까지 한 번에 갖추려는 조직에는 이 플랫폼 조합이 현실적인 실행 선택지가 됩니다.
+아키텍트 관점에서 이번 발표의 실질적인 가치는 두 가지입니다. 첫째, AI 에이전트를 도입하려고 기존 App Service · Container Apps · Functions 애플리케이션을 다른 플랫폼으로 전면 이전할 필요가 없습니다. 둘째, Kubernetes 클러스터와 오픈소스 스택을 직접 통제해야 한다면 [BRK420(AKS 기반 Foundry 모델 · 에이전트 운영)](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks/) 경로가 적합하지만, 클러스터 운영 부담 없이 관리형 PaaS 위에서 격리 · 거버넌스 · 자율 운영까지 한 번에 갖추려는 조직에는 이 플랫폼 조합이 현실적인 실행 선택지가 됩니다.
 
 ## Customer scenarios
 
@@ -2874,7 +2874,7 @@ KPMG는 초기 설계 단계에서 모든 사용자가 하나의 공용 서비�
 
 (이미지: Learnings from running agents on ACA Sandboxes 슬라이드. 5가지 프로덕션 운영 원칙 표: 1. 사용자×고객사 단위 커널 격리(Cosmos DB에 user OID + client ref 키 할당), 2. 박스 내부가 아닌 VNet에서 네트워크 통제(Azure Firewall Premium FQDN·카테고리·IDPS), 3. 유휴 무과금과 SIGTERM 기반 자동 일시 중지 대비(5분 유휴 시 suspend, 약 1.3초 재개, 종료 시 진행 중 턴을 Cosmos DB로 플러시), 4. 상태와 컴퓨트 분리(사용자별 DataDisk + 공유 읽기 전용 자산, 업그레이드 시 재생성 후 재부착), 5. 분산 시스템 관점의 프로비저닝(Cosmos 조건부 쓰기로 슬롯 확보, 대량 작업 동시 5건 제한) — ▶ 영상 — KPMG 엔지니어링 팀의 ACA Sandboxes 프로덕션 운영 5가지 교훈)
 
-발표자는 비엔지니어 시각에서 특히 두 가지를 인상 깊은 점으로 짚었습니다. 첫째, "Micro"라는 이름과 달리 각 microVM은 실제 세무 연산과 문서 처리를 감당할 충분한 컴퓨트와 메모리를 제공합니다. 둘째, 에이전트가 선의대로 행동하기를 기대하는 대신 설계 단계부터 격리와 거버넌스가 강제되므로 프로덕션 환경에서도 신뢰할 수 있습니다. 요청 흐름과 이중 볼륨 마운트 구조는 [Architecture](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK423-build-ai-native-azure-s-agentic-application-platform/#kpmg-architecture)에서 이어서 정리합니다.
+발표자는 비엔지니어 시각에서 특히 두 가지를 인상 깊은 점으로 짚었습니다. 첫째, "Micro"라는 이름과 달리 각 microVM은 실제 세무 연산과 문서 처리를 감당할 충분한 컴퓨트와 메모리를 제공합니다. 둘째, 에이전트가 선의대로 행동하기를 기대하는 대신 설계 단계부터 격리와 거버넌스가 강제되므로 프로덕션 환경에서도 신뢰할 수 있습니다. 요청 흐름과 이중 볼륨 마운트 구조는 [Architecture](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK423-build-ai-native-azure-s-agentic-application-platform/#kpmg-architecture)에서 이어서 정리합니다.
 
 *적용 아이디어* — 금융 · 법률 · 회계 · 컨설팅처럼 고객사 간 데이터 혼입이 절대 허용되지 않거나 멀티테넌트 SaaS에서 테넌트별 에이전트 실행 환경을 분리해야 하는 조직이라면, 공용 멀티테넌트 앱 서버 대신 사용자 × 테넌트 단위 ACA Sandbox와 퍼시스턴트 DataDisk 분리 패턴을 우선 검토할 수 있습니다.
 
@@ -2975,10 +2975,10 @@ GitHub Copilot 채팅만으로 인프라 코드를 매번 시행착오하며 생
 
 ## Related sessions
 
-- [BRK420 — Deploy and run Microsoft Foundry models and agents on AKS](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks/) — 관리형 PaaS 대신 고객 소유 AKS 클러스터와 온프레미스 엣지에서 모델 · 에이전트를 직접 통제하는 대응 경로
-- [BRK417 — Scale operations, not toil, with your AI SRE teammate](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK417-scale-operations-not-toil-ai-sre-teammate/) — 이 세션에서 인프라 원칙의 출발점으로 소개된 Azure SRE Agent의 운영 모드 · 승인 경계 · 고객 사례 심화
-- [BRK284 — Production-ready Microsoft Foundry agents with Azure AI Landing Zones](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK284-production-ready-microsoft-foundry-agents-azure-ai-landing/) — Foundry 에이전트를 엔터프라이즈 네트워크 · 보안 · 거버넌스 경계 안에 배치하는 랜딩 존 기준
-- [BRK243 — How much should you own? Choosing the right agent architecture](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK243-how-much-should-you-own-choosing-right-agent/) — 완전 관리형부터 자체 호스팅까지 에이전트 아키텍처 소유 범위 선택 기준
+- [BRK420 — Deploy and run Microsoft Foundry models and agents on AKS](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks/) — 관리형 PaaS 대신 고객 소유 AKS 클러스터와 온프레미스 엣지에서 모델 · 에이전트를 직접 통제하는 대응 경로
+- [BRK417 — Scale operations, not toil, with your AI SRE teammate](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK417-scale-operations-not-toil-ai-sre-teammate/) — 이 세션에서 인프라 원칙의 출발점으로 소개된 Azure SRE Agent의 운영 모드 · 승인 경계 · 고객 사례 심화
+- [BRK284 — Production-ready Microsoft Foundry agents with Azure AI Landing Zones](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK284-production-ready-microsoft-foundry-agents-azure-ai-landing/) — Foundry 에이전트를 엔터프라이즈 네트워크 · 보안 · 거버넌스 경계 안에 배치하는 랜딩 존 기준
+- [BRK243 — How much should you own? Choosing the right agent architecture](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK243-how-much-should-you-own-choosing-right-agent/) — 완전 관리형부터 자체 호스팅까지 에이전트 아키텍처 소유 범위 선택 기준
 - [BRK448 — Run secure agent loops in production with isolated sandboxes at scale](https://ignite.microsoft.com/en-US/sessions/BRK448) — 세션 중 예고된 격리 샌드박스 대규모 프로덕션 운영 심화 세션
 - [BRK425 — Secure and manage AI workloads at enterprise scale with AI Gateway](https://ignite.microsoft.com/en-US/sessions/BRK425) — 이번에 GA 출시된 Azure AI Gateway의 엔터프라이즈 정책 · 거버넌스 심화 세션
 - [THR901 — The agentic path from legacy apps to AI-native on Azure Container Apps](https://ignite.microsoft.com/en-US/sessions/THR901) — 기존 레거시 앱을 Azure Container Apps 기반 AI 네이티브 앱으로 전환하는 실전 경로
@@ -2987,7 +2987,7 @@ GitHub Copilot 채팅만으로 인프라 코드를 매번 시행착오하며 생
 
 # [BRK448] Run secure agent loops in production with isolated sandboxes at scale
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK448-run-secure-agent-loops-production-isolated-sandboxes-scale/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK448-run-secure-agent-loops-production-isolated-sandboxes-scale/
 - Session: BRK448 · Breakout · Devanshi Joshi, Jan Kalis, Christian Flasshoff, Jeffrey Quesnelle · https://ignite.microsoft.com/en-US/sessions/BRK448
 - Status: done · Sources: catalog, transcript, slides · Updated: 2026-12-10
 
@@ -3048,7 +3048,7 @@ Azure Container Apps Sandboxes는 세션에서 **GA**로 소개됐습니다(슬�
 
 # [BRK542] Inside Azure with Mark Russinovich
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK542-inside-azure-mark-russinovich/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK542-inside-azure-mark-russinovich/
 - Session: BRK542 · Breakout · Mark Russinovich · https://ignite.microsoft.com/en-US/sessions/BRK542
 - Status: done · Sources: catalog, transcript, slides · Updated: 2026-11-29
 
@@ -3157,7 +3157,7 @@ Agent Grid
 
 # [INV642] Observability at every layer for every role
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/INV642-observability-every-layer-every-role/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/INV642-observability-every-layer-every-role/
 - Session: INV642 · Innovation Session · Hayete Gallot, Charles Lamanna · https://ignite.microsoft.com/en-US/sessions/INV642
 - Status: review · Sources: catalog, video · Updated: 2026-11-30
 
@@ -3247,7 +3247,7 @@ Cowork 지출 알림은 비용 추정 결과를 보고 설정했고, 청구는 R
 
 # [INV643] AI infrastructure from cloud to edge
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/INV643-ai-infrastructure-from-cloud-edge/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/INV643-ai-infrastructure-from-cloud-edge/
 - Session: INV643 · Innovation Session · Pavan Davuluri, Mark Russinovich · https://ignite.microsoft.com/en-US/sessions/INV643
 - Status: done · Sources: catalog, transcript, video · Updated: 2026-12-09
 
@@ -3268,7 +3268,7 @@ Cowork 지출 알림은 비용 추정 결과를 보고 설정했고, 청구는 R
 
 ### 1. 실리콘부터 AI Core 까지 — 에이전트 전용 인프라 프리미티브 
 
-모델 하나를 GPU 에 올리는 것만으로 프로덕션 에이전트를 운영할 수 없습니다. Mark Russinovich 는 에이전트를 "내부자 위험(insider risk)"으로 전제하고, 대규모 추론 데이터 공급과 격리·보안을 플랫폼 기본 프리미티브로 끌어내렸습니다(항목별 수치와 제공 상태는 아래 [Key announcements](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/INV643-ai-infrastructure-from-cloud-edge/#key-announcements) 표 참고).
+모델 하나를 GPU 에 올리는 것만으로 프로덕션 에이전트를 운영할 수 없습니다. Mark Russinovich 는 에이전트를 "내부자 위험(insider risk)"으로 전제하고, 대규모 추론 데이터 공급과 격리·보안을 플랫폼 기본 프리미티브로 끌어내렸습니다(항목별 수치와 제공 상태는 아래 [Key announcements](https://daeungo1.github.io/microsoft-ignite-2026/sessions/INV643-ai-infrastructure-from-cloud-edge/#key-announcements) 표 참고).
 
 - **데이터 경로와 보안 하드웨어**: 파인튜닝 체크포인트 저장(**Azure Managed Lustre**), CPU 를 거치지 않는 스토리지→GPU 전송(**Azure Blob over RDMA**), 모델과 분리된 서버 내장 키·토큰 보호(**Azure Integrated HSM**)로 AI 추론·학습의 하부 병목과 자격증명 노출을 줄였습니다.
 - **신규 Azure Core 3대 프리미티브**: 기본 컴퓨트·스토리지·네트워킹·실리콘 위에 네트워크 경계(**Agent Grid**), 서버리스 격리 실행(**Agent Sandboxes from Azure Container Instances**), 리전 단위 추론 컨텍스트 재사용(**Context Cache**)을 통합해 Foundry 와 연결합니다.
@@ -3282,7 +3282,7 @@ Cowork 지출 알림은 비용 추정 결과를 보고 설정했고, 청구는 R
 - **온프레미스 엣지 확장**: **AKS Flex Node** 를 쓰면 공장 현장 등 온프레미스 물리 GPU 서버까지 기존 AKS 와 Foundry 배포 파이프라인 안에 편입할 수 있습니다.
 - **의미**: 플랫폼 엔지니어링 팀이 보안·규제 승인을 마쳐 둔 기존 AKS 와 온프레미스 하드웨어를 버리지 않고도 AI 팀에 Foundry 개발·배포 경험을 열어 줄 수 있습니다.
 
-📖 **세션 노트** — [BRK420 · Foundry 모델·에이전트를 AKS 와 Flex nodes 로 운영](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks/) · [BRK542 · RDMA · ACI 샌드박스 · Agent Grid 아키텍처 심화](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK542-inside-azure-mark-russinovich/)
+📖 **세션 노트** — [BRK420 · Foundry 모델·에이전트를 AKS 와 Flex nodes 로 운영](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks/) · [BRK542 · RDMA · ACI 샌드박스 · Agent Grid 아키텍처 심화](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK542-inside-azure-mark-russinovich/)
 
 ### 3. AI 로 AI 시대의 현대화를 앞당기다 — Azure Catalyst 
 
@@ -3310,7 +3310,7 @@ Cowork 지출 알림은 비용 추정 결과를 보고 설정했고, 청구는 R
 
 (이미지: Microsoft Execution Containers 슬라이드. 에이전트 격리 스펙트럼이 왼쪽에서 오른쪽으로 Process, Session, WSLc, Micro VM, VM, Windows 365 여섯 단계로 나열되고, Windows 365 단계가 강조 표시됨 — ▶ 영상 — Microsoft Execution Containers(MXC) 6단계 에이전트 격리 스펙트럼)
 
-- **OS 내장 에이전트 격리(MXC)**: 지난달 GA 된 **Microsoft Execution Containers**(MXC)는 Windows · Linux · macOS 에서 동작하며, Windows 에서는 OS 자체에 내장돼 가장 깊은 제어와 Intune 기반 런타임 정책 강제를 제공합니다. 세션에서는 Process · Session(Entra 신원 분리) · WSLc · 로컬 Micro VM · VM · Windows 365 로 이어지는 6단계 격리 스펙트럼을 제시했습니다(유형별 현재 GA · Preview · Experimental 구분은 [Key announcements](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/INV643-ai-infrastructure-from-cloud-edge/#key-announcements) 아래 보충 블록 참고). 현재는 잘 설계된 에이전트가 작업에 맞춰 격리 단계를 고르지만, 향후에는 IT 가 정책만 두면 Windows 가 실행 중 자동으로 적절한 격리를 배정할 예정입니다(단계별 실행 흐름은 [Demo highlights](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/INV643-ai-infrastructure-from-cloud-edge/#demo-highlights) 참고).
+- **OS 내장 에이전트 격리(MXC)**: 지난달 GA 된 **Microsoft Execution Containers**(MXC)는 Windows · Linux · macOS 에서 동작하며, Windows 에서는 OS 자체에 내장돼 가장 깊은 제어와 Intune 기반 런타임 정책 강제를 제공합니다. 세션에서는 Process · Session(Entra 신원 분리) · WSLc · 로컬 Micro VM · VM · Windows 365 로 이어지는 6단계 격리 스펙트럼을 제시했습니다(유형별 현재 GA · Preview · Experimental 구분은 [Key announcements](https://daeungo1.github.io/microsoft-ignite-2026/sessions/INV643-ai-infrastructure-from-cloud-edge/#key-announcements) 아래 보충 블록 참고). 현재는 잘 설계된 에이전트가 작업에 맞춰 격리 단계를 고르지만, 향후에는 IT 가 정책만 두면 Windows 가 실행 중 자동으로 적절한 격리를 배정할 예정입니다(단계별 실행 흐름은 [Demo highlights](https://daeungo1.github.io/microsoft-ignite-2026/sessions/INV643-ai-infrastructure-from-cloud-edge/#demo-highlights) 참고).
 - **전용 Cloud PC 와 전사 거버넌스**: 사용자 PC 와 완전히 분리된 환경이 필요한 에이전트에는 **Windows 365 for Agents** 로 보안 Cloud PC 를 할당해 기존 Windows 플릿과 동일하게 관리합니다(Copilot Studio computer-use 도구 제공, Microsoft Foundry 지원 예정, Copilot Credits 적용). **Agent 365 Governance** 역시 Windows 엔드포인트로 확장돼 IT 가 정책을 한 번 설정하면 모든 관리 디바이스의 모든 에이전트에 일괄 적용됩니다.
 - **의미**: 클라우드의 `ACI Agent Sandbox + Agent Grid` 가 서버 쪽 에이전트 경계를 맡는다면, `MXC + Windows 365 for Agents + Agent 365` 는 직원 PC 와 엔드포인트 쪽 에이전트 경계를 OS 레벨에서 완성하는 대칭 구조입니다.
 
@@ -3369,7 +3369,7 @@ Windows 파트에서는 대규모 코딩·업무 에이전트에 격리 런타�
 
 ### 가상 데모 시나리오 — Caldova Pharmaceuticals · Contoso Agent
 
-세션의 세 가지 Azure 라이브 데모는 가상 제약사 **Caldova Pharmaceuticals** 를, Windows MXC 단계별 격리 데모는 가상 IT 보안 매니저 Maria 의 **Contoso agent** 를 배경으로 진행됐습니다(실제 고객사가 아닌 데모 시나리오입니다). 각 데모에서 가져갈 아키텍처 패턴은 아래 [Demo highlights](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/INV643-ai-infrastructure-from-cloud-edge/#demo-highlights) 에 정리했습니다.
+세션의 세 가지 Azure 라이브 데모는 가상 제약사 **Caldova Pharmaceuticals** 를, Windows MXC 단계별 격리 데모는 가상 IT 보안 매니저 Maria 의 **Contoso agent** 를 배경으로 진행됐습니다(실제 고객사가 아닌 데모 시나리오입니다). 각 데모에서 가져갈 아키텍처 패턴은 아래 [Demo highlights](https://daeungo1.github.io/microsoft-ignite-2026/sessions/INV643-ai-infrastructure-from-cloud-edge/#demo-highlights) 에 정리했습니다.
 
 *적용 아이디어*: 국내 금융·제조·공공 고객처럼 망 분리·데이터 주권 요건이 강하거나 기존 Kubernetes·VMware·Windows PC 자산이 큰 조직이라면, **① 클라우드·엣지 실행(기존 AKS + Flex Node · 에어갭 Azure Local + Foundry Local) ② 레거시 전환(Azure Catalyst CAF 랜딩존 파일럿) ③ 엔드포인트 격리·비용 최적화(MXC 정책 + 역할별 AI PC · Windows 365 · Windows Server 2028)** 의 3축으로 단계별 도입을 검토해 볼 수 있습니다.
 
@@ -3510,7 +3510,7 @@ IT 보안 매니저 Maria 의 PC 에서 실행되는 단일 `Contoso agent` 가 
 ## Caveats & open questions
 
 - **Confidential Computing 세부 적용 조건**: 세션 슬라이드에서 공개된 AMD Turin v7 CVM, Nested CVM, AKS 기밀 컨테이너(Kata), Confidential PostgreSQL · Backup · Disk Encryption 등의 지원 리전, 접근 조건(게이트 신청 여부), 원격 증명(attestation) 지원 범위는 세션 안에서 구체적으로 다루지 않았습니다. 실제 도입 전 공식 지원 매트릭스와 위 보충 블록의 최신 안내를 반드시 교차 확인해야 합니다.
-- **AKS Flex Node 의 과금·운영 경계**: 데모 화면에 온프레미스 로컬 모델 컴퓨트는 `Not billed by Azure` 로 표시됐지만, Flex Node 자체의 클라우드 관리 비용이나 지원 하드웨어·OS 요건은 이 세션에서 구체적으로 다루지 않았습니다(세부 설계는 [BRK420](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks/) 및 Microsoft Learn 참고 필요).
+- **AKS Flex Node 의 과금·운영 경계**: 데모 화면에 온프레미스 로컬 모델 컴퓨트는 `Not billed by Azure` 로 표시됐지만, Flex Node 자체의 클라우드 관리 비용이나 지원 하드웨어·OS 요건은 이 세션에서 구체적으로 다루지 않았습니다(세부 설계는 [BRK420](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks/) 및 Microsoft Learn 참고 필요).
 - **Azure Catalyst 의 단축 효과 범위**: 세션은 수개월~반년 작업을 수일로 줄일 수 있다고 강조했지만, 실제 엔터프라이즈 환경에서는 맞춤형 레거시 의존성, 사내 변경 승인 절차, 규제 검증이 소요 시간을 좌우합니다. 데모의 46.5% 비용 절감 수치 역시 가상 기업 Caldova 기준이므로 실제 CMDB 기반 파일럿으로 검증해야 합니다.
 - **Azure Local 단절 운영의 모델·기능 범위**: 에어갭 환경에서 Foundry Local 로 실행 가능한 모델 카탈로그 크기, 하드웨어 최소 사양, 그리고 퍼블릭 Azure 대비 지원 기능 차이는 세션에서 상세 수치가 제시되지 않았습니다.
 - **Windows 파트 하드웨어·출시 시점과 TCO 산출 조건**: NVIDIA GPU 기반 Windows 365 Direct Stream 은 2027년 초 프리뷰, AMD Instinct MI350P 와 NVIDIA DGX Station(GB300)은 Windows Server 2028 GA 시점 지원 예정으로 안내됐습니다. 또한 MXC 의 IT 정책 기반 실시간 자동 격리 선택은 향후 기능이며, 대량 AI 작업의 하이브리드 전환으로 "5년 TCO 를 절반 이상 절감"할 수 있다는 주장의 구체적 산출 조건(모델·사용량·하드웨어 기준)은 세션에서 공개되지 않았습니다.
@@ -3537,9 +3537,9 @@ IT 보안 매니저 Maria 의 PC 에서 실행되는 단일 `Contoso agent` 가 
 
 ## Related sessions
 
-- [BRK542 — Inside Azure with Mark Russinovich](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK542-inside-azure-mark-russinovich/) — Guest RDMA · Blob over RDMA, DACS, ACI AI 샌드박스, Agent Grid, 정보 흐름 통제 아키텍처 심화
-- [BRK420 — Deploy and run Microsoft Foundry models and agents on AKS](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks/) — AKS AI Manager, Flex nodes, Agent Grid 기반 Caldova 데모 및 관리형 vs 자체 관리 선택 기준 심화
-- [KEY01 — Microsoft Ignite opening keynote](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/) — Ignite 2026 전체 발표 흐름 속 Azure AI 프리미티브와 Windows 하이브리드 인텔리전스 위치 확인
+- [BRK542 — Inside Azure with Mark Russinovich](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK542-inside-azure-mark-russinovich/) — Guest RDMA · Blob over RDMA, DACS, ACI AI 샌드박스, Agent Grid, 정보 흐름 통제 아키텍처 심화
+- [BRK420 — Deploy and run Microsoft Foundry models and agents on AKS](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK420-deploy-run-microsoft-foundry-models-agents-aks/) — AKS AI Manager, Flex nodes, Agent Grid 기반 Caldova 데모 및 관리형 vs 자체 관리 선택 기준 심화
+- [KEY01 — Microsoft Ignite opening keynote](https://daeungo1.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/) — Ignite 2026 전체 발표 흐름 속 Azure AI 프리미티브와 Windows 하이브리드 인텔리전스 위치 확인
 - [BRK448 — Run secure agent loops in production with isolated sandboxes at scale](https://ignite.microsoft.com/en-US/sessions/BRK448) — 프로덕션 에이전트 격리 샌드박스 확장 운영 심화
 - [BRK412 — Rethink modernization end to end with agents](https://ignite.microsoft.com/en-US/sessions/BRK412) — Azure Catalyst 의 탐색–설계–실행 엔드투엔드 현대화 심화
 - [BRK442 — Build sovereign AI with Azure Local and Foundry Local](https://ignite.microsoft.com/en-US/sessions/BRK442) — Azure Local 과 Foundry Local 기반 주권·단절 AI 구축 심화
@@ -3551,7 +3551,7 @@ IT 보안 매니저 Maria 의 PC 에서 실행되는 단일 `Contoso agent` 가 
 
 # [KEY01] Microsoft Ignite opening keynote
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/
 - Session: KEY01 · Keynote · Satya Nadella, Judson Althoff · https://ignite.microsoft.com/en-US/sessions/KEY01
 - Status: done · Sources: catalog, transcript, video · Updated: 2026-11-30
 
@@ -3572,7 +3572,7 @@ IT 보안 매니저 Maria 의 PC 에서 실행되는 단일 `Contoso agent` 가 
 
 ## Top highlights
 
-세 의제 순서대로 정리했습니다. 무대에 오른 고객 사례는 [Customer scenarios](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/#customer-scenarios) 에 따로 모았습니다.
+세 의제 순서대로 정리했습니다. 무대에 오른 고객 사례는 [Customer scenarios](https://daeungo1.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/#customer-scenarios) 에 따로 모았습니다.
 
 ### Human Ambition ① Copilot — 혼자 쓰는 도구에서 팀이 함께 일하는 곳으로 
 
@@ -3603,7 +3603,7 @@ Satya 는 Copilot 을 "the new operating system for work" 라고 불렀습니다
 - **Copilot Fusion**: 여러 모델을 orchestrate 하는 composite model family 입니다. 키노트 당일 Terminal-Bench 4.1 에서 Fusion(Max effort)이 coding agent 1위에 올랐고, Satya 는 Claude Code 보다 5 points 높은 점수를 절반이 안 되는 비용으로 냈다고 했습니다. 표에서 바로 아래 순위는 Claude Code 의 Opus 5.5 와 Fable 5.2 입니다.
 - **의미**: 모델 하나를 고르는 대신 **여러 모델을 엮은 시스템**으로 품질과 비용을 함께 잡습니다. 뒤에 나오는 Decision 1.1 · model router 도 같은 흐름입니다.
 
-📖 **세션 노트** — [BRK290 · Copilot Fusion 과 거버넌스](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/) · [BRK278 · Copilot code review](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK278-inside-copilot-code-review-from-context-approval/)
+📖 **세션 노트** — [BRK290 · Copilot Fusion 과 거버넌스](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK290-humans-agents-game-plan-ai-governance-github-enterprise/) · [BRK278 · Copilot code review](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK278-inside-copilot-code-review-from-context-approval/)
 
 ### Intelligence ① Microsoft IQ — 조직의 컨텍스트를 한곳에 모아 어디서나 쓰기 
 
@@ -3612,10 +3612,10 @@ Satya 는 Copilot 을 "the new operating system for work" 라고 불렀습니다
 "Not artificial, yours." Intelligence 의 첫 발표는 **Microsoft IQ** 였습니다. Copilot 밑에 만들어 둔 시스템을 꺼내 **enterprise context management platform** 으로 내놓은 것입니다.
 
 - **재료**: Work IQ(Microsoft 365 협업 데이터), Fabric IQ(Power BI semantic model 의 지표), Foundry IQ(문서 knowledge base), Web IQ(웹 콘텐츠)에 ERP · CRM 을 포함한 **350+ third-party connector** 가 더해집니다.
-- **business plugin**: 업무 프로세스 단위로 skill · 문서 · 데이터를 묶고 전사 기준을 팀이 상속합니다. IT 가 인증하고 Agent 365 로 관리하며, Copilot · Foundry 는 물론 ChatGPT · Claude 에서도 씁니다. 실제 모습은 [Unilever 사례](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/#unilever-iq) 에 있습니다.
+- **business plugin**: 업무 프로세스 단위로 skill · 문서 · 데이터를 묶고 전사 기준을 팀이 상속합니다. IT 가 인증하고 Agent 365 로 관리하며, Copilot · Foundry 는 물론 ChatGPT · Claude 에서도 씁니다. 실제 모습은 [Unilever 사례](https://daeungo1.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/#unilever-iq) 에 있습니다.
 - **의미**: Arun Ulag 은 혜택이 "not to Microsoft, not to the model companies", 고객에게 쌓여야 한다고 했습니다. 모델은 바뀌어도 **컨텍스트는 조직의 자산으로 남습니다.**
 
-📖 **세션 노트** — [BRK300 · Foundry IQ agentic retrieval](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq/) · [BRK310 · Microsoft IQ 에이전트 평가](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK310-evaluation-loop-microsoft-iq/)
+📖 **세션 노트** — [BRK300 · Foundry IQ agentic retrieval](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK300-building-agentic-retrieval-from-diy-foundry-iq/) · [BRK310 · Microsoft IQ 에이전트 평가](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK310-evaluation-loop-microsoft-iq/)
 
 ### Intelligence ② Microsoft Decision 1.1 — "판단" 만 전문으로 하는 모델 
 
@@ -3653,7 +3653,7 @@ Jay Parikh 의 정리는 이렇습니다. **"GitHub is where you build, Fabric i
 - **managed agent harness**: "The same harness we use to power Copilot and GitHub Copilot is now available to you."
 - **개선 루프**: 직접 정의한 private benchmark · eval 로 측정하고, Foundry 가 찾은 개선안의 **배포 여부는 사람이 정합니다.** "All of this learned intelligence stays with you."
 - **MAI 모델**: Code 2 / Code 2 Flash(agentic coding), Cyber 2 Flash(보안), Image 2.7 을 소개했고, **MAI Licensed Weights** 로 MAI 모델을 자사 데이터로 커스터마이즈해 고객의 Azure 환경에서 운영하는 길도 열었습니다.
-- **의미**: 모델은 계속 바뀌니 **우리 기준(eval)으로 측정하고 개선하는 루프**가 자산이 됩니다. 이 루프를 실제로 돌린 것이 [Alaska Airlines 데모](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/#alaska-airlines-foundry-eval) 입니다.
+- **의미**: 모델은 계속 바뀌니 **우리 기준(eval)으로 측정하고 개선하는 루프**가 자산이 됩니다. 이 루프를 실제로 돌린 것이 [Alaska Airlines 데모](https://daeungo1.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/#alaska-airlines-foundry-eval) 입니다.
 
 **세션 외 보충 · Microsoft Foundry Blog (2026-11-17)**
 [From model choice to your durable advantage: Build AI that keeps improving](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/from-model-choice-to-your-durable-advantage-build-ai-that-keeps-improving/4573609) 에 나온 상태:
@@ -3663,7 +3663,7 @@ Jay Parikh 의 정리는 이렇습니다. **"GitHub is where you build, Fabric i
 - **model router**: 지원 프로젝트에서 자동 모델 선택이 기본값, 44개 모델에서 선택.
 - **학습**: Managed Training(SFT · RFT), **Programmed Training public preview**, **Managed Compute GA**.
 
-📖 **세션 노트** — [BRK243 · 에이전트 아키텍처](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK243-how-much-should-you-own-choosing-right-agent/) · [BRK251 · 관측 · 평가 · 최적화](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK251-agents-production-observe-evaluate-optimize-foundry/) · [BRK249 · 개선 루프](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/) · [BRK252 · 모델 학습](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK252-turn-data-into-ai-advantage-training-microsoft-foundry/) · [BRK247 · 토큰 비용](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK247-token-economics-get-more-from-production-ai-budget/)
+📖 **세션 노트** — [BRK243 · 에이전트 아키텍처](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK243-how-much-should-you-own-choosing-right-agent/) · [BRK251 · 관측 · 평가 · 최적화](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK251-agents-production-observe-evaluate-optimize-foundry/) · [BRK249 · 개선 루프](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/) · [BRK252 · 모델 학습](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK252-turn-data-into-ai-advantage-training-microsoft-foundry/) · [BRK247 · 토큰 비용](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK247-token-economics-get-more-from-production-ai-budget/)
 
 ### Intelligence ④ "GitHub is the home for agents" — 에이전트 규모로 다시 짜는 GitHub 과 Azure 
 
@@ -3679,7 +3679,7 @@ Jay Parikh 의 정리는 이렇습니다. **"GitHub is where you build, Fabric i
 **세션 외 보충 · Apps on Azure Blog (2026-11-17)**
 [Run models and agents on your own Kubernetes clusters: AKS at Microsoft Ignite 2026](https://techcommunity.microsoft.com/blog/appsonazureblog/run-models-and-agents-on-your-own-kubernetes-clusters-aks-at-microsoft-ignite-20/4573912) — Foundry hosted agents 를 고객 AKS 클러스터에서 실행하는 **AKS AI Manager for Foundry**, Kata microVM 격리 또는 ACI 기반 serverless 런타임을 고르는 **Agent Sandbox extension** 등 세부 내용.
 
-📖 **세션 노트** — [BRK542 · 에이전트 샌드박스와 Agent Grid](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK542-inside-azure-mark-russinovich/)
+📖 **세션 노트** — [BRK542 · 에이전트 샌드박스와 Agent Grid](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK542-inside-azure-mark-russinovich/)
 
 ### Intelligence ⑤ HorizonDB — 에이전트를 위한 PostgreSQL, 그리고 Fabric 
 
@@ -3705,7 +3705,7 @@ Jay Parikh 의 정리는 이렇습니다. **"GitHub is where you build, Fabric i
 - 에이전트용 기능: pgvector 호환 + DiskANN, BM25, RRF 하이브리드 검색, Apache AGE 그래프, AI Functions · AI Pipelines, PostgreSQL MCP Server.
 - Fabric HorizonDB: 5분 비활성 시 compute 자동 pause, OneLake 기본 mirroring, Fabric Data Warehouse 로 넘겨 실행하는 translytical query.
 
-📖 **세션 노트** — [BRK361 · HorizonDB 아키텍처와 내부 구조](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/)
+📖 **세션 노트** — [BRK361 · HorizonDB 아키텍처와 내부 구조](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK361-azure-horizondb-deep-dive-into-architecture-internals/)
 
 ### Trust ① Perception — 에이전트 팀이 먼저 막고 사람이 승인하는 보안 
 
@@ -3719,7 +3719,7 @@ Jay Parikh 의 정리는 이렇습니다. **"GitHub is where you build, Fabric i
 - **세 팀**: Red team 에이전트는 공격을 시뮬레이션하고, Blue team 은 탐지 · 조사, Green team 은 posture · 코드 · detection 을 고칩니다.
 - **playbook**: 에이전트를 팀으로 묶어 트리거로 자율 실행합니다. 실행 전에 비용과 소요 시간을 보여 주고, 사람의 승인이 필요한 작업은 kanban 에 모읍니다.
 - **기반**: Defender · Entra · Purview · Sentinel 과 **500+ 보안 커넥터**, 하루 **165조가 넘는 시그널**이 컨텍스트가 됩니다. 작업마다 맞는 모델로 라우팅하며 여기에 MAI Cyber 2 가 통합됩니다. Mustafa Suleyman 에 따르면 MAI Cyber 2 Flash 는 CyberGym end-to-end 에서 GPT-6 Astra 를 앞서고 task 당 비용은 2% 미만입니다.
-- **의미**: 보안 운영이 "알림을 사람이 하나씩 처리" 에서 "**에이전트 팀이 먼저 처리하고 사람이 승인**" 으로 넘어갑니다. 자율 공격이 실제로 막힌 장면은 [ARTEX 사례](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/#artex-defender) 에 있습니다.
+- **의미**: 보안 운영이 "알림을 사람이 하나씩 처리" 에서 "**에이전트 팀이 먼저 처리하고 사람이 승인**" 으로 넘어갑니다. 자율 공격이 실제로 막힌 장면은 [ARTEX 사례](https://daeungo1.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/#artex-defender) 에 있습니다.
 
 **세션 외 보충 · Microsoft Perception Blog (2026-11-17)**
 [What's new with Microsoft Perception at Ignite 2026](https://techcommunity.microsoft.com/blog/perception-blog/whats-new-with-microsoft-perception-at-ignite-2026/4571834) — Project Perception 이 Microsoft Perception 으로 GA. Triage Agent 가 일반적인 Defender 큐 알림의 약 80% 를 triage, Okta · Salesforce · AWS 서드파티 시그널 지원, Web App Pen Test Agent 의 독립 벤치마크 결과 등.
@@ -3733,7 +3733,7 @@ Jay Parikh 의 정리는 이렇습니다. **"GitHub is where you build, Fabric i
 
 Agent 365 는 기존 governance · identity · security · management 를 에이전트로 넓히는 **control plane** 입니다. 다른 클라우드와 모델 회사의 에이전트까지 하나의 registry 로 관리하고, 이미 **5천만 개 에이전트**가 등록돼 있습니다.
 
-- **비용 통제**: 에이전트 · 부서 · 개인 단위로 한도와 알림을 걸고, Microsoft 에이전트는 **hard limit** 로 바로 멈출 수 있습니다. 비용이 뛰면 사용량 때문인지 **모델 변경 때문인지** 구분해 보여 줍니다([AT&T 사례](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/#att-agent-365)).
+- **비용 통제**: 에이전트 · 부서 · 개인 단위로 한도와 알림을 걸고, Microsoft 에이전트는 **hard limit** 로 바로 멈출 수 있습니다. 비용이 뛰면 사용량 때문인지 **모델 변경 때문인지** 구분해 보여 줍니다([AT&T 사례](https://daeungo1.github.io/microsoft-ignite-2026/sessions/KEY01-microsoft-ignite-opening-keynote/#att-agent-365)).
 - **Business Analytics**: Satya 의 표현으로 "**an ERP system of AI usage**". 토큰이 아니라 완료된 작업 · 절약 시간 · 만든 가치를 측정하고, 저비용 모델 mix 로 forecast 를 돌려 본 뒤 예산을 Azure subscription 으로 chargeback 합니다. Frontier 고객부터 제공하고, delegated spending policies 와 non-Microsoft agent cost visibility 는 12월 예정입니다.
 - **보안**: 로컬 디바이스의 Shadow AI 탐지(65종 로컬 에이전트), 에이전트별 dynamic agent risk, Intune 연동 차단.
 - **의미**: 에이전트가 수만 개가 되면 질문이 "몇 개 있나" 에서 "**누가, 어떤 모델로, 얼마를 쓰고, 그만한 가치가 있나**" 로 바뀝니다.
@@ -3742,7 +3742,7 @@ Agent 365 는 기존 governance · identity · security · management 를 에이
 - [Introducing Microsoft Agent 365 Business Analytics: Turn AI investment into business value](https://techcommunity.microsoft.com/blog/ai-finops-blog/introducing-microsoft-agent-365-business-analytics-turn-ai-investment-into-busin/4574149) — Frontier 고객 대상 롤아웃, 라이선스 조건, 12월 기능.
 - [What's new in Microsoft Agent 365: Ignite 2026](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753) — 에이전트 트레이스를 Azure Monitor · Application Insights 로 내보내는 Export Agent Activity 등.
 
-📖 **세션 노트** — [BRK253 · Foundry 운영과 Agent 365 정책](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry/)
+📖 **세션 노트** — [BRK253 · Foundry 운영과 Agent 365 정책](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK253-operate-ai-enterprise-scale-microsoft-foundry/)
 
 ## Customer scenarios
 
@@ -3765,7 +3765,7 @@ Unilever 는 한 해 주문 2천만 건, claim 5백만 건을 처리합니다. �
 - **모델 학습**: 긴 instruction 을 가중치로 옮기려고 MAI-Code-2-Flash 를 RFT 로 학습해 **97%**, 비용은 baseline 대비 **98% 절감**했습니다.
 - **조건**: synthetic 정비 기록 150건 × 5 run 평가이고, 비용은 fine-tuned 모델 호스팅을 뺀 예시 추론 비용입니다.
 
-📖 **세션 노트** — [BRK252 · 모델 학습](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK252-turn-data-into-ai-advantage-training-microsoft-foundry/) · [BRK249 · 개선 루프](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/)
+📖 **세션 노트** — [BRK252 · 모델 학습](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK252-turn-data-into-ai-advantage-training-microsoft-foundry/) · [BRK249 · 개선 루프](https://daeungo1.github.io/microsoft-ignite-2026/sessions/BRK249-from-traces-better-agents-foundry-improvement-loop/)
 
 ### 보안 연구자의 ARTEX 테스트 — 자율 AI 공격을 막아 낸 Defender 
 
@@ -3850,7 +3850,7 @@ AT&T 는 **60,000+ 에이전트**를 Agent 365 로 관리합니다. Jeremy Legg(
 
 # [ODSP2115] AI-supported decision making in transport: Optimizing split orders
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/ODSP2115-ai-supported-decision-making-transport-optimizing-split-orders/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/ODSP2115-ai-supported-decision-making-transport-optimizing-split-orders/
 - Session: ODSP2115 · Pre-recorded · Hassan Rashid, Kamil Zukowski · https://ignite.microsoft.com/en-US/sessions/ODSP2115
 - Status: done · Sources: catalog, transcript, video · Updated: 2026-12-09
 
@@ -3945,14 +3945,14 @@ PoC 는 평가 단계입니다. planner 와 에이전트가 같은 건을 어떻
 
 ## Related sessions
 
-- [THR897 — Cloud management for every Windows Server](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/THR897-cloud-management-every-windows-server/) — 매장 수백 곳을 운영하며 ERP · SQL Server 를 옮긴 Levi Strauss 사례
+- [THR897 — Cloud management for every Windows Server](https://daeungo1.github.io/microsoft-ignite-2026/sessions/THR897-cloud-management-every-windows-server/) — 매장 수백 곳을 운영하며 ERP · SQL Server 를 옮긴 Levi Strauss 사례
 - [BRK476 — Activate your retail intelligence: High-value agentic AI use cases](https://ignite.microsoft.com/en-US/sessions/BRK476) — Columbia Sportswear 와 함께 본 리테일 에이전트 AI 활용 사례
 
 ---
 
 # [THR859] One endpoint, every tool: MCP, A2A, and skills in Microsoft Foundry
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/THR859-one-endpoint-every-tool-mcp-a2a-skills-microsoft/
 - Session: THR859 · Theater · Glenn Condron · https://ignite.microsoft.com/en-US/sessions/THR859
 - Status: done · Sources: catalog, video · Updated: 2026-11-29
 
@@ -4067,7 +4067,7 @@ PoC 는 평가 단계입니다. planner 와 에이전트가 같은 건을 어떻
 
 # [THR897] Cloud management for every Windows Server​
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/THR897-cloud-management-every-windows-server/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/THR897-cloud-management-every-windows-server/
 - Session: THR897 · Theater · Theo Tran, Cindy Wan · https://ignite.microsoft.com/en-US/sessions/THR897
 - Status: done · Sources: catalog, transcript, video · Updated: 2026-12-09
 
@@ -4122,7 +4122,7 @@ PoC 는 평가 단계입니다. planner 와 에이전트가 같은 건을 어떻
 
 ## Related sessions
 
-- [ODSP2115 — AI-supported decision making in transport: Optimizing split orders](https://caldova-kr.github.io/microsoft-ignite-2026/sessions/ODSP2115-ai-supported-decision-making-transport-optimizing-split-orders/) — Albert Heijn 공급망의 주문 분할 AI 조언 에이전트 사례
+- [ODSP2115 — AI-supported decision making in transport: Optimizing split orders](https://daeungo1.github.io/microsoft-ignite-2026/sessions/ODSP2115-ai-supported-decision-making-transport-optimizing-split-orders/) — Albert Heijn 공급망의 주문 분할 AI 조언 에이전트 사례
 - [BRK409 — Modernize faster with AI-powered discovery, planning, and execution](https://ignite.microsoft.com/en-US/sessions/BRK409) — Levi Strauss 가 엔터프라이즈 시스템을 현대화하고 1000개 넘는 에이전트를 배포했다고 소개
 - [BRK413 — Govern, secure, and operate anywhere with Azure Arc](https://ignite.microsoft.com/en-US/sessions/BRK413) — Azure Arc 고객으로 Levi's 를 언급한 Arc 세션
 
@@ -4130,7 +4130,7 @@ PoC 는 평가 단계입니다. planner 와 에이전트가 같은 건을 어떻
 
 # [THR979] Follow the Tokens: Finding the Real Cost of Your Foundry AI Models
 
-- URL: https://caldova-kr.github.io/microsoft-ignite-2026/sessions/THR979-follow-tokens-finding-real-cost-foundry-ai-models/
+- URL: https://daeungo1.github.io/microsoft-ignite-2026/sessions/THR979-follow-tokens-finding-real-cost-foundry-ai-models/
 - Session: THR979 · Theater · Toni Pohl · https://ignite.microsoft.com/en-US/sessions/THR979
 - Status: review · Sources: catalog, video · Updated: 2026-11-30
 

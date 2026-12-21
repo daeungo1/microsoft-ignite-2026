@@ -1,4 +1,24 @@
 /* Site agent panel (docs/javascripts/chat.js). Uses the site's --dg-* / --md-* tokens. */
+.icn-spectrum { width: 100%; }
+.icn-spectrum > h2 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.icn-spectrum__controls { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.icn-spectrum__form { display: grid; gap: 0.4rem; margin-bottom: 0.7rem; }
+.icn-spectrum__form > button { justify-self: start; }
+.icn-spectrum__log { display: grid; gap: 0.7rem; }
+.icn-spectrum__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0.5rem; }
+.icn-spectrum__result { overflow-wrap: anywhere; }
+.icn-spectrum__result h3 { margin: 0.4rem 0; font-size: 0.8rem; }
+.icn-spectrum__inspect { margin-block: 0.5rem; }
+.icn-spectrum__inspect summary { cursor: pointer; }
+.icn-spectrum__inspect pre { max-height: 10rem; overflow: auto; white-space: pre-wrap; }
+.icn-spectrum__table { width: 100%; border-collapse: collapse; }
+.icn-spectrum__table :is(th, td) { padding: 0.35rem; border: 1px solid var(--dg-border); text-align: left; }
+.icn-spectrum__list, .icn-spectrum__sources { padding-left: 1rem; }
+.icn-spectrum__card { padding: 0.45rem; margin-block: 0.35rem; border: 1px solid var(--dg-border); border-radius: 0.35rem; }
+.icn-spectrum__card p { margin: 0.2rem 0 0; }
+.icn-spectrum__block { margin-block: 0.4rem; }
+.icn-spectrum__frame { width: 100%; min-height: 15rem; border: 1px solid var(--dg-border); border-radius: 0.35rem; color-scheme: light dark; }
+
 .icn-chat-fab {
   position: fixed;
   right: 1.2rem;

@@ -1,9 +1,25 @@
+---
+description: Microsoft Ignite 2026 세션 노트 개인 포크와 독립 사이트 설정 안내.
+---
+
 # Microsoft Ignite 2026 — Session Notes
 
 Microsoft Ignite 2026(2026-11-17 ~ 20, San Francisco) 세션을 **세션 원문 근거로** 고객·아키텍트 관점에서 정리하는 비공식 노트입니다.
 
-📖 **사이트**: <https://caldova-kr.github.io/microsoft-ignite-2026/>
-🗂️ **전체 세션 목록**: [`catalog/SESSIONS.md`](catalog/SESSIONS.md) · 필터 가능한 [사이트 카탈로그](https://caldova-kr.github.io/microsoft-ignite-2026/catalog/)
+📖 **사이트**: [이 포크의 사이트 설정](#독립-사이트-설정)
+🗂️ **전체 세션 목록**: [`catalog/SESSIONS.md`](catalog/SESSIONS.md)
+
+원본 노트 및 프로젝트: [caldova-kr/microsoft-ignite-2026](https://github.com/caldova-kr/microsoft-ignite-2026).
+
+## 독립 사이트 설정
+
+- **GitHub Pages**: 이 포크의 **Settings → Pages → Build and deployment**에서 **GitHub Actions**를 선택하고,
+  **Settings → Secrets and variables → Actions → Variables**에서 `PAGES_PUBLISH`를 `true`로 설정합니다.
+  **Deploy site** 워크플로를 실행하면 Pages 설정에 게시 주소가 표시됩니다.
+- **다른 주소**: 도메인이나 호스트를 정한 뒤 [`mkdocs.yml`](mkdocs.yml)의 `site_url`을 바꾸고
+  `python tools/build_pages.py`를 실행하면 검색·AI용 사이트 링크도 함께 갱신됩니다.
+- **Azure + Foundry**: GitHub Pages와 독립적으로 사이트와 API를 한 주소에서 호스팅합니다.
+  세 가지 Generative UI 모드 실행과 배포 방법은 [노트 Agent 안내](docs/agent.md#azure-generative-ui-데모)를 참고합니다.
 
 ## 무엇이 들어 있나
 
@@ -47,11 +63,13 @@ python tools/build_pages.py              # 생성물 갱신
 python tools/validate.py && mkdocs serve # 검증 후 미리보기 http://127.0.0.1:8000
 ```
 
-`main` 에 푸시하면 `.github/workflows/deploy-site.yml` 이 검증 후 GitHub Pages 로 배포합니다.
+`main`에 푸시하면 [Deploy site](.github/workflows/deploy-site.yml)가 검증합니다. GitHub Pages 게시는 `PAGES_PUBLISH=true`일 때만 실행됩니다.
 
 ## 사이트 Agent
 
-모든 페이지 우하단 **💬 노트에 물어보기** 는 이 사이트의 노트·카탈로그만 근거로 답하는 Agent 입니다. 서버 없이 브라우저에서 돌고, 모델은 방문자 본인의 GitHub Copilot 을 씁니다. 홈은 기본으로 **📰 소개 화면**(랜딩)을 보여 주고, 오른쪽 위 스위치로 **💬 대화 화면**(ChatGPT 형 전체 화면 대화)을 고를 수 있습니다(`?view=chat` 링크 가능). 구성도·로그인 흐름은 사이트의 [Agent 구조](https://caldova-kr.github.io/microsoft-ignite-2026/agent/) 페이지([`docs/agent/`](docs/agent.md))에 있습니다.
+모든 페이지 우하단 **💬 노트에 물어보기**로 Agent를 엽니다. 홈에서는 **💬 대화 화면**으로 바꿀 수 있습니다(`?view=chat`).
+GitHub Pages는 방문자 본인의 GitHub Copilot을 사용하고, Azure 배포는 로그인 없는 Foundry GenUI 데모를 제공합니다.
+구성도와 두 실행 방식은 [Agent 구조](docs/agent.md)를 참고합니다.
 
 - 로그인: **GitHub 로 로그인** → VS Code 처럼 GitHub 에서 코드를 입력해 승인합니다(device flow). GitHub 엔드포인트에 CORS 가 없어서 그 두 호출만 비밀값·저장 없는 Azure Functions 중계([`relay/`](relay/README.md))를 거칩니다. 토큰은 탭 안(`sessionStorage`)에만 있고, 모델 호출은 브라우저에서 `api.githubcopilot.com` 으로 바로 가며 본인 premium requests 에서 차감됩니다.
 - 지식: MkDocs 가 만드는 `search/search_index.json` 과 `catalog/sessions.json` 만 도구(`get_site_overview` · `search_notes` · `get_note` · `search_catalog` · `get_session`)로 읽습니다. 항상 사이트를 먼저 탐색해 답하고, 노트를 쓰면 다음 배포부터 자동 반영됩니다.
