@@ -30,7 +30,8 @@ function ask(url, mode, settings = {}) {
 test("the same question produces a selection, a composition, and sandbox-ready custom markup", async (t) => {
   const url = await serve(t);
   const config = await (await fetch(`${url}/agent.json`)).json();
-  assert.deepEqual(config.genui, { sample: true, models: ["sample"] });
+  assert.equal(config.genui.sample, true);
+  assert.deepEqual(config.genui.models, ["sample"]);
   const [controlled, declarative, open] = await Promise.all(["controlled", "declarative", "open"].map(async (mode) => {
     const response = await ask(url, mode);
     assert.equal(response.status, 200);
@@ -89,6 +90,32 @@ test("a continuation sends only the bounded prior question and explicit note cod
   assert.equal((await ask(url, "controlled", { question: "BRK243을 보여 줘", context })).status, 200);
   assert.deepEqual(seen[1].notes.map((note) => note.code), ["BRK243"]);
   assert.equal(Object.hasOwn(seen[1], "previousQuestion"), false);
+});
+
+test("the public architecture starter retrieves its indexed TL;DR without a session code in the question", async (t) => {
+  const ground = eligibleNotes({
+    BRK243: { t: "Agent architecture", n: "BRK243-agent-architecture", ds: "Foundry agent options", pr: "done", sb: ["video"] },
+  }, [
+    { location: "sessions/BRK243-agent-architecture/#tldr", title: "TL;DR", text: "<p>Use a Hosted agent when you control the execution loop.</p>" },
+    { location: "sessions/BRK243-agent-architecture/#resources", title: "Resources", text: "<p>Unrelated resources are not evidence.</p>" },
+  ]);
+  const url = await serve(t, {
+    notes: ground, sample: false,
+    infer: async (request) => {
+      const { notes } = JSON.parse(request.input);
+      assert.deepEqual(notes[0].passages, [{ title: "TL;DR", text: "Use a Hosted agent when you control the execution loop." }]);
+      return { answer: "Hosted agent를 선택합니다.", component: "cards", refs: [1] };
+    },
+  });
+  const config = await (await fetch(`${url}/agent.json`)).json();
+  assert.equal(config.genui.starters.length, 1);
+  const { mode, question } = config.genui.starters[0];
+  assert.doesNotMatch(question, /BRK243/);
+  const response = await ask(url, mode, { question });
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.match(result.answer, /Hosted agent/);
+  assert.deepEqual(result.sources.map((note) => note.code), ["BRK243"]);
 });
 
 test("live route uses a bounded request and rejects an unknown evidence id without a sample fallback", async (t) => {

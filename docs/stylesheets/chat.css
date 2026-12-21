@@ -19,6 +19,9 @@
 .icn-spectrum__card { padding: 0.45rem; margin-block: 0.35rem; border: 1px solid var(--dg-border); border-radius: 0.35rem; }
 .icn-spectrum__card p { margin: 0.2rem 0 0; }
 .icn-spectrum__block { margin-block: 0.4rem; }
+.icn-spectrum__steps { padding-left: 1.15rem; }
+.icn-spectrum__steps li { padding-left: 0.2rem; }
+.icn-spectrum__steps p { margin: 0.15rem 0 0.45rem; }
 .icn-spectrum__frame { width: 100%; min-height: 15rem; border: 1px solid var(--dg-border); border-radius: 0.35rem; color-scheme: light dark; }
 
 .icn-chat-fab {
