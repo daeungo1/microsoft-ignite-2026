@@ -138,7 +138,7 @@ test("the public architecture starter retrieves its indexed TL;DR without a sess
   const ground = eligibleNotes({
     BRK243: { t: "Agent architecture", n: "BRK243-agent-architecture", ds: "Foundry agent options", pr: "done", sb: ["video"] },
   }, [
-    { location: "sessions/BRK243-agent-architecture/#tldr", title: "TL;DR", text: "<p>Use a Hosted agent when you control the execution loop.</p>" },
+    { location: "sessions/BRK243-agent-architecture/#tldr", title: "TL;DR", text: "<p>Use a Hosted agent when you control the execution loop.</p><p>Watch the recording or open the slides.</p>" },
     { location: "sessions/BRK243-agent-architecture/#resources", title: "Resources", text: "<p>Unrelated resources are not evidence.</p>" },
   ]);
   const url = await serve(t, {
