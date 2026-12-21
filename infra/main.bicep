@@ -13,7 +13,7 @@ param foundryLocation string = location
 param pagesOrigin string = ''
 
 type modelDeployment = {
-  name: 'gpt-6.1-luna' | 'gpt-6.1-terra' | 'gpt-6-luna'
+  name: 'gpt-6.2-sol' | 'gpt-6.1-luna' | 'gpt-6.1-terra' | 'gpt-6-luna'
   version: string
   sku: 'GlobalStandard' | 'DataZoneStandard' | 'Standard'
   capacity: int

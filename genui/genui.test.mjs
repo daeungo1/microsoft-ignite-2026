@@ -127,8 +127,8 @@ test("the public architecture starter retrieves its indexed TL;DR without a sess
     infer: async (request) => {
       const { notes } = JSON.parse(request.input);
       assert.deepEqual(notes[0].passages, [{ title: "TL;DR", text: "Use a Hosted agent when you control the execution loop." }]);
-      assert.deepEqual(request.text.format.schema.properties.component.enum, ["cards"]);
-      return { answer: "Hosted agent를 선택합니다.", component: "cards", refs: [1] };
+      assert.deepEqual(request.text.format.schema.properties.component.enum, ["decision"]);
+      return { answer: "Hosted agent를 선택합니다.", component: "decision", choice: "hosted", refs: [1] };
     },
   });
   const config = await (await fetch(`${url}/agent.json`)).json();
@@ -140,6 +140,8 @@ test("the public architecture starter retrieves its indexed TL;DR without a sess
   const result = await response.json();
   assert.match(result.answer, /Hosted agent/);
   assert.deepEqual(result.sources.map((note) => note.code), ["BRK243"]);
+  assert.equal(result.view.options.find((item) => item.id === result.view.choice).title, "Hosted agent");
+  assert.equal(result.view.options.length, 3);
 });
 
 test("live route uses a bounded request and rejects an unknown evidence id without a sample fallback", async (t) => {
