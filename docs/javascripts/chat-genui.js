@@ -6,12 +6,6 @@
     declarative: ["Declarative", "개발자가 블록을 등록하고 모델이 어떤 블록을 어떤 순서로 배치할지 정합니다."],
     open: ["Open-ended", "모델이 HTML 구조를 직접 작성합니다. 접이식 상세가 보이면 펼쳐 보세요."]
   };
-  var EXAMPLE = "BRK243과 BRK249 노트의 초점을 비교해 줘";
-  var STARTERS = [
-    { label: "아키텍처와 개선 루프 비교", question: EXAMPLE, mode: "controlled" },
-    { label: "키노트 읽기 가이드", question: "KEY01 키노트의 핵심 포인트를 읽기 가이드로 정리해 줘", mode: "declarative" },
-    { label: "음성 Agent 노트 펼쳐 보기", question: "BRK244 노트의 내용을 접이식 화면으로 구성해 줘", mode: "open" }
-  ];
   var SESSION_KEY = "icn-genui-session:v1";
   var SESSION_LIMIT = 8;
 
@@ -88,12 +82,15 @@
       '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">' +
       "<style>html{color-scheme:light dark}body{font:15px/1.5 system-ui;margin:0;padding:14px;overflow-wrap:anywhere}" +
       "h2,h3{font-size:1em}details,blockquote{margin:8px 0;padding:8px;border:1px solid GrayText;border-radius:8px}" +
-      "summary{cursor:pointer}td,th{padding:5px;border:1px solid GrayText}table{border-collapse:collapse}</style>" +
+      "summary{cursor:pointer}td,th{padding:5px;border:1px solid GrayText}table{border-collapse:collapse}" +
+      "ol{list-style:none;padding:0;counter-reset:stage}ol li{counter-increment:stage;position:relative;padding:8px 8px 8px 40px;margin-bottom:16px;border:1px solid GrayText;border-radius:8px}" +
+      "ol li::before{content:counter(stage);position:absolute;top:8px;left:8px;width:22px;text-align:center;border-radius:50%;background:Highlight;color:HighlightText}" +
+      "ol li:not(:last-child)::after{content:'↓';position:absolute;top:100%;left:13px;font-size:12px;line-height:16px}</style>" +
       "</head><body>" + markup + "</body></html>";
     return el;
   }
 
-  function render(result, root) {
+  function render(result, root, siteRoot) {
     var mode = MODES[result.mode];
     var article = node("article", "", "icn-spectrum__result icn-gen");
     article.dataset.genuiMode = result.mode;
@@ -118,6 +115,15 @@
           section.dataset.block = block.kind;
           if (block.kind === "heading") section.appendChild(node("h3", "노트 읽기 가이드"));
           else if (block.kind === "comparison") section.appendChild(table(items(block.refs)));
+          else if (block.kind === "steps") {
+            var steps = node("ol", "", "icn-spectrum__steps");
+            items(block.refs)[0].passages.forEach(function (passage) {
+              var step = node("li");
+              step.append(node("strong", passage.title), node("p", passage.text));
+              steps.appendChild(step);
+            });
+            section.appendChild(steps);
+          }
           else if (block.kind === "highlight") {
             var note = items(block.refs)[0];
             section.append(node("strong", "핵심 포인트"), node("p", note.highlight || note.summary));
@@ -137,7 +143,8 @@
       result.sources.forEach(function (item) {
         if (!/^\/sessions\/[A-Z]+\d+[A-Z0-9]*-[a-z0-9-]+\/$/i.test(item.url)) return;
         var link = node("a", item.code + " · " + item.title);
-        link.href = item.url;
+        var anchor = item.passages?.length === 1 ? item.passages[0].anchor : "";
+        link.href = new URL(item.url.slice(1) + (/^[a-z0-9-]+$/.test(anchor) ? "#" + anchor : ""), siteRoot);
         var li = node("li");
         li.appendChild(link);
         links.appendChild(li);
@@ -148,7 +155,7 @@
   }
 
   window.IgniteGenui = {
-    create: function (config, body, siteRoot) {
+    create: function (config, body, siteRoot, apiRoot) {
       var session = loadSession(config);
       var host = node("div", "", "icn-spectrum");
       var log = node("div", "", "icn-spectrum__log");
@@ -174,15 +181,19 @@
       send.type = "submit";
       var example = node("button", "같은 질문으로 비교", "icn-chat__chip");
       example.type = "button";
-      example.onclick = function () { question.value = EXAMPLE; question.focus(); };
+      example.hidden = !config.comparisonQuestion;
+      example.onclick = function () { question.value = config.comparisonQuestion; question.focus(); };
       var compare = node("button", "세 모드 한 번에 실행", "icn-chat__send");
       compare.type = "submit";
       controls.appendChild(compare);
       var starter = node("section", "", "icn-spectrum__starters");
       starter.setAttribute("aria-label", "예제 질문");
-      starter.append(node("h3", "예제 질문"), node("p", "예제를 선택하면 해당 모드로 바로 실행합니다.", "icn-chat__fine"));
+      starter.append(node("h3", "Ignite 2026에서 무엇이 궁금하세요?"));
       var starterChips = node("div", "", "icn-chat__chips");
-      STARTERS.forEach(function (item) { starterChips.appendChild(action(item, null, MODES[item.mode][0] + " · ")); });
+      (config.starters || []).forEach(function (item) {
+        starterChips.appendChild(action({ label: item.question, question: item.question, mode: item.mode }, null, MODES[item.mode][0] + " · "));
+      });
+      starter.hidden = !starterChips.childElementCount;
       starter.appendChild(starterChips);
       var row = node("div", "", "icn-chat__row");
       row.append(question, send);
@@ -230,7 +241,7 @@
         entry.setAttribute("aria-label", turn.question);
         var results = node("div", "", turn.compare ? "icn-spectrum__grid" : "");
         entry.append(node("p", turn.question, "icn-chat__msg icn-chat__msg--user"), results);
-        turn.results.forEach(function (result) { render(result, results); });
+        turn.results.forEach(function (result) { render(result, results, siteRoot); });
         log.appendChild(entry);
         return { entry: entry, results: results };
       }
@@ -271,8 +282,8 @@
           for (var id of modes) {
             status.textContent = MODES[id][0] + " 화면을 준비하는 중…";
             try {
-              var response = await fetch(new URL("api/genui", siteRoot), {
-                method: "POST", headers: { "Content-Type": "application/json" },
+              var response = await fetch(new URL("api/genui", apiRoot), {
+                method: "POST", credentials: "omit", headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ mode: id, model: selected, question: text, context: context }), signal: controller.signal
               });
               var result = await response.json();
@@ -281,7 +292,7 @@
                 throw new Error("모델 또는 UI 모드가 바뀌었습니다. 페이지를 새로고침해 주세요.");
               }
               controller.signal.throwIfAborted();
-              render(result, view.results);
+              render(result, view.results, siteRoot);
               turn.results.push(result);
               scroll();
             } catch (error) {

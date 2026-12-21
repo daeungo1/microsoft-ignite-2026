@@ -10,6 +10,7 @@ param imageTag string
 
 param location string = resourceGroup().location
 param foundryLocation string = location
+param pagesOrigin string = ''
 
 type modelDeployment = {
   name: 'gpt-6.1-luna' | 'gpt-6.1-terra' | 'gpt-6-luna'
@@ -134,6 +135,10 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
             {
               name: 'FOUNDRY_MODELS'
               value: join(map(modelDeployments, model => model.name), ',')
+            }
+            {
+              name: 'PAGES_ORIGIN'
+              value: pagesOrigin
             }
           ]
           resources: {

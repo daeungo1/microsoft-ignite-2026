@@ -5,18 +5,20 @@ description: GitHub Pages용 Copilot 노트 Agent와 Azure Foundry 기반 Genera
 
 # 사이트 Agent 구조
 
-GitHub Pages의 Agent는 **브라우저 안에서 동작**합니다. 답변은 방문자 본인의 GitHub Copilot이 만들고, 근거는 이 사이트에 정리된 노트와 카탈로그로 한정됩니다.
+이 포크의 GitHub Pages는 **Azure의 노트 Agent API**를 호출합니다. 로그인 없이 Azure의 Foundry 모델을 사용합니다.
 홈에서 **💬 대화 화면** 으로 전환하거나, 어느 페이지에서든 오른쪽 아래 버튼으로 엽니다.
 
 ## Azure Generative UI 데모
 
 개인 포크의 Azure 빌드는 같은 노트 Agent 패널에서 Foundry 모델을 호출합니다.
 방문자는 GitHub 로그인 없이 질문할 수 있습니다. 모델은 `review`/`done` 상태이고
-영상·트랜스크립트·슬라이드 근거가 있는 노트의 제목과 요약만 사용합니다.
-물어본 내용이 요약에 없으면 답변 대신 근거 부족으로 표시합니다.
+영상·트랜스크립트·슬라이드 근거가 있는 노트의 제목, 요약, 강조점과 지정된 본문 구간을 사용합니다.
+물어본 내용이 그 근거에 없으면 근거 부족으로 표시합니다.
 
-예제 질문에서 **아키텍처와 개선 루프 비교**, **키노트 읽기 가이드**, **음성 Agent 노트 펼쳐 보기**를 바로 실행할 수 있습니다.
-**같은 질문으로 비교**로 `BRK243`과 `BRK249`를 불러오고 **세 모드 한 번에 실행**을 눌러도 됩니다.
+예제 질문에는 실행 순서를 코드로 고정하는 경우의 에이전트 선택(`BRK243`),
+반복 실패를 다음 버전 개선으로 잇는 과정(`BRK249`), Landis의 Teams 상담원 연결(`BRK244`),
+직접 구현과 Foundry IQ Auto의 재검색 책임 차이(`BRK300`)가 있습니다.
+**같은 질문으로 비교**로 아키텍처 선택과 운영 개선에 관한 질문을 불러오고 **세 모드 한 번에 실행**을 눌러도 됩니다.
 같은 질문과 모델로 생성한 세 답변을 한 묶음에서 비교할 수 있습니다. 넓은 화면에서는 나란히 표시합니다.
 각 결과의 **모델이 선택한 구조 보기** 또는 **렌더링된 HTML 보기**를 열면, 모델이 화면의 어느 부분을 정했는지 확인할 수 있습니다.
 
@@ -31,6 +33,9 @@ GitHub Pages의 Agent는 **브라우저 안에서 동작**합니다. 답변은 �
 | Controlled | 날씨·주식 카드처럼 개발자가 완성한 컴포넌트 | 노트 카드 또는 비교 표 중 하나를 모델이 고릅니다. 펼쳐 보면 컴포넌트 이름과 노트 코드가 나옵니다. |
 | Declarative | A2UI 레스토랑 찾기 화면처럼 정해진 블록의 조합 | 제목·강조·목록·비교 블록의 종류와 순서를 모델이 정합니다. 펼쳐 보면 블록 목록이 나옵니다. |
 | Open-ended | 맞춤 HTML 시각화처럼 모델이 화면 구조를 작성 | 모델이 작성한 레이아웃을 격리된 iframe에 표시합니다. 상세 영역이 있으면 펼칠 수 있고, 렌더링된 HTML도 확인할 수 있습니다. |
+
+반복 실패 개선은 네 단계 흐름으로, Landis 사례는 Teams 통화 → AI 응대 → 같은 통화로 상담원 연결을 도식으로 보여 줍니다.
+도식과 함께 근거 노트 링크를 제공하므로 실제 발표 내용을 이어서 읽을 수 있습니다.
 
 [Generative UI Spectrum](https://www.copilotkit.ai/generative-ui-spectrum),
 [CopilotKit Playground](https://github.com/CopilotKit/generative-ui-playground),
@@ -78,7 +83,9 @@ az deployment group create -g $group -f infra/main.bicep -p @params --query prop
 24시간당 120회로 제한합니다. 재시작하면 앱의 호출 카운터가 초기화되므로
 공개 행사의 지속적인 사용량 제한은 별도 게이트웨이와 Azure 모델 쿼터로 관리합니다.
 
-## GitHub Pages Agent
+## GitHub Copilot 기반 정적 사이트 구성
+
+다음은 Azure GenUI 주소 없이 방문자의 GitHub Copilot을 사용하도록 구성할 때의 흐름입니다.
 
 ### 한눈에
 

@@ -3,12 +3,12 @@ import { ManagedIdentityCredential } from "@azure/identity";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolve } from "node:path";
-import { eligibleNotes, findNotes, noEvidence, requestForModel, resultFor, sampleDraft, validContext, validMode } from "./spectrum.mjs";
+import { demoQuestions, eligibleNotes, findNotes, noEvidence, requestForModel, resultFor, sampleDraft, validContext, validMode } from "./spectrum.mjs";
 
 const scope = "https://cognitiveservices.azure.com/.default";
 const site = fileURLToPath(new URL("../_site/", import.meta.url));
 
-export function createApp({ notes, models, infer, sample = false, sitePath = site, limit = 120, now = Date.now }) {
+export function createApp({ notes, models, infer, sample = false, sitePath = site, limit = 120, now = Date.now, pagesOrigin = "" }) {
   const app = express();
   app.disable("x-powered-by");
   app.use((req, res, next) => {
@@ -17,13 +17,28 @@ export function createApp({ notes, models, infer, sample = false, sitePath = sit
   });
 
   app.get("/healthz", (_req, res) => res.json({ status: "ok" }));
-  app.get("/agent.json", (_req, res) => res.set("Cache-Control", "no-store").json({ genui: { sample, models } }));
+  const genui = { sample, models, ...demoQuestions(notes) };
+  function allowPages(req, res, next) {
+    const origin = req.get("origin");
+    res.vary("Origin");
+    if (pagesOrigin && origin === pagesOrigin) {
+      res.set("Access-Control-Allow-Origin", pagesOrigin);
+    } else if (req.method === "OPTIONS" || req.get("sec-fetch-site") === "cross-site") {
+      return res.status(403).json({ error: "이 사이트에서는 노트 Agent API를 사용할 수 없습니다." });
+    }
+    next();
+  }
+  app.get("/agent.json", allowPages, (_req, res) => res.set("Cache-Control", "no-store").json({ genui }));
+  app.options("/api/genui", allowPages, (_req, res) => res.set({
+    "Access-Control-Allow-Methods": "POST",
+    "Access-Control-Allow-Headers": "Content-Type",
+  }).status(204).end());
 
   let calls = [];
   let active = 0;
-  app.post("/api/genui", (req, res, next) => {
+  app.post("/api/genui", allowPages, (req, res, next) => {
     res.set("Cache-Control", "no-store");
-    if (!req.is("application/json") || req.get("sec-fetch-site") === "cross-site") {
+    if (!req.is("application/json")) {
       return res.status(415).json({ error: "이 사이트에서 JSON 요청을 보내 주세요." });
     }
     next();
@@ -99,7 +114,9 @@ export function foundryInference(endpoint, token, fetchImpl = fetch) {
 async function main() {
   const sample = process.argv.includes("--sample");
   const sitePath = resolve(process.env.SITE_DIR || site);
-  const notes = eligibleNotes(JSON.parse(await readFile(resolve(sitePath, "sessions", "notes.json"), "utf8")));
+  const [index, search] = await Promise.all(["sessions/notes.json", "search/search_index.json"]
+    .map(async (path) => JSON.parse(await readFile(resolve(sitePath, path), "utf8"))));
+  const notes = eligibleNotes(index, search.docs);
   if (!notes.length) throw new Error("No eligible published session notes; build MkDocs first.");
   const models = sample ? ["sample"] : [...new Set((process.env.FOUNDRY_MODELS || "").split(",").map((name) => name.trim()).filter(Boolean))];
   if (!models.length) throw new Error("Set FOUNDRY_MODELS to provisioned deployment names.");
@@ -114,7 +131,11 @@ async function main() {
     });
   }
   const port = Number(process.env.PORT ?? 8080);
-  createApp({ notes, models, infer, sample, sitePath }).listen(port, sample ? "127.0.0.1" : "0.0.0.0",
+  const pagesOrigin = process.env.PAGES_ORIGIN || "";
+  if (pagesOrigin && (new URL(pagesOrigin).origin !== pagesOrigin || !pagesOrigin.startsWith("https://"))) {
+    throw new Error("PAGES_ORIGIN must be an HTTPS origin without a trailing slash");
+  }
+  createApp({ notes, models, infer, sample, sitePath, pagesOrigin }).listen(port, sample ? "127.0.0.1" : "0.0.0.0",
     () => console.log(`Ignite notes GenUI listening on ${port} (${sample ? "sample" : "Foundry"})`));
 }
 

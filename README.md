@@ -9,6 +9,8 @@ description: daeungo1의 Microsoft Ignite 2026 노트 Agent와 Generative UI 데
 
 📖 **라이브 데모**: [Azure 노트 Agent 열기](https://ignite-notes-genui.bluegrass-71f67654.eastus2.azurecontainerapps.io/?view=chat)
 
+🌐 **GitHub Pages**: [Ignite 세션 노트와 GenUI](https://daeungo1.github.io/microsoft-ignite-2026/)
+
 🗂️ **전체 세션 목록**: [`catalog/SESSIONS.md`](catalog/SESSIONS.md)
 
 ## 독립 사이트 설정
@@ -16,6 +18,8 @@ description: daeungo1의 Microsoft Ignite 2026 노트 Agent와 Generative UI 데
 - **GitHub Pages**: 이 포크의 **Settings → Pages → Build and deployment**에서 **GitHub Actions**를 선택하고,
   **Settings → Secrets and variables → Actions → Variables**에서 `PAGES_PUBLISH`를 `true`로 설정합니다.
   **Deploy site** 워크플로를 실행하면 Pages 설정에 게시 주소가 표시됩니다.
+- **Pages의 노트 Agent**: Actions 변수 `GENUI_BACKEND_URL`에 Azure 앱의 HTTPS 주소를 설정하고,
+  Azure 앱의 `PAGES_ORIGIN`에는 Pages origin을 설정합니다. 그러면 Pages에서도 로그인 없이 Azure 모델을 호출합니다.
 - **다른 주소**: 도메인이나 호스트를 정한 뒤 [`mkdocs.yml`](mkdocs.yml)의 `site_url`을 바꾸고
   `python tools/build_pages.py`를 실행하면 검색·AI용 사이트 링크도 함께 갱신됩니다.
 - **Azure + Foundry**: GitHub Pages와 독립적으로 사이트와 API를 한 주소에서 호스팅합니다.
@@ -68,12 +72,13 @@ python tools/validate.py && mkdocs serve # 검증 후 미리보기 http://127.0.
 ## 사이트 Agent
 
 모든 페이지 우하단 **💬 노트에 물어보기**로 Agent를 엽니다. 홈에서는 **💬 대화 화면**으로 바꿀 수 있습니다(`?view=chat`).
-GitHub Pages는 방문자 본인의 GitHub Copilot을 사용하고, Azure 배포는 로그인 없는 Foundry GenUI 데모를 제공합니다.
+GitHub Pages와 Azure 데모 모두 로그인 없이 Foundry GenUI를 사용할 수 있습니다.
 구성도와 두 실행 방식은 [Agent 구조](docs/agent.md)를 참고합니다.
 
-- **아키텍처와 개선 루프 비교**: `BRK243`과 `BRK249`의 차이를 Controlled 비교 표로 봅니다.
-- **키노트 읽기 가이드**: `KEY01`의 핵심 포인트를 Declarative 블록으로 조합합니다.
-- **음성 Agent 노트 펼쳐 보기**: `BRK244` 내용을 Open-ended 접이식 화면으로 탐색합니다.
+- **실행 순서를 코드로 고정해야 한다면 Foundry에서 어떤 에이전트를 선택하나요?** Controlled 카드로 관리 책임을 확인합니다.
+- **Foundry의 운영 트레이스에서 반복 실패를 찾으면 다음 버전까지 어떻게 개선하나요?** Declarative 화면에서 개선 단계를 순서대로 읽습니다.
+- **Landis는 Teams 통화를 끊지 않고 어떻게 AI에서 상담원으로 연결했나요?** Open-ended 화면을 펼쳐 실제 연결 방식을 확인합니다.
+- **검색을 직접 구현할 때와 Foundry IQ Auto를 쓸 때, 재검색은 누가 관리하나요?** Open-ended 화면에서 앱과 Auto의 역할 차이를 확인합니다.
 
 답변 아래 **이어서 물어보기**에서 다음 질문을 실행할 수 있습니다. 최근 응답 8개는 같은 탭에만 남으며, **새 대화**로 지웁니다.
 
