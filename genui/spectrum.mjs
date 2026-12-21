@@ -24,12 +24,18 @@ const refs = { type: "array", items: { type: "integer" } };
 const schemas = {
   controlled: object({ answer: text, component: choices(components), refs }),
   declarative: object({ answer: text, blocks: { type: "array", items: object({ kind: choices(blocks), refs }) } }),
-  open: object({ answer: text, markup: text }),
+  open: object({ answer: { type: "string", minLength: 1 }, markup: text }),
 };
 const instructions = {
   controlled: "Choose cards for recommendations or comparison for contrasts. Reference 1–4 candidate ids.",
   declarative: "Compose 1–6 ordered blocks. For a question about a process, choose steps when the relevant note has multiple ordered evidence passages. heading takes no ids; steps and highlight each take one id; comparison takes 2–4; list takes 1–4. Include at least one referenced note.",
-  open: "Author a compact reading explorer as an HTML fragment. For a customer case with evidence, use native details/summary with a .highlight or .title in the summary and .detail inside the expandable section. Use .summary as the overview for every note shown. Do not write literal visible text: use {{1.title}}, {{1.summary}}, {{1.code}}, {{1.highlight}}, or {{1.detail}} with actual candidate ids. Use .highlight and .detail only when available. Do not use attributes, scripts, styles, or links.",
+  open: [
+    "Fill answer first with a direct Korean answer. The placeholder-only rule applies to markup, not to answer.",
+    "For a customer case with detail, author a reading explorer with native details/summary, for example:",
+    "<section><p>{{1.summary}}</p><details><summary>{{1.highlight}}</summary><p>{{1.detail}}</p></details></section>",
+    "In markup, use only title, summary, code, highlight, and detail placeholders with actual candidate ids; no other field paths.",
+    "Use .summary for every note shown; use .highlight and .detail only when nonempty. Do not use attributes, scripts, styles, or links.",
+  ].join(" "),
 };
 const codePattern = /^[A-Z]+\d+[A-Z0-9]*$/;
 
@@ -125,7 +131,10 @@ export function requestForModel(mode, model, question, candidates, context) {
       question,
       ...(context && candidates.some((note) => note.continued) ? { previousQuestion: context.question } : {}),
       notes: candidates.map(({ id, code, title, summary, highlight, passages }) => ({
-        id, code, title, summary, highlight, passages: passages.map(({ title, text }) => ({ title, text })),
+        id, code, title, summary, highlight,
+        ...(mode === "open" ? { detail: passages[0]?.text || "" } : {
+          passages: passages.map(({ title, text }) => ({ title, text })),
+        }),
       })),
     }),
     text: { format: { type: "json_schema", name: `ignite_${mode}`, strict: true, schema: schemas[mode] } },
