@@ -3,7 +3,7 @@ import { ManagedIdentityCredential } from "@azure/identity";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolve } from "node:path";
-import { eligibleNotes, findNotes, noEvidence, requestForModel, resultFor, sampleDraft, validMode } from "./spectrum.mjs";
+import { eligibleNotes, findNotes, noEvidence, requestForModel, resultFor, sampleDraft, validContext, validMode } from "./spectrum.mjs";
 
 const scope = "https://cognitiveservices.azure.com/.default";
 const site = fileURLToPath(new URL("../_site/", import.meta.url));
@@ -28,13 +28,16 @@ export function createApp({ notes, models, infer, sample = false, sitePath = sit
     }
     next();
   }, express.json({ limit: "4kb", inflate: false }), async (req, res) => {
-    const { mode, model, question } = req.body ?? {};
+    const { mode, model, question, context } = req.body ?? {};
     if (!validMode(mode) || !models.includes(model) || typeof question !== "string" ||
         !question.trim() || question.length > 500) {
       return res.status(400).json({ error: "모드와 모델을 선택하고 질문을 500자 이내로 입력해 주세요." });
     }
+    if (context !== undefined && !validContext(context)) {
+      return res.status(400).json({ error: "이전 노트 맥락이 올바르지 않습니다. 새 대화에서 다시 시도해 주세요." });
+    }
     const reply = (result) => res.json({ mode, model, sample, ...result });
-    const candidates = findNotes(notes, question);
+    const candidates = findNotes(notes, question, context);
     if (!candidates.length) return reply(noEvidence());
     const time = now();
     calls = calls.filter((t) => t > time - 86_400_000);
@@ -48,8 +51,8 @@ export function createApp({ notes, models, infer, sample = false, sitePath = sit
       active++;
       calls.push(time);
       const draft = sample ? sampleDraft(mode, question, candidates)
-        : await infer(requestForModel(mode, model, question, candidates), signal);
-      if (!signal.aborted) return reply(resultFor(mode, draft, candidates));
+        : await infer(requestForModel(mode, model, question, candidates, context), signal);
+      if (!signal.aborted) return reply(resultFor(mode, draft, candidates, question));
       signal.throwIfAborted();
     } catch (error) {
       if (controller.signal.aborted) return;

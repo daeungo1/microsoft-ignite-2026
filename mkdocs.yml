@@ -1,10 +1,10 @@
-site_name: Microsoft Ignite 2026 — Session Notes
-site_description: Microsoft Ignite 2026 세션을 세션 원문 근거로 정리한 고객·아키텍트 관점 노트
+site_name: Microsoft Ignite 2026 — GenUI Notes Agent
+site_description: daeungo1의 Ignite 2026 노트 Agent. 질문에 맞춰 세 가지 Generative UI로 세션 노트를 탐색합니다
 site_url: https://daeungo1.github.io/microsoft-ignite-2026/
 repo_url: https://github.com/daeungo1/microsoft-ignite-2026
 repo_name: daeungo1/microsoft-ignite-2026
 edit_uri: edit/main/docs/
-copyright: Unofficial community notes · not affiliated with Microsoft
+copyright: daeungo1 · Generative UI 적용 버전
 
 docs_dir: docs
 site_dir: _site

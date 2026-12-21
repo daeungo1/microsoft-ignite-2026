@@ -7,6 +7,35 @@
     open: ["Open-ended", "모델이 HTML 구조를 직접 작성합니다. 접이식 상세가 보이면 펼쳐 보세요."]
   };
   var EXAMPLE = "BRK243과 BRK249 노트의 초점을 비교해 줘";
+  var STARTERS = [
+    { label: "아키텍처와 개선 루프 비교", question: EXAMPLE, mode: "controlled" },
+    { label: "키노트 읽기 가이드", question: "KEY01 키노트의 핵심 포인트를 읽기 가이드로 정리해 줘", mode: "declarative" },
+    { label: "음성 Agent 노트 펼쳐 보기", question: "BRK244 노트의 내용을 접이식 화면으로 구성해 줘", mode: "open" }
+  ];
+  var SESSION_KEY = "icn-genui-session:v1";
+  var SESSION_LIMIT = 8;
+
+  function loadSession(config) {
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(SESSION_KEY));
+      if (saved && saved.sample === config.sample && Array.isArray(saved.turns)) {
+        return {
+          turns: saved.turns.filter(function (turn) {
+            return turn && typeof turn.question === "string" && Array.isArray(turn.results) && turn.results.length &&
+              turn.results.every(function (result) {
+                return result && MODES[result.mode] && Array.isArray(result.sources) &&
+                  Array.isArray(result.followups) && result.sample === config.sample && config.models.includes(result.model);
+              });
+          }).slice(-SESSION_LIMIT),
+          mode: MODES[saved.mode] ? saved.mode : "controlled",
+          model: config.models.includes(saved.model) ? saved.model : config.models[0]
+        };
+      }
+    } catch (error) {
+      console.warn("GenUI tab session could not be restored:", error.name);
+    }
+    return { turns: [], mode: "controlled", model: config.models[0] };
+  }
 
   function node(tag, text, cls) {
     var el = document.createElement(tag);
@@ -87,9 +116,12 @@
         view.blocks.forEach(function (block) {
           var section = node("section", "", "icn-spectrum__block");
           section.dataset.block = block.kind;
-          if (block.kind === "heading") section.appendChild(node("h3", "공개 노트 비교"));
+          if (block.kind === "heading") section.appendChild(node("h3", "노트 읽기 가이드"));
           else if (block.kind === "comparison") section.appendChild(table(items(block.refs)));
-          else section.appendChild(list(items(block.refs), block.kind === "highlight" ? "cards" : ""));
+          else if (block.kind === "highlight") {
+            var note = items(block.refs)[0];
+            section.append(node("strong", "핵심 포인트"), node("p", note.highlight || note.summary));
+          } else section.appendChild(list(items(block.refs), ""));
           article.appendChild(section);
         });
       } else {
@@ -117,6 +149,7 @@
 
   window.IgniteGenui = {
     create: function (config, body, siteRoot) {
+      var session = loadSession(config);
       var host = node("div", "", "icn-spectrum");
       var log = node("div", "", "icn-spectrum__log");
       var status = node("p", "", "icn-chat__status");
@@ -125,8 +158,11 @@
       var controls = node("div", "", "icn-spectrum__controls");
       var mode = select("Generative UI 모드", Object.keys(MODES).map(function (id) { return [id, MODES[id][0]]; }));
       var model = select("Foundry 모델", config.models.map(function (id) { return [id, config.sample ? "샘플" : id]; }));
-      var guide = node("p", MODES.controlled[1], "icn-chat__fine");
-      mode.onchange = function () { guide.textContent = MODES[mode.value][1]; };
+      mode.value = session.mode;
+      model.value = session.model;
+      var guide = node("p", MODES[mode.value][1], "icn-chat__fine");
+      mode.onchange = function () { guide.textContent = MODES[mode.value][1]; saveSession(); };
+      model.onchange = saveSession;
       controls.append(mode, model);
       var question = node("textarea", "", "icn-chat__input");
       question.setAttribute("aria-label", "GenUI 질문");
@@ -142,37 +178,102 @@
       var compare = node("button", "세 모드 한 번에 실행", "icn-chat__send");
       compare.type = "submit";
       controls.appendChild(compare);
+      var starter = node("section", "", "icn-spectrum__starters");
+      starter.setAttribute("aria-label", "예제 질문");
+      starter.append(node("h3", "예제 질문"), node("p", "예제를 선택하면 해당 모드로 바로 실행합니다.", "icn-chat__fine"));
+      var starterChips = node("div", "", "icn-chat__chips");
+      STARTERS.forEach(function (item) { starterChips.appendChild(action(item, null, MODES[item.mode][0] + " · ")); });
+      starter.appendChild(starterChips);
       var row = node("div", "", "icn-chat__row");
       row.append(question, send);
       form.append(controls, guide, example, row);
-      host.append(node("h2", "Generative UI 데모"),
-        node("p", config.sample ? "로컬 샘플 · 실제 모델을 호출하지 않습니다." : "Azure AI · GitHub 로그인 없이 사용할 수 있습니다."),
-        form, status, log);
+      host.append(node("h2", "Generative UI 노트 Agent"),
+        node("p", config.sample ? "로컬 샘플 · 실제 모델을 호출하지 않습니다." : "daeungo1 GenUI · Azure AI · 로그인 없이 시작"),
+        starter, log, status, form);
       var pending = null;
-      form.onsubmit = async function (event) {
-        event.preventDefault();
-        if (pending) { pending.abort(); return; }
-        var text = question.value.trim();
-        if (!text) { status.textContent = "질문을 입력해 주세요."; return; }
-        var modes = event.submitter === compare ? Object.keys(MODES) : [mode.value];
+
+      function saveSession() {
+        try {
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+            sample: config.sample, mode: mode.value, model: model.value, turns: session.turns
+          }));
+        } catch (error) {
+          console.warn("GenUI tab session could not be saved:", error.name);
+        }
+      }
+
+      function evidence(turn) {
+        return turn && turn.results.find(function (result) { return result.sources.length; });
+      }
+
+      function contextFor(turn) {
+        var source = evidence(turn);
+        return source ? { question: turn.question, codes: source.sources.map(function (note) { return note.code; }) } : undefined;
+      }
+
+      function action(item, turn, prefix) {
+        var button = node("button", (prefix || "") + item.label, "icn-chat__chip");
+        button.type = "button";
+        button.title = item.question;
+        button.onclick = function () {
+          if (pending) return;
+          mode.value = item.mode;
+          guide.textContent = MODES[item.mode][1];
+          question.value = item.question;
+          run(item.question, [item.mode], contextFor(turn));
+        };
+        return button;
+      }
+
+      function drawTurn(turn) {
+        var entry = node("section", "", "icn-spectrum__entry");
+        entry.setAttribute("aria-label", turn.question);
+        var results = node("div", "", turn.compare ? "icn-spectrum__grid" : "");
+        entry.append(node("p", turn.question, "icn-chat__msg icn-chat__msg--user"), results);
+        turn.results.forEach(function (result) { render(result, results); });
+        log.appendChild(entry);
+        return { entry: entry, results: results };
+      }
+
+      function drawFollowups(turn, entry) {
+        var source = evidence(turn);
+        if (!source || !source.followups.length) return;
+        var follow = node("section", "", "icn-spectrum__followups");
+        follow.setAttribute("aria-label", "이어서 물어보기");
+        var chips = node("div", "", "icn-chat__chips");
+        source.followups.forEach(function (item) { chips.appendChild(action(item, turn)); });
+        follow.append(node("h3", "이어서 물어보기"), chips);
+        entry.appendChild(follow);
+      }
+
+      function scroll() { body.scrollTop = body.scrollHeight; }
+
+      session.turns.forEach(function (turn) { drawFollowups(turn, drawTurn(turn).entry); });
+
+      function lockControls(locked) {
+        compare.disabled = example.disabled = mode.disabled = model.disabled = question.disabled = locked;
+        host.querySelectorAll(".icn-spectrum__starters button, .icn-spectrum__followups button").forEach(function (button) {
+          button.disabled = locked;
+        });
+      }
+
+      async function run(text, modes, context) {
+        if (!text || pending) return;
         var selected = model.value;
         var controller = pending = new AbortController();
         send.textContent = "중지";
-        compare.disabled = true;
-        while (log.childElementCount >= 12) log.lastElementChild.remove();
-        var entry = node("section", "", "icn-spectrum__entry");
-        entry.setAttribute("aria-label", text);
-        var results = node("div", "", modes.length > 1 ? "icn-spectrum__grid" : "");
-        entry.append(node("p", text, "icn-chat__msg icn-chat__msg--user"), results);
-        log.prepend(entry);
-        var completed = 0;
+        lockControls(true);
+        while (log.childElementCount >= SESSION_LIMIT) log.firstElementChild.remove();
+        var turn = { question: text, compare: modes.length > 1, results: [] };
+        var view = drawTurn(turn);
+        scroll();
         try {
           for (var id of modes) {
             status.textContent = MODES[id][0] + " 화면을 준비하는 중…";
             try {
               var response = await fetch(new URL("api/genui", siteRoot), {
                 method: "POST", headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ mode: id, model: selected, question: text }), signal: controller.signal
+                body: JSON.stringify({ mode: id, model: selected, question: text, context: context }), signal: controller.signal
               });
               var result = await response.json();
               if (!response.ok) throw new Error(result.error || "데모 요청이 실패했습니다.");
@@ -180,27 +281,65 @@
                 throw new Error("모델 또는 UI 모드가 바뀌었습니다. 페이지를 새로고침해 주세요.");
               }
               controller.signal.throwIfAborted();
-              render(result, results);
-              completed++;
+              render(result, view.results);
+              turn.results.push(result);
+              scroll();
             } catch (error) {
               controller.signal.throwIfAborted();
-              results.appendChild(node("p", MODES[id][0] + ": " + error.message, "icn-chat__error"));
+              view.results.appendChild(node("p", MODES[id][0] + ": " + error.message, "icn-chat__error"));
             }
           }
-          status.textContent = modes.length + "개 중 " + completed + "개 응답을 표시했습니다.";
+          status.textContent = modes.length + "개 중 " + turn.results.length + "개 응답을 표시했습니다.";
         } catch (error) {
-          status.textContent = controller.signal.aborted ? "중지했습니다." : error.message;
+          if (pending === controller) status.textContent = controller.signal.aborted ? "중지했습니다." : error.message;
         } finally {
-          pending = null;
-          send.textContent = "보내기";
-          compare.disabled = false;
+          if (pending === controller) {
+            if (turn.results.length) {
+              session.turns = session.turns.concat(turn).slice(-SESSION_LIMIT);
+              saveSession();
+              drawFollowups(turn, view.entry);
+              if (!turn.compare && question.value === text) question.value = "";
+            }
+            idle();
+            scroll();
+          }
+        }
+      }
+
+      function idle() {
+        pending = null;
+        send.textContent = "보내기";
+        lockControls(false);
+      }
+
+      form.onsubmit = function (event) {
+        event.preventDefault();
+        if (pending) { pending.abort(); return; }
+        var text = question.value.trim();
+        if (!text) { status.textContent = "질문을 입력해 주세요."; return; }
+        var modes = event.submitter === compare ? Object.keys(MODES) : [mode.value];
+        run(text, modes, contextFor(session.turns.findLast(evidence)));
+      };
+      question.onkeydown = function (event) {
+        if (event.key === "Enter" && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+          event.preventDefault();
+          form.requestSubmit(send);
         }
       };
       return {
-        mount: function () { if (!body.contains(host)) body.replaceChildren(host); },
+        mount: function () { if (!body.contains(host)) { body.replaceChildren(host); scroll(); } },
         focus: function () { question.focus(); },
         ask: function (text) { question.value = text.slice(0, 500); question.focus(); },
-        reset: function () { if (pending) pending.abort(); log.replaceChildren(); status.textContent = ""; question.value = ""; }
+        reset: function () {
+          if (pending) pending.abort();
+          idle();
+          session.turns = [];
+          saveSession();
+          log.replaceChildren();
+          status.textContent = "새 대화를 시작했습니다.";
+          question.value = "";
+          question.focus();
+        }
       };
     }
   };

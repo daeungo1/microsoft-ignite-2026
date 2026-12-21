@@ -1,6 +1,8 @@
 /* Site agent panel (docs/javascripts/chat.js). Uses the site's --dg-* / --md-* tokens. */
 .icn-spectrum { width: 100%; }
 .icn-spectrum > h2 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.icn-spectrum__starters, .icn-spectrum__followups { margin-block: 0.65rem; }
+.icn-spectrum__starters h3, .icn-spectrum__followups h3 { margin: 0 0 0.3rem; font-size: 0.8rem; }
 .icn-spectrum__controls { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .icn-spectrum__form { display: grid; gap: 0.4rem; margin-bottom: 0.7rem; }
 .icn-spectrum__form > button { justify-self: start; }

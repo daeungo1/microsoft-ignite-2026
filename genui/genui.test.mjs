@@ -56,6 +56,41 @@ test("requests without matching notes or with unregistered input do not spend a 
   assert.equal(spent, 0);
 });
 
+test("follow-up chips use grounded notes and previous questions resolve only in a continuation", async (t) => {
+  const url = await serve(t);
+  const first = await (await ask(url, "controlled")).json();
+  const followup = first.followups.find((item) => item.mode === "declarative");
+  assert.ok(followup);
+  const context = { question, codes: first.sources.map((note) => note.code) };
+  const next = await (await ask(url, followup.mode, { question: followup.question, context })).json();
+  assert.deepEqual(next.sources.map((note) => note.code), context.codes);
+  assert.ok(next.followups.every((item) => item.question !== followup.question));
+
+  const ordinal = await (await ask(url, "controlled", { question: "두 번째 노트의 초점은?", context })).json();
+  assert.deepEqual(ordinal.sources.map((note) => note.code), ["BRK249"]);
+  const fresh = await (await ask(url, "controlled", { question: "달 표면의 온도", context })).json();
+  assert.equal(fresh.view, null);
+  assert.equal((await ask(url, "controlled", { context: { ...context, codes: ["not-a-code"] } })).status, 400);
+});
+
+test("a continuation sends only the bounded prior question and explicit note codes take priority", async (t) => {
+  const seen = [];
+  const url = await serve(t, {
+    sample: false,
+    infer: async (request) => {
+      seen.push(JSON.parse(request.input));
+      return { answer: "근거", component: "cards", refs: [1] };
+    },
+  });
+  const context = { question, codes: ["BRK249", "BRK243"] };
+  assert.equal((await ask(url, "controlled", { question: "첫 번째 노트를 보여 줘", context })).status, 200);
+  assert.deepEqual(seen[0].notes.map((note) => note.code), ["BRK249"]);
+  assert.equal(seen[0].previousQuestion, question);
+  assert.equal((await ask(url, "controlled", { question: "BRK243을 보여 줘", context })).status, 200);
+  assert.deepEqual(seen[1].notes.map((note) => note.code), ["BRK243"]);
+  assert.equal(Object.hasOwn(seen[1], "previousQuestion"), false);
+});
+
 test("live route uses a bounded request and rejects an unknown evidence id without a sample fallback", async (t) => {
   const url = await serve(t, {
     models: ["gpt-6.1-terra"], sample: false, limit: 1,
