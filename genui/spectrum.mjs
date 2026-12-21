@@ -8,11 +8,13 @@ const scenarios = [
   { mode: "controlled", codes: ["BRK243"], question: "실행 순서를 코드로 고정해야 한다면 Foundry에서 어떤 에이전트를 선택하나요?" },
   { mode: "declarative", codes: ["BRK249"], question: "Foundry의 운영 트레이스에서 반복 실패를 찾으면 다음 버전까지 어떻게 개선하나요?" },
   { mode: "open", codes: ["BRK244"], question: "Landis는 Teams 통화를 끊지 않고 어떻게 AI에서 상담원으로 연결했나요?" },
+  { mode: "open", codes: ["BRK300"], question: "검색을 직접 구현할 때와 Foundry IQ Auto를 쓸 때, 재검색은 누가 관리하나요?" },
 ];
 const passageAnchors = {
   BRK243: ["tldr"],
   BRK249: ["establish", "identify", "optimize", "validate-and-repeat"],
   BRK244: ["landis-technologies-teams"],
+  BRK300: ["tldr"],
 };
 const trusted = new Set(["video", "transcript", "slides"]);
 const object = (properties) => ({
@@ -184,6 +186,7 @@ function followupsFor(sources, question) {
     BRK243: { label: "관리 책임의 차이", question: "이 노트에서 Hosted agent를 쓰면 팀과 Foundry가 각각 무엇을 관리하나요?", mode: "controlled" },
     BRK249: { label: "수정안은 어떻게 검증하나요?", question: "이 노트에서 Agent Optimizer가 비교한 수정안을 배포 전후에 어떻게 검증하나요?", mode: "declarative" },
     BRK244: { label: "상담원이 이어받는 정보", question: "이 노트에서 상담원이 같은 Teams 통화에 합류할 때 어떤 정보를 받나요?", mode: "open" },
+    BRK300: { label: "팀에 남는 책임", question: "이 노트에서 Foundry IQ Auto가 검색 루프를 맡아도 팀은 무엇을 결정하고 평가하나요?", mode: "open" },
   };
   const suggestions = [
     { label: `${first} 읽기 카드`, question: `${first} 노트의 핵심을 카드로 정리해 줘`, mode: "controlled" },

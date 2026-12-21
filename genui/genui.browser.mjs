@@ -69,11 +69,16 @@ try {
     } else {
       const detail = result.locator("iframe").contentFrame();
       await detail.locator("summary").click();
-      assert.match(await detail.locator("details[open] p").innerText(), /Teams Phone Extensibility.*Azure Communication Services/s);
+      const { code, expected } = question.startsWith("Landis")
+        ? { code: "BRK244", expected: /Teams Phone Extensibility.*Azure Communication Services/s }
+        : { code: "BRK300", expected: /쿼리 분해.*재검색.*Foundry IQ Auto/s };
+      assert.match(await detail.locator("details[open] p").innerText(), expected);
+      assert.ok((await result.getByRole("link").getAttribute("href")).includes(code));
     }
     await agent.getByRole("region", { name: question, exact: true }).getByRole("region", { name: "이어서 물어보기" }).waitFor();
   }
-  console.log("Verified the three Ignite-specific starters and their rendered evidence, comparison, follow-up, and tab session.");
+  assert.equal(starters.length, 4);
+  console.log("Verified four Ignite-specific starters across the three UI modes, rendered evidence, comparison, follow-up, and tab session.");
 } finally {
   await browser?.close();
   await new Promise((done) => server.close(done));
