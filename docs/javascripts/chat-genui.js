@@ -18,7 +18,7 @@
             return turn && typeof turn.question === "string" && Array.isArray(turn.results) && turn.results.length &&
               turn.results.every(function (result) {
                 return result && MODES[result.mode] && Array.isArray(result.sources) &&
-                  Array.isArray(result.followups) && result.sample === config.sample && config.models.includes(result.model);
+                  Array.isArray(result.followups) && result.sample === config.sample && typeof result.model === "string";
               });
           }).slice(-SESSION_LIMIT),
           mode: MODES[saved.mode] ? saved.mode : "controlled",
@@ -72,6 +72,24 @@
     return el;
   }
 
+  function architectureCard(view) {
+    var panel = node("section", "", "icn-spectrum__decision");
+    panel.appendChild(node("h4", "Foundry 에이전트 선택"));
+    var options = node("ul", "", "icn-spectrum__options");
+    view.options.forEach(function (item) {
+      var selected = item.id === view.choice;
+      var card = node("li", "", "icn-spectrum__option");
+      if (selected) {
+        card.dataset.recommended = "true";
+        card.appendChild(node("span", "추천 선택", "icn-spectrum__badge"));
+      }
+      card.append(node("strong", item.title), node("p", item.criterion), node("small", item.owner));
+      options.appendChild(card);
+    });
+    panel.appendChild(options);
+    return panel;
+  }
+
   function frame(markup) {
     var el = node("iframe", "", "icn-spectrum__frame");
     el.title = "Open-ended GenUI · 모델이 생성한 레이아웃";
@@ -83,9 +101,14 @@
       "<style>html{color-scheme:light dark}body{font:15px/1.5 system-ui;margin:0;padding:14px;overflow-wrap:anywhere}" +
       "h2,h3{font-size:1em}details,blockquote{margin:8px 0;padding:8px;border:1px solid GrayText;border-radius:8px}" +
       "summary{cursor:pointer}td,th{padding:5px;border:1px solid GrayText}table{border-collapse:collapse}" +
-      "ol{list-style:none;padding:0;counter-reset:stage}ol li{counter-increment:stage;position:relative;padding:8px 8px 8px 40px;margin-bottom:16px;border:1px solid GrayText;border-radius:8px}" +
+      "ol{list-style:none;padding:0;counter-reset:stage}ol li{counter-increment:stage;position:relative;padding:8px 8px 8px 40px;margin-bottom:16px;border:1px solid GrayText;border-radius:8px;background:color-mix(in srgb,Highlight 9%,Canvas)}" +
       "ol li::before{content:counter(stage);position:absolute;top:8px;left:8px;width:22px;text-align:center;border-radius:50%;background:Highlight;color:HighlightText}" +
-      "ol li:not(:last-child)::after{content:'↓';position:absolute;top:100%;left:13px;font-size:12px;line-height:16px}</style>" +
+      "ol li:not(:last-child)::after{content:'↓';position:absolute;top:100%;left:13px;font-size:12px;line-height:16px}" +
+      "dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;margin:12px 0}" +
+      "dt,dd{margin:0;padding:7px 9px;border:1px solid GrayText;background:color-mix(in srgb,Highlight 9%,Canvas)}" +
+      "dt{grid-row:1;font-weight:bold;border-radius:8px 8px 0 0}dd{grid-row:2;border-top:0;border-radius:0 0 8px 8px}" +
+      "dt:first-of-type,dd:first-of-type{grid-column:1}dt:nth-of-type(2),dd:nth-of-type(2){grid-column:2}" +
+      "blockquote{border-inline-start:4px solid Highlight}</style>" +
       "</head><body>" + markup + "</body></html>";
     return el;
   }
@@ -94,20 +117,27 @@
     var mode = MODES[result.mode];
     var article = node("article", "", "icn-spectrum__result icn-gen");
     article.dataset.genuiMode = result.mode;
-    article.append(node("h3", mode[0] + " · " + (result.sample ? "샘플 (모델 미호출)" : result.model)),
-      node("p", mode[1], "icn-chat__fine"), node("p", result.answer));
+    var title = node("h3");
+    title.append(node("span", mode[0], "icn-spectrum__mode"),
+      node("span", result.sample ? "샘플 (모델 미호출)" : result.model, "icn-spectrum__model"));
+    article.append(title, node("p", result.answer, "icn-spectrum__answer"));
     var view = result.view;
     if (view) {
       function items(refs) {
         return refs.map(function (id) { return result.sources.find(function (item) { return item.id === id; }); });
       }
-      var decision;
+      var structure;
       if (result.mode === "controlled") {
         article.dataset.component = view.component;
-        decision = { component: view.component, notes: items(view.refs).map(function (item) { return item.code; }) };
-        article.appendChild(view.component === "comparison" ? table(items(view.refs)) : list(items(view.refs), "cards"));
+        structure = { component: view.component, notes: items(view.refs).map(function (item) { return item.code; }) };
+        if (view.component === "decision") {
+          structure.choice = view.choice;
+          article.appendChild(architectureCard(view));
+        } else {
+          article.appendChild(view.component === "comparison" ? table(items(view.refs)) : list(items(view.refs), "cards"));
+        }
       } else if (result.mode === "declarative") {
-        decision = view.blocks.map(function (block) {
+        structure = view.blocks.map(function (block) {
           return { block: block.kind, notes: items(block.refs).map(function (item) { return item.code; }) };
         });
         view.blocks.forEach(function (block) {
@@ -131,12 +161,12 @@
           article.appendChild(section);
         });
       } else {
-        decision = view.html;
+        structure = view.html;
         article.appendChild(frame(view.html));
       }
       var inspect = node("details", "", "icn-spectrum__inspect");
       var pre = node("pre");
-      pre.appendChild(node("code", typeof decision === "string" ? decision : JSON.stringify(decision, null, 2)));
+      pre.appendChild(node("code", typeof structure === "string" ? structure : JSON.stringify(structure, null, 2)));
       inspect.append(node("summary", result.mode === "open" ? "렌더링된 HTML 보기" : "모델이 선택한 구조 보기"), pre);
       article.appendChild(inspect);
       var links = node("ul", "", "icn-spectrum__sources");
@@ -239,8 +269,10 @@
       function drawTurn(turn) {
         var entry = node("section", "", "icn-spectrum__entry");
         entry.setAttribute("aria-label", turn.question);
+        var questionBlock = node("header", "", "icn-spectrum__question");
+        questionBlock.append(node("span", "질문", "icn-spectrum__label"), node("p", turn.question));
         var results = node("div", "", turn.compare ? "icn-spectrum__grid" : "");
-        entry.append(node("p", turn.question, "icn-chat__msg icn-chat__msg--user"), results);
+        entry.append(questionBlock, results);
         turn.results.forEach(function (result) { render(result, results, siteRoot); });
         log.appendChild(entry);
         return { entry: entry, results: results };

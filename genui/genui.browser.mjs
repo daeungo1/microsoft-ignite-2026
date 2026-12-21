@@ -60,7 +60,10 @@ try {
     await result.waitFor();
     if (mode === "controlled") {
       assert.match(await result.getByRole("link").getAttribute("href"), /\/BRK243-/);
-      await result.locator(".icn-spectrum__card").waitFor();
+      assert.equal(await result.getAttribute("data-component"), "decision");
+      const options = result.locator(".icn-spectrum__option");
+      assert.equal(await options.count(), 3);
+      assert.match(await options.filter({ hasText: "추천 선택" }).innerText(), /Hosted agent.*실행 순서/s);
     } else if (mode === "declarative") {
       const steps = result.locator("[data-block=steps] li");
       assert.equal(await steps.count(), 4);
@@ -75,10 +78,19 @@ try {
       assert.match(await detail.locator("details[open] p").innerText(), expected);
       assert.ok((await result.getByRole("link").getAttribute("href")).includes(code));
       if (code === "BRK244") assert.equal(await detail.locator("ol > li").count(), 3);
+      else {
+        assert.deepEqual(await detail.locator("dl dt").allTextContents(), ["직접 구현", "Foundry IQ Auto"]);
+        assert.match(await detail.locator("blockquote").innerText(), /지식 소스.*평가/);
+      }
     }
     await agent.getByRole("region", { name: question, exact: true }).getByRole("region", { name: "이어서 물어보기" }).waitFor();
   }
   assert.equal(starters.length, 4);
+  const turns = agent.locator(".icn-spectrum__entry");
+  assert.equal(await turns.count(), 4);
+  assert.equal(await turns.locator(".icn-spectrum__question").count(), 4);
+  const accents = await agent.locator(".icn-spectrum__mode").evaluateAll((labels) => labels.map((label) => getComputedStyle(label).color));
+  assert.equal(new Set(accents).size, 3);
   console.log("Verified four Ignite-specific starters across the three UI modes, rendered evidence, comparison, follow-up, and tab session.");
 } finally {
   await browser?.close();

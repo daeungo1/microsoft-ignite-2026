@@ -14,6 +14,7 @@ description: GitHub Pages용 Copilot 노트 Agent와 Azure Foundry 기반 Genera
 방문자는 GitHub 로그인 없이 질문할 수 있습니다. 모델은 `review`/`done` 상태이고
 영상·트랜스크립트·슬라이드 근거가 있는 노트의 제목, 요약, 강조점과 지정된 본문 구간을 사용합니다.
 물어본 내용이 그 근거에 없으면 근거 부족으로 표시합니다.
+라이브 Agent는 기본 모델로 `gpt-6.2-sol`을 사용합니다.
 
 예제 질문에는 실행 순서를 코드로 고정하는 경우의 에이전트 선택(`BRK243`),
 반복 실패를 다음 버전 개선으로 잇는 과정(`BRK249`), Landis의 Teams 상담원 연결(`BRK244`),
@@ -34,7 +35,9 @@ description: GitHub Pages용 Copilot 노트 Agent와 Azure Foundry 기반 Genera
 | Declarative | A2UI 레스토랑 찾기 화면처럼 정해진 블록의 조합 | 제목·강조·목록·비교 블록의 종류와 순서를 모델이 정합니다. 펼쳐 보면 블록 목록이 나옵니다. |
 | Open-ended | 맞춤 HTML 시각화처럼 모델이 화면 구조를 작성 | 모델이 작성한 레이아웃을 격리된 iframe에 표시합니다. 상세 영역이 있으면 펼칠 수 있고, 렌더링된 HTML도 확인할 수 있습니다. |
 
+실행 순서를 제어할 때는 추천 선택과 두 대안을 결정 카드로 보여 줍니다.
 반복 실패 개선은 네 단계 흐름으로, Landis 사례는 Teams 통화 → AI 응대 → 같은 통화로 상담원 연결을 도식으로 보여 줍니다.
+Foundry IQ 질문에서는 직접 구현과 Auto의 역할을 두 갈래로 나누고, 팀에 남는 책임을 따로 표시합니다.
 도식과 함께 근거 노트 링크를 제공하므로 실제 발표 내용을 이어서 읽을 수 있습니다.
 
 [Generative UI Spectrum](https://www.copilotkit.ai/generative-ui-spectrum),
@@ -63,7 +66,7 @@ SKU, 용량을 확인합니다. 운영자에게 리소스 생성, 레지스트�
 다음 예에서 `$group`, `$region`, `$foundryRegion`, `$registry`, `$app`, `$imageTag`는
 선택한 리소스와 Git 커밋 기반 이미지 태그로 설정합니다. `$modelsJson`은 실제로 확인한
 `name`, `version`, `sku`, `capacity` 객체를 담은 JSON 배열 문자열입니다.
-지원되는 `gpt-6.1-terra`, `gpt-6.1-luna` 또는 `gpt-6-luna`를 실제 카탈로그 이름으로 입력합니다.
+라이브 환경과 동일하게 구성하려면 `gpt-6.2-sol`의 실제 카탈로그 버전과 SKU를 입력합니다.
 
 ```powershell
 az group create -n $group -l $region
