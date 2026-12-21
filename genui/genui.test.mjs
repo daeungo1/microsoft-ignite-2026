@@ -115,6 +115,25 @@ test("a continuation sends only the bounded prior question and explicit note cod
   assert.equal(Object.hasOwn(seen[1], "previousQuestion"), false);
 });
 
+test("rank diagnostic queries by distinctive vocabulary and retain a natural continuation without locking unrelated topics", () => {
+  const index = {
+    BRK243: { t: "Foundry agent architecture", n: "BRK243-agent-architecture", ds: "Foundry 제공 옵션", pr: "done", sb: ["video"] },
+    BRK416: { t: "Drive modern operations with Azure Monitor", n: "BRK416-monitor", ds: "Azure Monitor로 에이전트의 도구 호출 지연을 진단", pr: "done", sb: ["slides"] },
+    BRK999: { t: "Azure agent platform", n: "BRK999-other", ds: "Azure 에이전트와 운영", pr: "done", sb: ["slides"] },
+  };
+  const selected = eligibleNotes(index, [
+    { location: "sessions/BRK416-monitor/#tldr", title: "TL;DR", text: "<p>Use Application Insights and the dependency map.</p><p>Unrelated external reference.</p>" },
+    { location: "sessions/BRK416-monitor/#_2", title: "진단 데모", text: "<p>첫 진단</p><p>두 번째 진단</p><li>Redis CPU 스로틀링은 원인 후보입니다.</li>" },
+  ]);
+  const sources = findNotes(selected, "Azure Monitor에서는 에이전트가 느릴 때 어떤 지표와 트레이스를 봐야 하나요?");
+  assert.equal(sources[0].code, "BRK416");
+  assert.match(sources[0].passages[0].text, /Redis CPU 스로틀링/);
+  assert.equal(sources[0].overview.text, "Use Application Insights and the dependency map.");
+  assert.equal(findNotes(selected, "그럼 누가 관리하나요?", { question, codes: ["BRK243"] })[0].continued, true);
+  assert.equal(findNotes(selected, "그럼 Azure Monitor에서는?", { question, codes: ["BRK243"] })[0].code, "BRK416");
+  assert.deepEqual(findNotes(selected, "달 표면의 온도", { question, codes: ["BRK243"] }), []);
+});
+
 test("the public architecture starter retrieves its indexed TL;DR without a session code in the question", async (t) => {
   const ground = eligibleNotes({
     BRK243: { t: "Agent architecture", n: "BRK243-agent-architecture", ds: "Foundry agent options", pr: "done", sb: ["video"] },

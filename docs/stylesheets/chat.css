@@ -49,6 +49,11 @@
 .icn-spectrum__table { width: 100%; border-collapse: collapse; }
 .icn-spectrum__table :is(th, td) { padding: 0.35rem; border: 1px solid var(--dg-border); text-align: left; }
 .icn-spectrum__list, .icn-spectrum__sources { padding-left: 1rem; }
+.icn-spectrum__sources { display: grid; gap: 0.3rem; }
+.icn-spectrum__evidence { margin-top: 0.2rem; }
+.icn-spectrum__evidence summary { color: var(--dg-muted); cursor: pointer; }
+.icn-spectrum__evidence-section { margin: 0.4rem 0; padding: 0.45rem; border-inline-start: 2px solid var(--dg-border); background: var(--dg-soft); }
+.icn-spectrum__evidence-section p { margin: 0.2rem 0 0; line-height: 1.5; }
 .icn-spectrum__card { padding: 0.45rem; margin-block: 0.35rem; border: 1px solid var(--dg-border); border-radius: 0.35rem; }
 .icn-spectrum__card p { margin: 0.2rem 0 0; }
 .icn-spectrum__block { margin-block: 0.4rem; }

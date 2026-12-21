@@ -12,7 +12,7 @@ description: GitHub Pages용 Copilot 노트 Agent와 Azure Foundry 기반 Genera
 
 개인 포크의 Azure 빌드는 같은 노트 Agent 패널에서 Foundry 모델을 호출합니다.
 방문자는 GitHub 로그인 없이 질문할 수 있습니다. 모델은 `review`/`done` 상태이고
-영상·트랜스크립트·슬라이드 근거가 있는 노트의 제목, 요약, 강조점과 지정된 본문 구간을 사용합니다.
+영상·트랜스크립트·슬라이드 근거가 있는 노트의 제목, 요약, 첫 TL;DR 문단과 지정된 본문 구간을 사용합니다.
 물어본 내용이 그 근거에 없으면 근거 부족으로 표시합니다.
 라이브 Agent는 기본 모델로 `gpt-6.2-sol`을 사용합니다.
 
@@ -24,7 +24,8 @@ description: GitHub Pages용 Copilot 노트 Agent와 Azure Foundry 기반 Genera
 각 결과의 **모델이 선택한 구조 보기** 또는 **렌더링된 HTML 보기**를 열면, 모델이 화면의 어느 부분을 정했는지 확인할 수 있습니다.
 
 답변 아래 **이어서 물어보기**는 근거 노트의 코드로 다음 질문을 구성합니다. 직접 입력할 때도
-«첫 번째 노트»나 «이 두 노트»처럼 앞선 결과를 가리킬 수 있습니다. 새 세션 코드를 입력하면 그 노트를 우선합니다.
+«첫 번째 노트»나 «이 두 노트»처럼 앞선 결과를 가리킬 수 있습니다.
+«그럼 누가 관리하나요?»도 이전 노트를 우선 참고하지만, 새 주제나 세션 코드가 명확하면 그쪽을 우선합니다.
 최근 답변 8개와 모델·모드 선택은 같은 탭의 `sessionStorage`에 남습니다. 새로고침해도 이어지며,
 **새 대화**로 답변 기록을 지울 수 있습니다. 서버는 이력을 저장하지 않고, 참조가 필요한 요청에 한해
 참조한 답변의 질문 한 개와 노트 코드만 맥락으로 사용합니다.
@@ -38,7 +39,9 @@ description: GitHub Pages용 Copilot 노트 Agent와 Azure Foundry 기반 Genera
 실행 순서를 제어할 때는 추천 선택과 두 대안을 결정 카드로 보여 줍니다.
 반복 실패 개선은 네 단계 흐름으로, Landis 사례는 Teams 통화 → AI 응대 → 같은 통화로 상담원 연결을 도식으로 보여 줍니다.
 Foundry IQ 질문에서는 직접 구현과 Auto의 역할을 두 갈래로 나누고, 팀에 남는 책임을 따로 표시합니다.
-도식과 함께 근거 노트 링크를 제공하므로 실제 발표 내용을 이어서 읽을 수 있습니다.
+**근거 발췌 확인**을 펼치면 답변에 제공된 노트 발췌와 해당 절 링크를 볼 수 있습니다.
+예를 들어 “Azure Monitor에서는 에이전트가 느릴 때 어떤 지표와 트레이스를 봐야 하나요?”에 대해
+도구 호출 트레이스, Application Insights 의존성 맵, AKS의 Redis CPU 신호를 연결한 Ignite 데모를 확인할 수 있습니다.
 
 [Generative UI Spectrum](https://www.copilotkit.ai/generative-ui-spectrum),
 [CopilotKit Playground](https://github.com/CopilotKit/generative-ui-playground),
