@@ -1,15 +1,15 @@
 ---
-description: Microsoft Ignite 2026 세션 노트 개인 포크와 독립 사이트 설정 안내.
+description: daeungo1의 Microsoft Ignite 2026 노트 Agent와 Generative UI 데모.
 ---
 
-# Microsoft Ignite 2026 — Session Notes
+# Microsoft Ignite 2026 — GenUI Notes Agent
 
-Microsoft Ignite 2026(2026-11-17 ~ 20, San Francisco) 세션을 **세션 원문 근거로** 고객·아키텍트 관점에서 정리하는 비공식 노트입니다.
+**daeungo1의 Generative UI 적용 버전**입니다. Ignite 2026 세션 노트를 질문에 따라
+비교 표, 읽기 가이드, 펼쳐 보는 화면으로 보여 줍니다. 관심 있는 결과에서 후속 질문으로 탐색을 이어갈 수 있습니다.
 
-📖 **사이트**: [이 포크의 사이트 설정](#독립-사이트-설정)
+📖 **라이브 데모**: [Azure 노트 Agent 열기](https://ignite-notes-genui.bluegrass-71f67654.eastus2.azurecontainerapps.io/?view=chat)
+
 🗂️ **전체 세션 목록**: [`catalog/SESSIONS.md`](catalog/SESSIONS.md)
-
-원본 노트 및 프로젝트: [caldova-kr/microsoft-ignite-2026](https://github.com/caldova-kr/microsoft-ignite-2026).
 
 ## 독립 사이트 설정
 
@@ -71,6 +71,12 @@ python tools/validate.py && mkdocs serve # 검증 후 미리보기 http://127.0.
 GitHub Pages는 방문자 본인의 GitHub Copilot을 사용하고, Azure 배포는 로그인 없는 Foundry GenUI 데모를 제공합니다.
 구성도와 두 실행 방식은 [Agent 구조](docs/agent.md)를 참고합니다.
 
+- **아키텍처와 개선 루프 비교**: `BRK243`과 `BRK249`의 차이를 Controlled 비교 표로 봅니다.
+- **키노트 읽기 가이드**: `KEY01`의 핵심 포인트를 Declarative 블록으로 조합합니다.
+- **음성 Agent 노트 펼쳐 보기**: `BRK244` 내용을 Open-ended 접이식 화면으로 탐색합니다.
+
+답변 아래 **이어서 물어보기**에서 다음 질문을 실행할 수 있습니다. 최근 응답 8개는 같은 탭에만 남으며, **새 대화**로 지웁니다.
+
 - 로그인: **GitHub 로 로그인** → VS Code 처럼 GitHub 에서 코드를 입력해 승인합니다(device flow). GitHub 엔드포인트에 CORS 가 없어서 그 두 호출만 비밀값·저장 없는 Azure Functions 중계([`relay/`](relay/README.md))를 거칩니다. 토큰은 탭 안(`sessionStorage`)에만 있고, 모델 호출은 브라우저에서 `api.githubcopilot.com` 으로 바로 가며 본인 premium requests 에서 차감됩니다.
 - 지식: MkDocs 가 만드는 `search/search_index.json` 과 `catalog/sessions.json` 만 도구(`get_site_overview` · `search_notes` · `get_note` · `search_catalog` · `get_session`)로 읽습니다. 항상 사이트를 먼저 탐색해 답하고, 노트를 쓰면 다음 배포부터 자동 반영됩니다.
 - GEO: 빌드가 [`llms.txt`](docs/llms.txt)(사이트 지도 + 노트 TL;DR)와 [`llms-full.txt`](docs/llms-full.txt)(노트 전문)를 만들어 외부 AI 엔진·에이전트도 같은 근거로 사이트를 읽게 합니다. 노트 frontmatter 의 한 문장 `description` 이 검색 결과 요약(`<meta name="description">`)·`llms.txt`·Agent 개요에 쓰이고, 없으면 `## TL;DR` 인용문을 씁니다.
@@ -91,7 +97,6 @@ GitHub Pages는 방문자 본인의 GitHub Copilot을 사용하고, Azure 배포
 
 ## License
 
-- 원본 정리물(요약·분석·표·다이어그램): [CC BY 4.0](LICENSE)
+- 세션 노트·분석·표·다이어그램: [CC BY 4.0](LICENSE)
+- 세션 카탈로그 및 노트 출처: [caldova-kr/microsoft-ignite-2026](https://github.com/caldova-kr/microsoft-ignite-2026)
 - Microsoft 콘텐츠 인용 범위·상표: [NOTICE.md](NOTICE.md)
-
-본 저장소는 Microsoft 공식이 아닌 비공식 커뮤니티 노트입니다.

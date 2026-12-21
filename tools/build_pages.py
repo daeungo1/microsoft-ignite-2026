@@ -479,7 +479,7 @@ def llms_txt(sessions: list[dict], meta: dict) -> str:
     site = meta["url"]
     notes, themes = written_pages(sessions)
     online = sum(1 for s in sessions if s.get("online"))
-    lines = [f"# {meta['name']}", "", f"> {meta['description']}. 비공식 커뮤니티 노트입니다.", "", GROUNDING, "", "## Notes", ""]
+    lines = [f"# {meta['name']}", "", f"> {meta['description']}.", "", GROUNDING, "", "## Notes", ""]
     for s in notes:
         fm = s["note_fm"]
         _, body = parse_note(s["note_path"])
@@ -505,7 +505,7 @@ def llms_txt(sessions: list[dict], meta: dict) -> str:
 def llms_full_txt(sessions: list[dict], meta: dict) -> str:
     site = meta["url"]
     notes, themes = written_pages(sessions)
-    parts = [f"# {meta['name']} — 노트 전문", "", f"> {meta['description']}. 비공식 커뮤니티 노트입니다.", "", GROUNDING, "",
+    parts = [f"# {meta['name']} — 노트 전문", "", f"> {meta['description']}.", "", GROUNDING, "",
              f"사이트 지도: {site}llms.txt", ""]
     for s in notes:
         fm, body = parse_note(s["note_path"])
