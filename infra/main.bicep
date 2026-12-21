@@ -88,11 +88,7 @@ resource deployments 'Microsoft.CognitiveServices/accounts/deployments@2024-10-0
 resource environment 'Microsoft.App/managedEnvironments@2024-03-01' = {
   name: '${appName}-env'
   location: location
-  properties: {
-    appLogsConfiguration: {
-      destination: 'none'
-    }
-  }
+  properties: {}
 }
 
 resource app 'Microsoft.App/containerApps@2024-03-01' = {

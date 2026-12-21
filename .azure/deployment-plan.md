@@ -3,7 +3,7 @@ title: Ignite 2026 노트 Agent Azure 배포 계획
 description: 개인 포크의 노트 Agent에 세 가지 Generative UI 모드를 구성하고 공개 데모로 운영하는 계획입니다.
 ---
 
-> **Status:** Validated (bootstrap only; application validation follows after the registry build)
+> **Status:** Validated
 
 ## 목표 및 범위
 
@@ -48,14 +48,15 @@ description: 개인 포크의 노트 Agent에 세 가지 Generative UI 모드를
 
 2026-12-21: `az deployment sub validate` 및 `az deployment sub what-if`로
 `infra/bootstrap.bicep`를 검증했습니다. 미리보기는 전용 리소스 그룹·레지스트리 생성 2건뿐입니다.
-부트스트랩 이후, 이미지와 레지스트리가 준비되면 앱의 그룹 범위 검증을 별도로 실행합니다.
+`az deployment group validate` 및 `az deployment group what-if`로 `infra/main.bicep`도 검증했습니다.
+미리보기는 생성 8건이며 기존 레지스트리는 변경하지 않습니다.
 
 - [ ] All validation checks pass
   - [x] 런타임: 애플리케이션 엔진과 Linux 컨테이너 런타임 모두 Node.js 24.
   - [x] 빌드된 노트 인덱스의 `BRK243`·`BRK249`로 Controlled 비교 표, Declarative 블록 조합, Open-ended 접이식 HTML의 샘플 계약을 검증.
   - [x] Open-ended HTML 정제·출처 검증 및 Foundry Responses 어댑터 테스트 통과. 어댑터는 모의 Foundry 응답으로 검증.
-  - [x] [포크 CI](https://github.com/daeungo1/microsoft-ignite-2026/actions/runs/50808418983)에서 HTTP 계약과 Chromium 세 모드 비교를 검증. 로컬 루프백 제한에 의존하지 않음.
+  - [x] [포크 CI](https://github.com/daeungo1/microsoft-ignite-2026/actions/runs/50809442511)에서 HTTP 계약, Chromium 세 모드 비교, Docker 이미지 빌드, Bicep 컴파일 통과.
   - [x] `az bicep build --file infra/registry.bicep --stdout` 및 `az bicep build --file infra/main.bicep --stdout` 통과.
   - [x] ARM 인증, 배포 권한 조회, 모델 SKU·버전·쿼터 및 지역 환경 수 확인.
-  - [ ] 대상 리소스 그룹에 `validate`/`what-if` 적용.
+  - [x] 대상 리소스 그룹에 `validate`/`what-if` 적용.
   - [ ] 실제 Azure URL과 Foundry 추론 확인.
