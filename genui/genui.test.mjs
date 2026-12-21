@@ -57,6 +57,29 @@ test("requests without matching notes or with unregistered input do not spend a 
   assert.equal(spent, 0);
 });
 
+test("the public Pages site can read settings and call the live API without a relay", async (t) => {
+  const origin = "https://daeungo1.github.io";
+  const url = await serve(t, { pagesOrigin: origin });
+  const headers = { Origin: origin, "Sec-Fetch-Site": "cross-site" };
+  const config = await fetch(`${url}/agent.json`, { headers });
+  assert.equal(config.headers.get("access-control-allow-origin"), origin);
+  assert.ok(config.headers.get("vary").includes("Origin"));
+  const options = await fetch(`${url}/api/genui`, { method: "OPTIONS", headers: {
+    ...headers, "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type",
+  } });
+  assert.equal(options.status, 204);
+  assert.equal(options.headers.get("access-control-allow-headers"), "Content-Type");
+  const body = JSON.stringify({ question, model: "sample", mode: "controlled" });
+  const allowed = await fetch(`${url}/api/genui`, { method: "POST", body, headers: { ...headers, "Content-Type": "application/json" } });
+  assert.equal(allowed.headers.get("access-control-allow-origin"), origin);
+  assert.equal((await allowed.json()).view.component, "comparison");
+  const denied = await fetch(`${url}/api/genui`, { method: "POST", body, headers: {
+    ...headers, Origin: "https://other.invalid", "Content-Type": "application/json",
+  } });
+  assert.equal(denied.status, 403);
+  assert.equal(denied.headers.get("access-control-allow-origin"), null);
+});
+
 test("follow-up chips use grounded notes and previous questions resolve only in a continuation", async (t) => {
   const url = await serve(t);
   const first = await (await ask(url, "controlled")).json();

@@ -8,7 +8,7 @@ import { demoQuestions, eligibleNotes, findNotes, noEvidence, requestForModel, r
 const scope = "https://cognitiveservices.azure.com/.default";
 const site = fileURLToPath(new URL("../_site/", import.meta.url));
 
-export function createApp({ notes, models, infer, sample = false, sitePath = site, limit = 120, now = Date.now }) {
+export function createApp({ notes, models, infer, sample = false, sitePath = site, limit = 120, now = Date.now, pagesOrigin = "" }) {
   const app = express();
   app.disable("x-powered-by");
   app.use((req, res, next) => {
@@ -18,13 +18,27 @@ export function createApp({ notes, models, infer, sample = false, sitePath = sit
 
   app.get("/healthz", (_req, res) => res.json({ status: "ok" }));
   const genui = { sample, models, ...demoQuestions(notes) };
-  app.get("/agent.json", (_req, res) => res.set("Cache-Control", "no-store").json({ genui }));
+  function allowPages(req, res, next) {
+    const origin = req.get("origin");
+    res.vary("Origin");
+    if (pagesOrigin && origin === pagesOrigin) {
+      res.set("Access-Control-Allow-Origin", pagesOrigin);
+    } else if (req.method === "OPTIONS" || req.get("sec-fetch-site") === "cross-site") {
+      return res.status(403).json({ error: "이 사이트에서는 노트 Agent API를 사용할 수 없습니다." });
+    }
+    next();
+  }
+  app.get("/agent.json", allowPages, (_req, res) => res.set("Cache-Control", "no-store").json({ genui }));
+  app.options("/api/genui", allowPages, (_req, res) => res.set({
+    "Access-Control-Allow-Methods": "POST",
+    "Access-Control-Allow-Headers": "Content-Type",
+  }).status(204).end());
 
   let calls = [];
   let active = 0;
-  app.post("/api/genui", (req, res, next) => {
+  app.post("/api/genui", allowPages, (req, res, next) => {
     res.set("Cache-Control", "no-store");
-    if (!req.is("application/json") || req.get("sec-fetch-site") === "cross-site") {
+    if (!req.is("application/json")) {
       return res.status(415).json({ error: "이 사이트에서 JSON 요청을 보내 주세요." });
     }
     next();
@@ -117,7 +131,11 @@ async function main() {
     });
   }
   const port = Number(process.env.PORT ?? 8080);
-  createApp({ notes, models, infer, sample, sitePath }).listen(port, sample ? "127.0.0.1" : "0.0.0.0",
+  const pagesOrigin = process.env.PAGES_ORIGIN || "";
+  if (pagesOrigin && (new URL(pagesOrigin).origin !== pagesOrigin || !pagesOrigin.startsWith("https://"))) {
+    throw new Error("PAGES_ORIGIN must be an HTTPS origin without a trailing slash");
+  }
+  createApp({ notes, models, infer, sample, sitePath, pagesOrigin }).listen(port, sample ? "127.0.0.1" : "0.0.0.0",
     () => console.log(`Ignite notes GenUI listening on ${port} (${sample ? "sample" : "Foundry"})`));
 }
 

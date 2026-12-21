@@ -29,7 +29,7 @@ try {
     const result = comparison.locator(`[data-genui-mode=${mode}]`);
     await result.waitFor();
     assert.equal(await result.getByRole("link").count(), 2);
-    assert.match(await result.getByRole("link").first().getAttribute("href"), /^\/sessions\/BRK243-/);
+    assert.match(new URL(await result.getByRole("link").first().getAttribute("href")).pathname, /^\/sessions\/BRK243-/);
   }
   assert.equal(await agent.locator(".icn-spectrum__entry").count(), 1);
   await agent.locator('[data-genui-mode=controlled][data-component=comparison] table').waitFor();
@@ -74,6 +74,7 @@ try {
         : { code: "BRK300", expected: /쿼리 분해.*재검색.*Foundry IQ Auto/s };
       assert.match(await detail.locator("details[open] p").innerText(), expected);
       assert.ok((await result.getByRole("link").getAttribute("href")).includes(code));
+      if (code === "BRK244") assert.equal(await detail.locator("ol > li").count(), 3);
     }
     await agent.getByRole("region", { name: question, exact: true }).getByRole("region", { name: "이어서 물어보기" }).waitFor();
   }

@@ -49,8 +49,7 @@
     clearFollowups();
   }
 
-  // The relay URL comes from agent.json, written at deploy time from the repository variable
-  // AGENT_RELAY_URL (not committed). Without it, sign-in reports that login isn't set up.
+  // Pages writes the public endpoint config at build time; a hosted App serves it directly.
   var configReq = null;
   var hostedAgent = null;
   var configReady = false;
@@ -952,7 +951,31 @@
 
   agentConfig().then(function (config) {
     if (window.IgniteGenui && Array.isArray(config.genui && config.genui.models) && config.genui.models.length) {
-      hostedAgent = window.IgniteGenui.create(config.genui, body, SITE_ROOT);
+      hostedAgent = window.IgniteGenui.create(config.genui, body, SITE_ROOT, SITE_ROOT);
+    } else if (window.IgniteGenui && config.hosted) {
+      try {
+        var apiRoot = new URL(config.hosted);
+        if (apiRoot.protocol !== "https:" || apiRoot.username || apiRoot.password ||
+            apiRoot.pathname !== "/" || apiRoot.search || apiRoot.hash) throw new Error("Invalid hosted Agent address");
+        fetch(new URL("agent.json", apiRoot), { credentials: "omit" }).then(function (response) {
+          if (!response.ok) throw new Error("Hosted Agent settings could not be loaded");
+          return response.json();
+        }).then(function (data) {
+          if (!Array.isArray(data.genui?.models) || !data.genui.models.length || data.genui.sample) {
+            throw new Error("Hosted Agent is not available");
+          }
+          hostedAgent = window.IgniteGenui.create(data.genui, body, SITE_ROOT, apiRoot);
+        }).catch(function (error) {
+          console.error(error.message);
+          hostedAgent = {
+            mount: function () { body.replaceChildren(el("p", { class: "icn-chat__error", role: "alert", text: "Azure 노트 Agent에 연결하지 못했습니다. 새로고침해 다시 시도해 주세요." })); },
+            focus: function () {}, ask: function () {}, reset: function () {}
+          };
+        }).finally(function () { configReady = true; if (!panel.hidden) render(); });
+        return;
+      } catch (error) {
+        console.error(error.message);
+      }
     }
     configReady = true;
     if (!panel.hidden) render();

@@ -41,15 +41,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python tools/fetch_issues.py --repo "${{ github.repository }}"
-      - name: Agent login relay URL → agent.json (not committed)
+      - name: Agent endpoints → agent.json (not committed)
         if: github.event_name != 'pull_request'
         env:
           AGENT_RELAY_URL: ${{ vars.AGENT_RELAY_URL }}
+          GENUI_BACKEND_URL: ${{ vars.GENUI_BACKEND_URL }}
         run: |
           python - <<'PY'
           import json, os
           with open("docs/agent.json", "w") as f:
-              json.dump({"relay": os.environ.get("AGENT_RELAY_URL", "")}, f)
+              json.dump({"relay": os.environ.get("AGENT_RELAY_URL", ""),
+                         "hosted": os.environ.get("GENUI_BACKEND_URL", "")}, f)
           PY
       - run: mkdocs build --strict
       - if: github.event_name != 'pull_request' && vars.PAGES_PUBLISH == 'true'

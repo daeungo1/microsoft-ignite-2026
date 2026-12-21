@@ -82,12 +82,15 @@
       '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">' +
       "<style>html{color-scheme:light dark}body{font:15px/1.5 system-ui;margin:0;padding:14px;overflow-wrap:anywhere}" +
       "h2,h3{font-size:1em}details,blockquote{margin:8px 0;padding:8px;border:1px solid GrayText;border-radius:8px}" +
-      "summary{cursor:pointer}td,th{padding:5px;border:1px solid GrayText}table{border-collapse:collapse}</style>" +
+      "summary{cursor:pointer}td,th{padding:5px;border:1px solid GrayText}table{border-collapse:collapse}" +
+      "ol{list-style:none;padding:0;counter-reset:stage}ol li{counter-increment:stage;position:relative;padding:8px 8px 8px 40px;margin-bottom:16px;border:1px solid GrayText;border-radius:8px}" +
+      "ol li::before{content:counter(stage);position:absolute;top:8px;left:8px;width:22px;text-align:center;border-radius:50%;background:Highlight;color:HighlightText}" +
+      "ol li:not(:last-child)::after{content:'↓';position:absolute;top:100%;left:13px;font-size:12px;line-height:16px}</style>" +
       "</head><body>" + markup + "</body></html>";
     return el;
   }
 
-  function render(result, root) {
+  function render(result, root, siteRoot) {
     var mode = MODES[result.mode];
     var article = node("article", "", "icn-spectrum__result icn-gen");
     article.dataset.genuiMode = result.mode;
@@ -141,7 +144,7 @@
         if (!/^\/sessions\/[A-Z]+\d+[A-Z0-9]*-[a-z0-9-]+\/$/i.test(item.url)) return;
         var link = node("a", item.code + " · " + item.title);
         var anchor = item.passages?.length === 1 ? item.passages[0].anchor : "";
-        link.href = item.url + (/^[a-z0-9-]+$/.test(anchor) ? "#" + anchor : "");
+        link.href = new URL(item.url.slice(1) + (/^[a-z0-9-]+$/.test(anchor) ? "#" + anchor : ""), siteRoot);
         var li = node("li");
         li.appendChild(link);
         links.appendChild(li);
@@ -152,7 +155,7 @@
   }
 
   window.IgniteGenui = {
-    create: function (config, body, siteRoot) {
+    create: function (config, body, siteRoot, apiRoot) {
       var session = loadSession(config);
       var host = node("div", "", "icn-spectrum");
       var log = node("div", "", "icn-spectrum__log");
@@ -238,7 +241,7 @@
         entry.setAttribute("aria-label", turn.question);
         var results = node("div", "", turn.compare ? "icn-spectrum__grid" : "");
         entry.append(node("p", turn.question, "icn-chat__msg icn-chat__msg--user"), results);
-        turn.results.forEach(function (result) { render(result, results); });
+        turn.results.forEach(function (result) { render(result, results, siteRoot); });
         log.appendChild(entry);
         return { entry: entry, results: results };
       }
@@ -279,8 +282,8 @@
           for (var id of modes) {
             status.textContent = MODES[id][0] + " 화면을 준비하는 중…";
             try {
-              var response = await fetch(new URL("api/genui", siteRoot), {
-                method: "POST", headers: { "Content-Type": "application/json" },
+              var response = await fetch(new URL("api/genui", apiRoot), {
+                method: "POST", credentials: "omit", headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ mode: id, model: selected, question: text, context: context }), signal: controller.signal
               });
               var result = await response.json();
@@ -289,7 +292,7 @@
                 throw new Error("모델 또는 UI 모드가 바뀌었습니다. 페이지를 새로고침해 주세요.");
               }
               controller.signal.throwIfAborted();
-              render(result, view.results);
+              render(result, view.results, siteRoot);
               turn.results.push(result);
               scroll();
             } catch (error) {

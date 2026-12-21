@@ -35,7 +35,8 @@ const instructions = {
     "Fill answer first with a direct Korean answer. The placeholder-only rule applies to markup, not to answer.",
     "For a customer case with detail, author a reading explorer with native details/summary, for example:",
     "<section><p>{{1.summary}}</p><details><summary>{{1.highlight}}</summary><p>{{1.detail}}</p></details></section>",
-    "In markup, use only title, summary, code, highlight, and detail placeholders with actual candidate ids; no other field paths.",
+    "When step1, step2 and step3 are available, include <ol><li>{{1.step1}}</li><li>{{1.step2}}</li><li>{{1.step3}}</li></ol> before the details, using that note's id.",
+    "In markup, use only title, summary, code, highlight, detail, step1, step2, and step3 placeholders with actual candidate ids; no other field paths.",
     "Use .summary for every note shown; use .highlight and .detail only when nonempty. Do not use attributes, scripts, styles, or links.",
   ].join(" "),
 };
@@ -59,6 +60,9 @@ export function eligibleNotes(index, searchDocs = []) {
       code, title: note.t, summary: note.ds, topics: note.p || [],
       highlight: Array.isArray(note.h) && typeof note.h[0] === "string" ? note.h[0].slice(0, 180) : "",
       passages,
+      ...(code === "BRK244" && passages.length ? {
+        flow: ["고객이 Teams에서 통화", "Foundry 음성 에이전트가 응대", "상담원이 같은 Teams 통화에 합류"],
+      } : {}),
       url: `/sessions/${note.n}/`,
     }];
   });
@@ -132,9 +136,12 @@ export function requestForModel(mode, model, question, candidates, context) {
     input: JSON.stringify({
       question,
       ...(context && candidates.some((note) => note.continued) ? { previousQuestion: context.question } : {}),
-      notes: candidates.map(({ id, code, title, summary, highlight, passages }) => ({
+      notes: candidates.map(({ id, code, title, summary, highlight, passages, flow }) => ({
         id, code, title, summary, highlight,
-        ...(mode === "open" ? { detail: passages[0]?.text || "" } : {
+        ...(mode === "open" ? {
+          detail: passages[0]?.text || "",
+          ...(flow ? { step1: flow[0], step2: flow[1], step3: flow[2] } : {}),
+        } : {
           passages: passages.map(({ title, text }) => ({ title, text })),
         }),
       })),
@@ -163,14 +170,16 @@ function openView(markup, lookup) {
     allowedAttributes: {},
     disallowedTagsMode: "completelyDiscard",
     textFilter(value) {
-      if (value.replace(/\{\{\d+\.(?:title|summary|code|highlight|detail)\}\}/g, "").trim()) throw invalid();
-      return value.replace(/\{\{(\d+)\.(title|summary|code|highlight|detail)\}\}/g, (_, rawId, field) => {
+      const placeholders = /\{\{(\d+)\.(title|summary|code|highlight|detail|step[1-3])\}\}/g;
+      if (value.replace(placeholders, "").trim()) throw invalid();
+      return value.replace(placeholders, (_, rawId, field) => {
         const id = Number(rawId);
         const item = lookup.get(id);
         if (!item) throw invalid();
         ids.add(id);
         if (field === "summary") summaries.add(id);
-        const content = field === "detail" ? item.passages[0]?.text : item[field];
+        const content = field === "detail" ? item.passages[0]?.text
+          : field.startsWith("step") ? item.flow?.[Number(field.at(-1)) - 1] : item[field];
         if (!content) throw invalid();
         return content.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       });
@@ -249,7 +258,7 @@ export function sampleDraft(mode, question, notes) {
       { kind: refs.length > 1 ? "comparison" : "list", refs }] };
   }
   return { answer, markup: `<article>${refs.map((id, i) => notes[i].passages.length === 1 && notes[i].highlight
-    ? `<section><p>{{${id}.summary}}</p><details><summary>{{${id}.highlight}}</summary><p>{{${id}.detail}}</p></details></section>`
+    ? `<section><p>{{${id}.summary}}</p>${notes[i].flow ? `<ol><li>{{${id}.step1}}</li><li>{{${id}.step2}}</li><li>{{${id}.step3}}</li></ol>` : ""}<details><summary>{{${id}.highlight}}</summary><p>{{${id}.detail}}</p></details></section>`
     : i === 0 && refs.length > 1
     ? `<section><h2>{{${id}.title}}</h2><blockquote>{{${id}.summary}}</blockquote></section>`
     : `<details><summary>{{${id}.title}}</summary><p>{{${id}.summary}}</p></details>`).join("")}</article>` };
