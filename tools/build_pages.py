@@ -213,8 +213,8 @@ def sessions_md(all_sessions: list[dict]) -> str:
         "",
         "미디어: ▶ 온디맨드 영상 · 🖼 슬라이드 · 📝 트랜스크립트 (`tools/fetch_sources.py <CODE>` 로 받기)",
         "",
-        "> 공유 제안·점유(assignee) 현황은 [Issues `label:session`](https://github.com/caldova-kr/microsoft-ignite-2026/issues?q=is%3Aissue+label%3Asession) "
-        "또는 [사이트 카탈로그](https://caldova-kr.github.io/microsoft-ignite-2026/catalog/)에서 봅니다. 기여 방법은 [CONTRIBUTING.md](../CONTRIBUTING.md).",
+        "> 원본 공유 제안·점유(assignee) 현황은 [상위 저장소 Issues](https://github.com/caldova-kr/microsoft-ignite-2026/issues?q=is%3Aissue+label%3Asession)에서 봅니다. "
+        "포크 게시 주소는 [사이트 설정](../README.md#독립-사이트-설정), 기여 방법은 [CONTRIBUTING.md](../CONTRIBUTING.md)를 참고하세요.",
         "",
         "| 세션 타입 | 개수 |",
         "|---|---:|",

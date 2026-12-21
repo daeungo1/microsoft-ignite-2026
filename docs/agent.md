@@ -1,27 +1,92 @@
 ---
 title: 사이트 Agent 구조
-description: GitHub 로그인 후 방문자 자신의 Copilot 으로, 이 사이트의 노트와 카탈로그만 근거로 답하는 Agent 의 구성 · 로그인 흐름 · 에이전트 루프 · 데이터 위치.
+description: GitHub Pages용 Copilot 노트 Agent와 Azure Foundry 기반 Generative UI 데모 구성.
 ---
 
 # 사이트 Agent 구조
 
-이 사이트의 Agent 는 **브라우저 안에서 도는 에이전트**입니다. 답변은 방문자 본인의 GitHub Copilot 이 만들고, 근거는 이 사이트에 정리된 노트와 카탈로그로 한정됩니다.
+GitHub Pages의 Agent는 **브라우저 안에서 동작**합니다. 답변은 방문자 본인의 GitHub Copilot이 만들고, 근거는 이 사이트에 정리된 노트와 카탈로그로 한정됩니다.
 홈에서 **💬 대화 화면** 으로 전환하거나, 어느 페이지에서든 오른쪽 아래 버튼으로 엽니다.
 
-## 한눈에
+## Azure Generative UI 데모
+
+개인 포크의 Azure 빌드는 같은 노트 Agent 패널에서 Foundry 모델을 호출합니다.
+방문자는 GitHub 로그인 없이 질문할 수 있습니다. 모델은 `review`/`done` 상태이고
+영상·트랜스크립트·슬라이드 근거가 있는 노트의 제목과 요약만 사용합니다.
+물어본 내용이 요약에 없으면 답변 대신 근거 부족으로 표시합니다.
+
+**같은 질문으로 비교**로 `BRK243`과 `BRK249`를 불러오고 **세 모드 한 번에 실행**을 누릅니다.
+같은 질문과 모델로 생성한 세 답변을 한 묶음에서 비교할 수 있습니다. 넓은 화면에서는 나란히 표시합니다.
+각 결과의 **모델이 선택한 구조 보기** 또는 **렌더링된 HTML 보기**를 열면, 모델이 화면의 어느 부분을 정했는지 확인할 수 있습니다.
+
+| 모드 | CopilotKit 데모에서 가져온 패턴 | 노트 Agent에서 확인할 것 |
+|---|---|---|
+| Controlled | 날씨·주식 카드처럼 개발자가 완성한 컴포넌트 | 노트 카드 또는 비교 표 중 하나를 모델이 고릅니다. 펼쳐 보면 컴포넌트 이름과 노트 코드가 나옵니다. |
+| Declarative | A2UI 레스토랑 찾기 화면처럼 정해진 블록의 조합 | 제목·강조·목록·비교 블록의 종류와 순서를 모델이 정합니다. 펼쳐 보면 블록 목록이 나옵니다. |
+| Open-ended | 맞춤 HTML 시각화처럼 모델이 화면 구조를 작성 | 모델이 작성한 레이아웃을 격리된 iframe에 표시합니다. 상세 영역이 있으면 펼칠 수 있고, 렌더링된 HTML도 확인할 수 있습니다. |
+
+[Generative UI Spectrum](https://www.copilotkit.ai/generative-ui-spectrum),
+[CopilotKit Playground](https://github.com/CopilotKit/generative-ui-playground),
+[CopilotKit 구현 예시](https://github.com/CopilotKit/generative-ui)를 참고했습니다.
+기존 MkDocs 패널과 JSON 계약을 사용하며, A2UI 또는 MCP Apps 프로토콜을 구현한 것은 아닙니다.
+공개 데모의 HTML에는 스크립트·외부 네트워크·모델이 만든 링크를 허용하지 않습니다.
+
+### 로컬 샘플
+
+```powershell
+mkdocs build --strict
+npm ci --prefix genui
+node --test "genui/*.test.mjs"
+node genui/server.mjs --sample
+```
+
+`http://127.0.0.1:8080/?view=chat`에서 열 수 있습니다. 샘플은 실제 공개 노트를 사용하지만
+모델을 호출하지 않으며, Azure 배포에서는 자동으로 샘플로 전환하지 않습니다.
+
+### Azure 환경 배포
+
+운영자는 먼저 Azure 구독·리전·리소스 정책과 Foundry 직접 배포 가능한 모델, 버전,
+SKU, 용량을 확인합니다. 운영자에게 리소스 생성, 레지스트리 빌드, 역할 할당 권한이 필요합니다.
+
+다음 예에서 `$group`, `$region`, `$foundryRegion`, `$registry`, `$app`, `$imageTag`는
+선택한 리소스와 Git 커밋 기반 이미지 태그로 설정합니다. `$modelsJson`은 실제로 확인한
+`name`, `version`, `sku`, `capacity` 객체를 담은 JSON 배열 문자열입니다.
+지원되는 `gpt-6.1-terra`, `gpt-6.1-luna` 또는 `gpt-6-luna`를 실제 카탈로그 이름으로 입력합니다.
+
+```powershell
+az group create -n $group -l $region
+az deployment group validate -g $group -f infra/registry.bicep -p "registryName=$registry"
+az deployment group create -g $group -f infra/registry.bicep -p "registryName=$registry"
+az acr build --registry $registry --image $imageTag --file Dockerfile .
+$params = @("appName=$app", "registryName=$registry", "imageTag=$imageTag",
+  "foundryLocation=$foundryRegion", "modelDeployments=$modelsJson")
+az deployment group validate -g $group -f infra/main.bicep -p @params
+az deployment group what-if -g $group -f infra/main.bicep -p @params
+az deployment group create -g $group -f infra/main.bicep -p @params --query properties.outputs.appUrl.value -o tsv
+```
+
+출력 URL의 `/healthz`, `/agent.json`, `/?view=chat`을 확인합니다. 브라우저에는 Azure
+자격 증명이 전달되지 않으며, Container Apps의 관리 ID가 Foundry를 호출합니다.
+공개 데모는 복제본 1개·동시 추론 2개를 상한으로 두며, 인스턴스당 시간당 30회 및
+24시간당 120회로 제한합니다. 재시작하면 앱의 호출 카운터가 초기화되므로
+공개 행사의 지속적인 사용량 제한은 별도 게이트웨이와 Azure 모델 쿼터로 관리합니다.
+
+## GitHub Pages Agent
+
+### 한눈에
 
 <figure class="ar-figure" markdown="0">
 --8<-- "docs/agent/architecture.svg"
 <figcaption>구성도</figcaption>
 </figure>
 
-## 왜 이 구조인가
+### 왜 이 구조인가
 
 - **서버를 두지 않습니다.** 모델 호출과 도구 실행은 모두 탭 안에서 일어나고, 사이트는 GitHub Pages 정적 파일 그대로입니다.
 - **Copilot API 는 브라우저에서 바로 부릅니다.** `api.githubcopilot.com` 의 `/models` · `/chat/completions` 가 CORS 를 열어 두었기 때문입니다.
 - **로그인만 relay 를 거칩니다.** GitHub 로그인 엔드포인트(`github.com/login/device/code`, `/login/oauth/access_token`)는 CORS 헤더를 주지 않아 브라우저 스크립트가 응답을 읽을 수 없습니다. WebAssembly 도 같은 브라우저 규칙을 따르므로 우회가 되지 않습니다.
 
-## 로그인
+### 로그인
 
 <figure class="ar-figure" markdown="0">
 --8<-- "docs/agent/device-flow.svg"
@@ -32,7 +97,7 @@ description: GitHub 로그인 후 방문자 자신의 Copilot 으로, 이 사이
 - **비밀 값이 없습니다.** device flow 는 `client_secret` 이 필요 없어, relay 가 가진 설정은 공개 값인 Client ID 와 허용 origin 목록뿐입니다.
 - **토큰은 8시간 뒤 만료됩니다.** 만료 5분 전에 refresh token 으로 갱신하고, 승인 회수는 GitHub **Settings → Applications** 에서 합니다.
 
-## 답하는 방식
+### 답하는 방식
 
 <figure class="ar-figure" markdown="0">
 --8<-- "docs/agent/agent-loop.svg"
@@ -43,14 +108,14 @@ description: GitHub 로그인 후 방문자 자신의 Copilot 으로, 이 사이
 - **사이트에 없는 내용은 답하지 않습니다.** 지식은 빌드 산출물뿐이고, 노트의 상태 · 수치 · 날짜는 노트에 적힌 그대로 답합니다.
 - **페이지를 옮겨도 대화가 이어집니다.** Material 의 instant loading 으로 대화 패널과 진행 중인 답변이 유지됩니다.
 
-## 데이터 위치
+### 데이터 위치
 
 <figure class="ar-figure" markdown="0">
 --8<-- "docs/agent/data.svg"
 <figcaption>데이터가 머무는 곳</figcaption>
 </figure>
 
-## 사용 기술
+### 사용 기술
 
 | 기술 | 무엇인가 | 이 사이트에서 |
 |---|---|---|
@@ -62,19 +127,19 @@ description: GitHub 로그인 후 방문자 자신의 Copilot 으로, 이 사이
 | [WebMCP](https://github.com/webmachinelearning/webmcp) | 웹 페이지가 브라우저 AI 에이전트에 도구를 내주는 제안 표준 | 페이지 도구를 브라우저 에이전트에도 등록 |
 | [llms.txt](https://llmstxt.org/) | AI 도구가 사이트를 읽기 쉽게 요약을 두는 제안 형식 | 같은 지식을 외부 AI 에 제공: [`llms.txt`](llms.txt) · [`llms-full.txt`](llms-full.txt) |
 
-## 제약
+### 제약
 
 - **쓸 수 있는 모델이 제한됩니다.** 제3자 앱(OAuth App · GitHub App)이 받은 사용자 토큰에는 Copilot 기본 모델(gpt-4o 계열 등)만 열리고, 다른 모델은 `model_not_supported` 로 거절됩니다. GitHub 쪽 정책이라 사이트에서 바꿀 수 없습니다.
 - **`/responses` 와 GitHub Models(`models.github.ai`)는 쓸 수 없습니다.** 둘 다 CORS 를 열지 않아, 쓰려면 모델 호출 전체를 중계하는 서버가 필요합니다.
 - **Copilot 이 없는 계정**은 로그인은 되지만 답변을 받을 수 없습니다.
 
-## 운영
+### 운영
 
 - relay 는 [`relay/deploy.sh`](https://github.com/caldova-kr/microsoft-ignite-2026/blob/main/relay/deploy.sh) 로 배포합니다. 리소스 이름 · 리전은 실행할 때 넘기고 저장소에는 두지 않습니다.
 - relay 주소는 저장소 변수 `AGENT_RELAY_URL` 에 두고, 배포 때 `agent.json` 으로 사이트에 넣습니다. 값이 없으면 Agent 가 "로그인이 아직 설정되지 않았다" 고 안내합니다.
 - 설정 순서는 [`relay/README.md`](https://github.com/caldova-kr/microsoft-ignite-2026/blob/main/relay/README.md) 에 있습니다.
 
-## 소스
+### 소스
 
 | 구성 요소 | 파일 |
 |---|---|

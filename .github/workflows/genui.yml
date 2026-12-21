@@ -1,0 +1,55 @@
+name: GenUI demo
+
+on:
+  push:
+    paths:
+      - 'genui/**'
+      - 'infra/**'
+      - 'docs/javascripts/chat*.js'
+      - 'docs/stylesheets/chat.css'
+      - 'mkdocs.yml'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/genui.yml'
+  pull_request:
+    paths:
+      - 'genui/**'
+      - 'infra/**'
+      - 'docs/javascripts/chat*.js'
+      - 'docs/stylesheets/chat.css'
+      - 'mkdocs.yml'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/genui.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Test hosted Agent contract
+        run: |
+          npm ci --prefix genui
+          node --test "tests/*.test.mjs"
+          node --test "genui/*.test.mjs"
+      - name: Verify the three GenUI modes in Chromium
+        run: |
+          python -m pip install -r requirements.txt
+          python tools/validate.py
+          python tools/build_pages.py --check
+          python -m pytest -q
+          mkdocs build --strict
+          (cd genui && npx --no-install playwright install --with-deps chromium)
+          node genui/genui.browser.mjs
+      - name: Test hosted MkDocs image
+        run: docker build --tag ignite-genui .
+      - name: Compile Azure deployment
+        run: |
+          az bicep build --file infra/bootstrap.bicep --stdout > /dev/null
+          az bicep build --file infra/main.bicep --stdout > /dev/null

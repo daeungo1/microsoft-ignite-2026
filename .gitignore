@@ -9,3 +9,4 @@ docs/agent.json
 
 # Azure Functions relay
 relay/node_modules/
+genui/node_modules/
