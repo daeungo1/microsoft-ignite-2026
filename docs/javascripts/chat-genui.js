@@ -113,6 +113,31 @@
     return el;
   }
 
+  function noteLink(note, label, siteRoot, anchor) {
+    var link = node("a", label);
+    link.href = new URL(note.url.slice(1) + (/^[a-z0-9_-]+$/.test(anchor || "") ? "#" + anchor : ""), siteRoot);
+    return link;
+  }
+
+  function evidenceFor(note, siteRoot) {
+    var li = node("li");
+    var passages = (note.passages || []).slice();
+    if (note.overview && !passages.some(function (item) { return item.anchor === note.overview.anchor; })) {
+      passages.unshift(note.overview);
+    }
+    li.appendChild(noteLink(note, note.code + " · " + note.title, siteRoot, passages.length === 1 ? passages[0].anchor : ""));
+    if (!passages.length) return li;
+    var more = node("details", "", "icn-spectrum__evidence");
+    more.appendChild(node("summary", "근거 발췌 확인"));
+    passages.forEach(function (passage) {
+      var section = node("div", "", "icn-spectrum__evidence-section");
+      section.append(noteLink(note, passage.title, siteRoot, passage.anchor), node("p", passage.text));
+      more.appendChild(section);
+    });
+    li.appendChild(more);
+    return li;
+  }
+
   function render(result, root, siteRoot) {
     var mode = MODES[result.mode];
     var article = node("article", "", "icn-spectrum__result icn-gen");
@@ -172,12 +197,7 @@
       var links = node("ul", "", "icn-spectrum__sources");
       result.sources.forEach(function (item) {
         if (!/^\/sessions\/[A-Z]+\d+[A-Z0-9]*-[a-z0-9-]+\/$/i.test(item.url)) return;
-        var link = node("a", item.code + " · " + item.title);
-        var anchor = item.passages?.length === 1 ? item.passages[0].anchor : "";
-        link.href = new URL(item.url.slice(1) + (/^[a-z0-9-]+$/.test(anchor) ? "#" + anchor : ""), siteRoot);
-        var li = node("li");
-        li.appendChild(link);
-        links.appendChild(li);
+        links.appendChild(evidenceFor(item, siteRoot));
       });
       article.append(node("h3", "근거 노트"), links);
     }

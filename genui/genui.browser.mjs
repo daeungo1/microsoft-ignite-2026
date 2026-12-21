@@ -64,6 +64,10 @@ try {
       const options = result.locator(".icn-spectrum__option");
       assert.equal(await options.count(), 3);
       assert.match(await options.filter({ hasText: "추천 선택" }).innerText(), /Hosted agent.*실행 순서/s);
+      await result.locator(".icn-spectrum__evidence summary").click();
+      const evidence = result.locator(".icn-spectrum__evidence-section");
+      assert.match(await evidence.innerText(), /실행 루프를 직접 제어/);
+      assert.equal(new URL(await evidence.getByRole("link").getAttribute("href")).hash, "#tldr");
     } else if (mode === "declarative") {
       const steps = result.locator("[data-block=steps] li");
       assert.equal(await steps.count(), 4);
