@@ -125,6 +125,9 @@ export function validMode(mode) {
 }
 
 export function requestForModel(mode, model, question, candidates, context) {
+  const schema = mode === "controlled" && candidates.length === 1
+    ? object({ answer: text, component: choices(["cards"]), refs })
+    : schemas[mode];
   return {
     model, store: false, max_output_tokens: 2000,
     instructions: [
@@ -146,7 +149,7 @@ export function requestForModel(mode, model, question, candidates, context) {
         }),
       })),
     }),
-    text: { format: { type: "json_schema", name: `ignite_${mode}`, strict: true, schema: schemas[mode] } },
+    text: { format: { type: "json_schema", name: `ignite_${mode}`, strict: true, schema } },
   };
 }
 
@@ -249,7 +252,7 @@ export function noEvidence() {
 export function sampleDraft(mode, question, notes) {
   const refs = notes.map((note) => note.id);
   const answer = "공개 노트에 있는 내용을 샘플 화면으로 정리했습니다.";
-  if (mode === "controlled") return { answer, component: /비교|compare/i.test(question) ? "comparison" : "cards", refs };
+  if (mode === "controlled") return { answer, component: refs.length > 1 && /비교|compare/i.test(question) ? "comparison" : "cards", refs };
   if (mode === "declarative") {
     if (notes.length === 1 && notes[0].passages.length >= 2) {
       return { answer, blocks: [{ kind: "heading", refs: [] }, { kind: "steps", refs }] };

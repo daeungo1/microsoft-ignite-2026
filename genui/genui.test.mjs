@@ -127,6 +127,7 @@ test("the public architecture starter retrieves its indexed TL;DR without a sess
     infer: async (request) => {
       const { notes } = JSON.parse(request.input);
       assert.deepEqual(notes[0].passages, [{ title: "TL;DR", text: "Use a Hosted agent when you control the execution loop." }]);
+      assert.deepEqual(request.text.format.schema.properties.component.enum, ["cards"]);
       return { answer: "Hosted agent를 선택합니다.", component: "cards", refs: [1] };
     },
   });
