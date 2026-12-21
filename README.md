@@ -13,8 +13,9 @@ Microsoft Ignite 2026(2026-11-17 ~ 20, San Francisco) 세션을 **세션 원문 
 
 ## 독립 사이트 설정
 
-- **GitHub Pages**: 이 포크의 **Settings → Pages → Build and deployment**에서 **GitHub Actions**를 선택한 뒤
-  **Deploy site** 워크플로를 실행합니다. 게시가 완료되면 Pages 설정에 표시되는 주소를 사용합니다.
+- **GitHub Pages**: 이 포크의 **Settings → Pages → Build and deployment**에서 **GitHub Actions**를 선택하고,
+  **Settings → Secrets and variables → Actions → Variables**에서 `PAGES_PUBLISH`를 `true`로 설정합니다.
+  **Deploy site** 워크플로를 실행하면 Pages 설정에 게시 주소가 표시됩니다.
 - **다른 주소**: 도메인이나 호스트를 정한 뒤 [`mkdocs.yml`](mkdocs.yml)의 `site_url`을 바꾸고
   `python tools/build_pages.py`를 실행하면 검색·AI용 사이트 링크도 함께 갱신됩니다.
 - **Azure + Foundry**: GitHub Pages와 독립적으로 사이트와 API를 한 주소에서 호스팅합니다.
@@ -62,7 +63,7 @@ python tools/build_pages.py              # 생성물 갱신
 python tools/validate.py && mkdocs serve # 검증 후 미리보기 http://127.0.0.1:8000
 ```
 
-`main` 에 푸시하면 `.github/workflows/deploy-site.yml` 이 검증 후 GitHub Pages 로 배포합니다.
+`main`에 푸시하면 [Deploy site](.github/workflows/deploy-site.yml)가 검증합니다. GitHub Pages 게시는 `PAGES_PUBLISH=true`일 때만 실행됩니다.
 
 ## 사이트 Agent
 

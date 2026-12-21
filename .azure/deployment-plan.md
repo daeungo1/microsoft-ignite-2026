@@ -54,7 +54,7 @@ description: 개인 포크의 노트 Agent에 세 가지 Generative UI 모드를
   - [x] 런타임: 애플리케이션 엔진과 Linux 컨테이너 런타임 모두 Node.js 24.
   - [x] 빌드된 노트 인덱스의 `BRK243`·`BRK249`로 Controlled 비교 표, Declarative 블록 조합, Open-ended 접이식 HTML의 샘플 계약을 검증.
   - [x] Open-ended HTML 정제·출처 검증 및 Foundry Responses 어댑터 테스트 통과. 어댑터는 모의 Foundry 응답으로 검증.
-  - [ ] HTTP 및 Chromium 통합 테스트. 로컬 샌드박스에서 루프백 연결(`EACCES`)이 차단되어 검증하지 못함.
+  - [x] [포크 CI](https://github.com/daeungo1/microsoft-ignite-2026/actions/runs/50808418983)에서 HTTP 계약과 Chromium 세 모드 비교를 검증. 로컬 루프백 제한에 의존하지 않음.
   - [x] `az bicep build --file infra/registry.bicep --stdout` 및 `az bicep build --file infra/main.bicep --stdout` 통과.
   - [x] ARM 인증, 배포 권한 조회, 모델 SKU·버전·쿼터 및 지역 환경 수 확인.
   - [ ] 대상 리소스 그룹에 `validate`/`what-if` 적용.

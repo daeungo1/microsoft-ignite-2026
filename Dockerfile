@@ -4,6 +4,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY mkdocs.yml CONTRIBUTING.md ./
 COPY docs/ docs/
+COPY overrides/ overrides/
 RUN mkdocs build --strict
 
 FROM node:24-bookworm-slim

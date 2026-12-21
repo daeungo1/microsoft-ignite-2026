@@ -8,6 +8,8 @@
 !catalog/**
 !docs/
 !docs/**
+!overrides/
+!overrides/**
 !tools/
 !tools/**
 !genui/
