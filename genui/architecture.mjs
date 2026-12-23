@@ -2,9 +2,9 @@ export const openQuestion = "우리 팀에 맞는 Foundry 에이전트를 골라
 export const controlQuestion = "실행 순서를 코드로 고정해야 한다면 Foundry에서 어떤 에이전트를 선택하나요?";
 
 export const architectureChoices = [
-  { id: "prompt", title: "Prompt agent", criterion: "지침·도구로 충분할 때", owner: "Microsoft가 실행 루프를 관리" },
-  { id: "harness", title: "Copilot harness", criterion: "스킬·에이전트 파일이 필요할 때", owner: "팀은 스킬과 파일을, Microsoft는 하네스를 관리" },
-  { id: "hosted", title: "Hosted agent", criterion: "실행 순서나 프레임워크를 코드로 제어할 때", owner: "팀은 코드와 실행 루프를, Foundry는 실행 인프라를 관리" },
+  { id: "prompt", title: "Prompt agent", criterion: "지침·도구로 충분할 때", team: "지침·도구 정의", platform: "실행 루프 관리" },
+  { id: "harness", title: "Copilot harness", criterion: "스킬·에이전트 파일이 필요할 때", team: "스킬·에이전트 파일 관리", platform: "하네스 관리" },
+  { id: "hosted", title: "Hosted agent", criterion: "실행 순서나 프레임워크를 코드로 제어할 때", team: "코드·실행 루프 관리", platform: "실행 인프라 관리" },
 ];
 
 export const architectureBlocks = ["architect-recommendation", "architect-comparison", "architect-ownership", "architect-constraint"];

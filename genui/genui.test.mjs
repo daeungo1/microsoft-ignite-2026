@@ -218,7 +218,9 @@ test("the same two architecture questions yield different visuals grounded in th
   assert.equal(first.view.component, next.view.component);
   assert.equal(first.view.choice, "prompt");
   assert.equal(next.view.choice, "hosted");
-  assert.deepEqual(render("declarative", unconstrained).view.blocks.map((block) => block.kind), ["architect-comparison"]);
+  const comparison = render("declarative", unconstrained).view;
+  assert.deepEqual(comparison.blocks.map((block) => block.kind), ["architect-comparison", "architect-ownership"]);
+  assert.equal(comparison.options.find((item) => item.id === comparison.choice).team, "지침·도구 정의");
   assert.ok(render("declarative", requirement).view.blocks.some((block) => block.kind === "architect-ownership"));
   const open = render("open", requirement);
   assert.deepEqual(open.sources.map((note) => note.code), ["BRK243"]);

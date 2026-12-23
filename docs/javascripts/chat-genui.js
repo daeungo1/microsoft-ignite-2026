@@ -83,7 +83,8 @@
         card.dataset.recommended = "true";
         card.appendChild(node("span", "추천 선택", "icn-spectrum__badge"));
       }
-      card.append(node("strong", item.title), node("p", item.criterion), node("small", item.owner));
+      card.append(node("strong", item.title), node("p", item.criterion),
+        node("small", item.team ? "팀 · " + item.team + " / Foundry · " + item.platform : item.owner));
       options.appendChild(card);
     });
     panel.appendChild(options);
@@ -109,7 +110,7 @@
     } else if (kind === "architect-ownership") {
       layout.appendChild(node("h4", "관리 범위"));
       var lanes = node("div", "", "icn-spectrum__lanes");
-      [["우리 팀", "코드·실행 루프"], ["Foundry", "실행 인프라"]].forEach(function (item) {
+      [["우리 팀", selected.team], ["Foundry", selected.platform]].forEach(function (item) {
         var lane = node("section", "", "icn-spectrum__tile");
         lane.append(node("strong", item[0]), node("p", item[1]));
         lanes.appendChild(lane);

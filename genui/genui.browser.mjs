@@ -130,6 +130,8 @@ try {
     const piece = turn.locator(index === 0 ? "[data-block=architect-comparison]" : "[data-block=architect-ownership]");
     await piece.waitFor();
     assert.equal(await piece.locator(".icn-spectrum__tile").count(), index === 0 ? 3 : 2);
+    const owners = turn.locator("[data-block=architect-ownership] .icn-spectrum__tile").first();
+    assert.match(await owners.innerText(), index === 0 ? /지침·도구 정의/ : /코드·실행 루프 관리/);
     const frame = turn.locator(".icn-spectrum__diagram-frame");
     await frame.waitFor();
     assert.equal(await frame.getAttribute("sandbox"), "");

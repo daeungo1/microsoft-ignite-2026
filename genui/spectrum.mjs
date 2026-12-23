@@ -358,7 +358,7 @@ export function sampleDraft(mode, question, notes) {
     const draft = { answer, refs, choice: intent === "ownership" ? "hosted" : "prompt" };
     if (mode === "controlled") return { ...draft, component: "decision" };
     if (mode === "declarative") return { ...draft, blocks: intent === "ownership"
-      ? ["architect-recommendation", "architect-ownership", "architect-constraint"] : ["architect-comparison"] };
+      ? ["architect-recommendation", "architect-ownership", "architect-constraint"] : ["architect-comparison", "architect-ownership"] };
     return { ...draft, ...sampleDiagram(intent) };
   }
   if (mode === "controlled") {
