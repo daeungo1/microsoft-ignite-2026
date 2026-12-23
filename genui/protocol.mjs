@@ -1,4 +1,5 @@
-import { EventType, RunAgentInputSchema } from "@ag-ui/core";
+import { EventType } from "@ag-ui/core";
+import { RunAgentInputSchema } from "@ag-ui/core/schemas";
 import { EventEncoder } from "@ag-ui/encoder";
 
 const catalogId = "https://daeungo1.github.io/microsoft-ignite-2026/a2ui/ignite-notes.json";
