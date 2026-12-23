@@ -4,11 +4,12 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { demoQuestions, eligibleNotes, findNotes, noEvidence, requestForModel, resultFor, sampleDraft, validContext, validMode } from "./spectrum.mjs";
+import { readRun, streamRun } from "./protocol.mjs";
 
 const scope = "https://cognitiveservices.azure.com/.default";
 const site = fileURLToPath(new URL("../_site/", import.meta.url));
 
-export function createApp({ notes, models, infer, sample = false, sitePath = site, limit = 120, now = Date.now, pagesOrigin = "" }) {
+export function createApp({ notes, models, infer, sample = false, sitePath = site, pagesOrigin = "" }) {
   const app = express();
   app.disable("x-powered-by");
   app.use((req, res, next) => {
@@ -17,7 +18,7 @@ export function createApp({ notes, models, infer, sample = false, sitePath = sit
   });
 
   app.get("/healthz", (_req, res) => res.json({ status: "ok" }));
-  const genui = { sample, models, ...demoQuestions(notes) };
+  const genui = { sample, models, transport: "copilotkit-ag-ui", ...demoQuestions(notes) };
   function allowPages(req, res, next) {
     const origin = req.get("origin");
     res.vary("Origin");
@@ -29,21 +30,26 @@ export function createApp({ notes, models, infer, sample = false, sitePath = sit
     next();
   }
   app.get("/agent.json", allowPages, (_req, res) => res.set("Cache-Control", "no-store").json({ genui }));
-  app.options("/api/genui", allowPages, (_req, res) => res.set({
+  app.get("/api/copilotkit/info", allowPages, (_req, res) => res.set("Cache-Control", "no-store").json({
+    version: "1.0", agents: { notes: { name: "notes", description: "Ignite 2026 source-grounded notes" } },
+  }));
+  const runPath = "/api/copilotkit/agent/notes/run";
+  app.options(["/api/genui", runPath], allowPages, (_req, res) => res.set({
     "Access-Control-Allow-Methods": "POST",
     "Access-Control-Allow-Headers": "Content-Type",
   }).status(204).end());
 
-  let calls = [];
   let active = 0;
-  app.post("/api/genui", allowPages, (req, res, next) => {
+  app.post(["/api/genui", runPath], allowPages, (req, res, next) => {
     res.set("Cache-Control", "no-store");
     if (!req.is("application/json")) {
       return res.status(415).json({ error: "이 사이트에서 JSON 요청을 보내 주세요." });
     }
     next();
-  }, express.json({ limit: "4kb", inflate: false }), async (req, res) => {
-    const { mode, model, question, context } = req.body ?? {};
+  }, express.json({ limit: "8kb", inflate: false }), async (req, res) => {
+    const protocol = req.path === runPath;
+    const input = protocol ? readRun(req.body) : req.body;
+    const { mode, model, question, context } = input ?? {};
     if (!validMode(mode) || !models.includes(model) || typeof question !== "string" ||
         !question.trim() || question.length > 500) {
       return res.status(400).json({ error: "모드와 모델을 선택하고 질문을 500자 이내로 입력해 주세요." });
@@ -51,30 +57,29 @@ export function createApp({ notes, models, infer, sample = false, sitePath = sit
     if (context !== undefined && !validContext(context)) {
       return res.status(400).json({ error: "이전 노트 맥락이 올바르지 않습니다. 새 대화에서 다시 시도해 주세요." });
     }
-    const reply = (result) => res.json({ mode, model, sample, ...result });
-    const candidates = findNotes(notes, question, context);
-    if (!candidates.length) return reply(noEvidence());
-    const time = now();
-    calls = calls.filter((t) => t > time - 86_400_000);
-    if (active >= 2 || calls.length >= limit || calls.filter((t) => t > time - 3_600_000).length >= 30) {
-      return res.status(429).json({ error: "공개 데모 호출 한도에 도달했습니다. 나중에 다시 시도해 주세요." });
+    if (active >= 2) {
+      return res.status(429).json({ error: "지금 다른 답변을 생성 중입니다. 잠시 후 다시 시도해 주세요." });
     }
+    const stream = protocol ? streamRun(res, input) : null;
+    const reply = (result) => stream ? stream.finish({ mode, model, sample, ...result }) : res.json({ mode, model, sample, ...result });
+    const step = (name, work) => stream ? stream.step(name, work) : Promise.resolve().then(work);
     const controller = new AbortController();
     const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(45_000)]);
     res.once("close", () => { if (!res.writableEnded) controller.abort(); });
     try {
       active++;
-      calls.push(time);
-      const draft = sample ? sampleDraft(mode, question, candidates)
-        : await infer(requestForModel(mode, model, question, candidates, context), signal);
+      const candidates = await step("retrieve-notes", () => findNotes(notes, question, context));
+      if (!candidates.length) return reply(noEvidence());
+      const draft = await step("compose-view", () => sample ? sampleDraft(mode, question, candidates)
+        : infer(requestForModel(mode, model, question, candidates, context), signal));
       if (!signal.aborted) return reply(resultFor(mode, draft, candidates, question));
       signal.throwIfAborted();
     } catch (error) {
       if (controller.signal.aborted) return;
       console.error("GenUI response failed:", error.name, error.status ?? "");
-      if (!res.headersSent) res.status(signal.aborted ? 504 : 502).json({
-        error: signal.aborted ? "모델 응답 시간이 초과되었습니다." : "모델 응답을 검증하지 못했습니다. 다시 시도해 주세요.",
-      });
+      const message = signal.aborted ? "모델 응답 시간이 초과되었습니다." : "모델 응답을 검증하지 못했습니다. 다시 시도해 주세요.";
+      if (stream) stream.fail(signal.aborted ? "timeout" : "invalid_response", message);
+      else if (!res.headersSent) res.status(signal.aborted ? 504 : 502).json({ error: message });
     } finally {
       active--;
     }

@@ -35,6 +35,11 @@
   font-size: 0.6rem;
 }
 .icn-spectrum__answer { line-height: 1.55; }
+.icn-spectrum__tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; padding-block: 0.3rem; border-bottom: 1px solid var(--dg-border); }
+.icn-spectrum__tabs [aria-selected="true"] { border-color: var(--icn-mode); color: var(--icn-mode); background: color-mix(in srgb, var(--icn-mode) 14%, transparent); }
+.icn-spectrum__result [role="tabpanel"] { padding-block-start: 0.3rem; }
+.icn-spectrum__result [role="tabpanel"][hidden] { display: none; }
+.icn-spectrum__trace { padding-inline-start: 1.1rem; }
 .icn-spectrum__result h3 { margin: 0.4rem 0; font-size: 0.8rem; }
 .icn-spectrum__decision h4 { margin: 0.35rem 0; font-size: 0.75rem; }
 .icn-spectrum__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 0.35rem; padding: 0; list-style: none; }
