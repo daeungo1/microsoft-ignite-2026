@@ -110,8 +110,9 @@ az deployment group create -g $group -f infra/main.bicep -p @params --query prop
 
 출력 URL의 `/healthz`, `/agent.json`, `/?view=chat`을 확인합니다. 브라우저에는 Azure
 자격 증명이 전달되지 않으며, Container Apps의 관리 ID가 Foundry를 호출합니다.
-공개 데모는 복제본 1개·동시 추론 2개를 상한으로 둡니다. 시간당·일일 앱 제한은 두지 않으므로
-공개 행사의 비용은 Azure 모델 쿼터와 예산 알림으로 따로 관리합니다.
+공개 데모는 콜드 스타트를 줄이기 위해 복제본의 최소·최대값을 1개로 설정합니다.
+요청이 없어도 [Consumption 요금](https://learn.microsoft.com/azure/container-apps/billing)이 발생할 수 있습니다.
+동시 추론 상한은 2개이며, 시간당·일일 앱 제한은 두지 않습니다.
 
 ## GitHub Copilot 기반 정적 사이트 구성
 
