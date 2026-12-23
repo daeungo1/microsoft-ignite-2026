@@ -163,9 +163,9 @@ test("the public architecture starter retrieves its indexed TL;DR without a sess
   assert.equal(result.view.options.length, 3);
 });
 
-test("live route uses a bounded request and rejects an unknown evidence id without a sample fallback", async (t) => {
+test("live route rejects unknown evidence without treating an earlier request as a quota limit", async (t) => {
   const url = await serve(t, {
-    models: ["gpt-6.1-terra"], sample: false, limit: 1,
+    models: ["gpt-6.1-terra"], sample: false,
     infer: async (request, signal) => {
       assert.equal(request.model, "gpt-6.1-terra");
       assert.equal(request.store, false);
@@ -175,7 +175,33 @@ test("live route uses a bounded request and rejects an unknown evidence id witho
     },
   });
   assert.equal((await ask(url, "declarative", { model: "gpt-6.1-terra" })).status, 502);
-  assert.equal((await ask(url, "declarative", { model: "gpt-6.1-terra" })).status, 429);
+  assert.equal((await ask(url, "declarative", { model: "gpt-6.1-terra" })).status, 502);
+});
+
+test("more than thirty sequential requests are allowed and CopilotKit gets an A2UI activity over AG-UI", async (t) => {
+  const url = await serve(t);
+  for (let i = 0; i < 31; i++) {
+    const response = await ask(url, "controlled");
+    assert.equal(response.status, 200);
+    await response.json();
+  }
+  const response = await fetch(`${url}/api/copilotkit/agent/notes/run`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
+    body: JSON.stringify({ threadId: "test-thread", runId: "test-run", state: {}, tools: [], context: [],
+      messages: [{ id: "question", role: "user", content: question }],
+      forwardedProps: { mode: "declarative", model: "sample" } }),
+  });
+  assert.match(response.headers.get("content-type"), /text\/event-stream/);
+  const events = (await response.text()).split("\n").filter((line) => line.startsWith("data: "))
+    .map((line) => JSON.parse(line.slice(6)));
+  assert.deepEqual(events.map((event) => event.type), [
+    "RUN_STARTED", "STEP_STARTED", "STEP_FINISHED", "STEP_STARTED", "STEP_FINISHED", "ACTIVITY_SNAPSHOT", "RUN_FINISHED",
+  ]);
+  assert.equal(events.at(-1).result.view.blocks[0].kind, "heading");
+  const { operations } = events.find((event) => event.activityType === "ignite.a2ui").content;
+  assert.equal(operations[0].version, "v0.9");
+  assert.equal(operations[1].updateComponents.components[1].component, "NoteBlock");
 });
 
 test("open output is sanitized, restricted to known note placeholders, and escaped", () => {

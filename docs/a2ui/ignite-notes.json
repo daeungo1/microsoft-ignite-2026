@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://daeungo1.github.io/microsoft-ignite-2026/a2ui/ignite-notes.json",
+  "title": "Ignite Notes Agent component catalog",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "component": { "const": "Column" },
+        "children": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["id", "component", "children"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "component": { "const": "NoteBlock" },
+        "kind": { "enum": ["heading", "list", "comparison", "highlight", "steps"] },
+        "refs": { "type": "array", "items": { "type": "integer", "minimum": 1 } }
+      },
+      "required": ["id", "component", "kind", "refs"],
+      "additionalProperties": false
+    }
+  ]
+}

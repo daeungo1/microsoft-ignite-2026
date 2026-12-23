@@ -36,6 +36,7 @@ jobs:
       - name: Test hosted Agent contract
         run: |
           npm ci --prefix genui
+          npm run build:browser --prefix genui
           node --test "tests/*.test.mjs"
           node --test "genui/*.test.mjs"
       - name: Verify the three GenUI modes in Chromium

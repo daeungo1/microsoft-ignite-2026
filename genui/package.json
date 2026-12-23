@@ -4,13 +4,20 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=24" },
-  "scripts": { "start": "node server.mjs" },
+  "scripts": {
+    "start": "node server.mjs",
+    "build:browser": "esbuild copilotkit-browser.mjs --bundle --minify --legal-comments=eof --outfile=../docs/javascripts/copilotkit.bundle.js"
+  },
   "dependencies": {
+    "@ag-ui/core": "1.0.5",
+    "@ag-ui/encoder": "1.0.5",
     "@azure/identity": "^4.13.0",
     "express": "^5.2.1",
     "sanitize-html": "^2.17.0"
   },
   "devDependencies": {
+    "@copilotkit/core": "2.0.0-rc.78",
+    "esbuild": "0.28.2",
     "playwright": "^1.57.0"
   }
 }

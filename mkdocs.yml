@@ -106,6 +106,7 @@ extra_javascript:
   - javascripts/chat-guide.js
   - javascripts/chat-agent.js
   - javascripts/site-tools.js
+  - javascripts/copilotkit.bundle.js
   - javascripts/chat-genui.js
   - javascripts/chat.js
 

@@ -14,7 +14,18 @@ description: GitHub Pages용 Copilot 노트 Agent와 Azure Foundry 기반 Genera
 방문자는 GitHub 로그인 없이 질문할 수 있습니다. 모델은 `review`/`done` 상태이고
 영상·트랜스크립트·슬라이드 근거가 있는 노트의 제목, 요약, 첫 TL;DR 문단과 지정된 본문 구간을 사용합니다.
 물어본 내용이 그 근거에 없으면 근거 부족으로 표시합니다.
-라이브 Agent는 기본 모델로 `gpt-6.2-sol`을 사용합니다.
+라이브 Agent는 `gpt-6.3-astra`를 사용합니다. 앱의 시간당·일일 횟수 제한은 없으며,
+동시 실행 보호, 응답 시간 제한, Foundry 배포 쿼터는 유지합니다.
+
+### 결과 탭과 브라우저 도구
+
+- **답변**은 카드·비교·도식을 표시합니다. **근거**는 원문 노트 링크를, **실행 기록**은 AG-UI 단계와 Declarative의 A2UI 메시지를 보여 줍니다. 탭을 바꿔도 모델을 다시 호출하지 않습니다.
+- `@copilotkit/core`가 Azure의 AG-UI SSE 런타임에 연결합니다. `@ag-ui/core`와 `@ag-ui/encoder`로 입력과 이벤트를 처리합니다.
+  Declarative는 A2UI v0.9 `createSurface`·`updateComponents`와 이 사이트의 `Column`·`NoteBlock` 카탈로그로 렌더링합니다.
+  Open-ended는 기존 격리 HTML 렌더러를 사용하며 MCP Apps 프로토콜 구현은 아닙니다.
+- [WebMCP 지원 브라우저](https://developer.chrome.com/docs/modern-web-guidance/guides/webmcp/webmcp)에서는 결과가 나온 뒤
+  `get_ignite_result_evidence`로 근거 노트 링크를 읽고, `show_ignite_result_tab`에 `{"tab":"evidence"}`를 전달해 화면을 바꿀 수 있습니다.
+  브라우저 도구가 없는 환경에서도 탭은 직접 선택할 수 있습니다. 이 두 도구는 모델 호출이나 질문 기록을 보내지 않습니다.
 
 예제 질문에는 실행 순서를 코드로 고정하는 경우의 에이전트 선택(`BRK243`),
 반복 실패를 다음 버전 개선으로 잇는 과정(`BRK249`), Landis의 Teams 상담원 연결(`BRK244`),
@@ -46,14 +57,15 @@ Foundry IQ 질문에서는 직접 구현과 Auto의 역할을 두 갈래로 나�
 [Generative UI Spectrum](https://www.copilotkit.ai/generative-ui-spectrum),
 [CopilotKit Playground](https://github.com/CopilotKit/generative-ui-playground),
 [CopilotKit 구현 예시](https://github.com/CopilotKit/generative-ui)를 참고했습니다.
-기존 MkDocs 패널과 JSON 계약을 사용하며, A2UI 또는 MCP Apps 프로토콜을 구현한 것은 아닙니다.
+기존 MkDocs 패널에서 A2UI의 제한된 카탈로그를 사용합니다.
 공개 데모의 HTML에는 스크립트·외부 네트워크·모델이 만든 링크를 허용하지 않습니다.
 
 ### 로컬 샘플
 
 ```powershell
-mkdocs build --strict
 npm ci --prefix genui
+npm run build:browser --prefix genui
+mkdocs build --strict
 node --test "genui/*.test.mjs"
 node genui/server.mjs --sample
 ```
@@ -69,7 +81,7 @@ SKU, 용량을 확인합니다. 운영자에게 리소스 생성, 레지스트�
 다음 예에서 `$group`, `$region`, `$foundryRegion`, `$registry`, `$app`, `$imageTag`는
 선택한 리소스와 Git 커밋 기반 이미지 태그로 설정합니다. `$modelsJson`은 실제로 확인한
 `name`, `version`, `sku`, `capacity` 객체를 담은 JSON 배열 문자열입니다.
-라이브 환경과 동일하게 구성하려면 `gpt-6.2-sol`의 실제 카탈로그 버전과 SKU를 입력합니다.
+라이브 환경과 동일하게 구성하려면 `gpt-6.3-astra`의 실제 카탈로그 버전과 SKU를 입력합니다.
 
 ```powershell
 az group create -n $group -l $region
@@ -85,9 +97,8 @@ az deployment group create -g $group -f infra/main.bicep -p @params --query prop
 
 출력 URL의 `/healthz`, `/agent.json`, `/?view=chat`을 확인합니다. 브라우저에는 Azure
 자격 증명이 전달되지 않으며, Container Apps의 관리 ID가 Foundry를 호출합니다.
-공개 데모는 복제본 1개·동시 추론 2개를 상한으로 두며, 인스턴스당 시간당 30회 및
-24시간당 120회로 제한합니다. 재시작하면 앱의 호출 카운터가 초기화되므로
-공개 행사의 지속적인 사용량 제한은 별도 게이트웨이와 Azure 모델 쿼터로 관리합니다.
+공개 데모는 복제본 1개·동시 추론 2개를 상한으로 둡니다. 시간당·일일 앱 제한은 두지 않으므로
+공개 행사의 비용은 Azure 모델 쿼터와 예산 알림으로 따로 관리합니다.
 
 ## GitHub Copilot 기반 정적 사이트 구성
 

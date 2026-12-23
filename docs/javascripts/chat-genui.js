@@ -138,6 +138,107 @@
     return li;
   }
 
+  var currentResult = null;
+  var webMcpStatus = "브라우저 미지원";
+  var tabs = { answer: "답변", evidence: "근거", protocol: "실행 기록" };
+
+  function resultTabs(result, article, panels) {
+    var group = node("div", "", "icn-spectrum__tabs");
+    group.setAttribute("role", "tablist");
+    group.setAttribute("aria-label", "결과 보기");
+    var buttons = {};
+    var ids = Object.keys(tabs);
+    var prefix = "genui-" + crypto.randomUUID();
+    function selectTab(id, focus) {
+      if (!Object.hasOwn(tabs, id)) return false;
+      ids.forEach(function (item) {
+        var selected = item === id;
+        buttons[item].setAttribute("aria-selected", String(selected));
+        buttons[item].tabIndex = selected ? 0 : -1;
+        panels[item].hidden = !selected;
+      });
+      if (focus) buttons[id].focus();
+      currentResult = { result: result, tab: id, select: selectTab };
+      return true;
+    }
+    ids.forEach(function (id, index) {
+      var button = node("button", tabs[id], "icn-chat__chip");
+      button.type = "button";
+      button.id = prefix + "-tab-" + id;
+      button.setAttribute("role", "tab");
+      button.setAttribute("aria-controls", prefix + "-panel-" + id);
+      button.onclick = function () { selectTab(id); };
+      button.onkeydown = function (event) {
+        var next = { ArrowRight: (index + 1) % ids.length, ArrowLeft: (index + ids.length - 1) % ids.length,
+          Home: 0, End: ids.length - 1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        selectTab(ids[next], true);
+      };
+      buttons[id] = button;
+      panels[id].id = prefix + "-panel-" + id;
+      panels[id].setAttribute("role", "tabpanel");
+      panels[id].setAttribute("aria-labelledby", button.id);
+      group.appendChild(button);
+    });
+    article.append(group, panels.answer, panels.evidence, panels.protocol);
+    selectTab("answer");
+  }
+
+  function a2uiBlocks(result) {
+    if (!result.trace) return result.view.blocks;
+    var operations = result.a2ui;
+    var create = operations?.[0]?.createSurface;
+    var update = operations?.[1]?.updateComponents;
+    if (operations?.length !== 2 || operations.some(function (item) { return item.version !== "v0.9"; }) ||
+        !create || !update || create.surfaceId !== update.surfaceId || !Array.isArray(update.components)) {
+      throw new Error("A2UI 화면 메시지를 받지 못했습니다.");
+    }
+    var components = new Map(update.components.map(function (item) { return [item.id, item]; }));
+    var root = components.get("root");
+    if (root?.component !== "Column" || !Array.isArray(root.children)) throw new Error("올바른 A2UI 컬럼이 없습니다.");
+    return root.children.map(function (id) {
+      var item = components.get(id);
+      if (item?.component !== "NoteBlock") throw new Error("지원하지 않는 A2UI 컴포넌트입니다.");
+      return item;
+    });
+  }
+
+  function registerResultTools(status) {
+    var context = document.modelContext || navigator.modelContext;
+    if (typeof context?.registerTool !== "function") return;
+    status.textContent = "WebMCP 등록 중";
+    function register(definition) { return Promise.resolve().then(function () { return context.registerTool(definition); }); }
+    Promise.all([
+      register({
+        name: "get_ignite_result_evidence",
+        description: "Read the public session note links for the selected Ignite Notes Agent result. Does not submit a question.",
+        inputSchema: { type: "object", properties: {}, additionalProperties: false },
+        annotations: { readOnlyHint: true },
+        execute: function () {
+          return JSON.stringify({ tab: currentResult?.tab, sources: currentResult?.result.sources.map(function (item) {
+            return { code: item.code, title: item.title, path: item.url };
+          }) || [] });
+        }
+      }),
+      register({
+        name: "show_ignite_result_tab",
+        description: "Switch the latest Ignite Notes Agent result to the answer, source evidence or execution trace tab. Does not submit a question.",
+        inputSchema: { type: "object", properties: { tab: { type: "string", enum: Object.keys(tabs) } },
+          required: ["tab"], additionalProperties: false },
+        execute: function (args) {
+          return JSON.stringify({ changed: currentResult?.select(args?.tab) || false });
+        }
+      })
+    ]).then(function () {
+      webMcpStatus = "WebMCP 도구 2개 준비됨";
+      status.textContent = webMcpStatus;
+    }, function (error) {
+      status.textContent = "WebMCP 도구를 등록하지 못했습니다.";
+      console.warn("WebMCP result tool registration failed:", error.name);
+    });
+  }
+
   function render(result, root, siteRoot) {
     var mode = MODES[result.mode];
     var article = node("article", "", "icn-spectrum__result icn-gen");
@@ -145,7 +246,9 @@
     var title = node("h3");
     title.append(node("span", mode[0], "icn-spectrum__mode"),
       node("span", result.sample ? "샘플 (모델 미호출)" : result.model, "icn-spectrum__model"));
-    article.append(title, node("p", result.answer, "icn-spectrum__answer"));
+    var panels = { answer: node("div"), evidence: node("div"), protocol: node("div") };
+    article.appendChild(title);
+    panels.answer.appendChild(node("p", result.answer, "icn-spectrum__answer"));
     var view = result.view;
     if (view) {
       function items(refs) {
@@ -157,15 +260,16 @@
         structure = { component: view.component, notes: items(view.refs).map(function (item) { return item.code; }) };
         if (view.component === "decision") {
           structure.choice = view.choice;
-          article.appendChild(architectureCard(view));
+          panels.answer.appendChild(architectureCard(view));
         } else {
-          article.appendChild(view.component === "comparison" ? table(items(view.refs)) : list(items(view.refs), "cards"));
+          panels.answer.appendChild(view.component === "comparison" ? table(items(view.refs)) : list(items(view.refs), "cards"));
         }
       } else if (result.mode === "declarative") {
-        structure = view.blocks.map(function (block) {
+        var blocks = a2uiBlocks(result);
+        structure = result.a2ui?.length ? result.a2ui : blocks.map(function (block) {
           return { block: block.kind, notes: items(block.refs).map(function (item) { return item.code; }) };
         });
-        view.blocks.forEach(function (block) {
+        blocks.forEach(function (block) {
           var section = node("section", "", "icn-spectrum__block");
           section.dataset.block = block.kind;
           if (block.kind === "heading") section.appendChild(node("h3", "노트 읽기 가이드"));
@@ -183,24 +287,35 @@
             var note = items(block.refs)[0];
             section.append(node("strong", "핵심 포인트"), node("p", note.highlight || note.summary));
           } else section.appendChild(list(items(block.refs), ""));
-          article.appendChild(section);
+          panels.answer.appendChild(section);
         });
       } else {
         structure = view.html;
-        article.appendChild(frame(view.html));
+        panels.answer.appendChild(frame(view.html));
       }
       var inspect = node("details", "", "icn-spectrum__inspect");
       var pre = node("pre");
       pre.appendChild(node("code", typeof structure === "string" ? structure : JSON.stringify(structure, null, 2)));
-      inspect.append(node("summary", result.mode === "open" ? "렌더링된 HTML 보기" : "모델이 선택한 구조 보기"), pre);
-      article.appendChild(inspect);
+      inspect.append(node("summary", result.mode === "open" ? "렌더링된 HTML 보기" :
+        result.a2ui?.length ? "A2UI v0.9 메시지 보기" : "모델이 선택한 구조 보기"), pre);
+      panels.protocol.appendChild(inspect);
       var links = node("ul", "", "icn-spectrum__sources");
       result.sources.forEach(function (item) {
         if (!/^\/sessions\/[A-Z]+\d+[A-Z0-9]*-[a-z0-9-]+\/$/i.test(item.url)) return;
         links.appendChild(evidenceFor(item, siteRoot));
       });
-      article.append(node("h3", "근거 노트"), links);
+      panels.evidence.append(node("h4", "근거 노트"), links);
+    } else {
+      panels.evidence.appendChild(node("p", "연결된 근거가 없습니다."));
     }
+    if (result.trace) {
+      var progress = node("ol", "", "icn-spectrum__trace");
+      result.trace.forEach(function (step) {
+        progress.appendChild(node("li", step === "retrieve-notes" ? "근거 노트 검색" : "답변과 화면 구성"));
+      });
+      panels.protocol.prepend(node("h4", "CopilotKit · AG-UI 실행 단계"), progress);
+    } else panels.protocol.prepend(node("p", "이전 방식의 응답에는 AG-UI 실행 기록이 없습니다."));
+    resultTabs(result, article, panels);
     root.appendChild(article);
   }
 
@@ -251,6 +366,9 @@
       host.append(node("h2", "Generative UI 노트 Agent"),
         node("p", config.sample ? "로컬 샘플 · 실제 모델을 호출하지 않습니다." : "daeungo1 GenUI · Azure AI · 로그인 없이 시작"),
         starter, log, status, form);
+      var webMcp = node("p", "WebMCP · " + webMcpStatus, "icn-chat__fine");
+      host.insertBefore(webMcp, starter);
+      registerResultTools(webMcp);
       var pending = null;
 
       function saveSession() {
@@ -334,12 +452,23 @@
           for (var id of modes) {
             status.textContent = MODES[id][0] + " 화면을 준비하는 중…";
             try {
-              var response = await fetch(new URL("api/genui", apiRoot), {
-                method: "POST", credentials: "omit", headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ mode: id, model: selected, question: text, context: context }), signal: controller.signal
-              });
-              var result = await response.json();
-              if (!response.ok) throw new Error(result.error || "데모 요청이 실패했습니다.");
+              var result;
+              if (config.transport === "copilotkit-ag-ui") {
+                if (!window.IgniteCopilotKit) throw new Error("CopilotKit 모듈을 불러오지 못했습니다.");
+                result = await window.IgniteCopilotKit.run(apiRoot, {
+                  mode: id, model: selected, question: text, context: context, signal: controller.signal,
+                  onProgress: function (step) {
+                    status.textContent = MODES[id][0] + (step === "retrieve-notes" ? " · 근거 노트 검색 중…" : " · 답변과 화면 구성 중…");
+                  }
+                });
+              } else {
+                var response = await fetch(new URL("api/genui", apiRoot), {
+                  method: "POST", credentials: "omit", headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ mode: id, model: selected, question: text, context: context }), signal: controller.signal
+                });
+                result = await response.json();
+                if (!response.ok) throw new Error(result.error || "데모 요청이 실패했습니다.");
+              }
               if (result.mode !== id || result.model !== selected || result.sample !== config.sample) {
                 throw new Error("모델 또는 UI 모드가 바뀌었습니다. 페이지를 새로고침해 주세요.");
               }
@@ -397,6 +526,7 @@
           if (pending) pending.abort();
           idle();
           session.turns = [];
+          currentResult = null;
           saveSession();
           log.replaceChildren();
           status.textContent = "새 대화를 시작했습니다.";

@@ -17,6 +17,8 @@
 !genui/package-lock.json
 !genui/server.mjs
 !genui/spectrum.mjs
+!genui/protocol.mjs
+!genui/copilotkit-browser.mjs
 docs/agent.json
 docs/catalog/issues.json
 **/__pycache__/

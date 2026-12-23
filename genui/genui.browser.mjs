@@ -15,6 +15,12 @@ let browser;
 try {
   browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 430, height: 900 } });
+  await page.addInitScript(() => {
+    window.registeredNoteTools = {};
+    Object.defineProperty(document, "modelContext", { value: {
+      registerTool(definition) { window.registeredNoteTools[definition.name] = definition; },
+    } });
+  });
   const origin = `http://127.0.0.1:${server.address().port}`;
   await page.route("**/*", (request) => new URL(request.request().url()).origin === origin
     ? request.continue() : request.abort());
@@ -28,8 +34,10 @@ try {
   for (const mode of ["controlled", "declarative", "open"]) {
     const result = comparison.locator(`[data-genui-mode=${mode}]`);
     await result.waitFor();
+    await result.getByRole("tab", { name: "근거", exact: true }).click();
     assert.equal(await result.getByRole("link").count(), 2);
     assert.match(new URL(await result.getByRole("link").first().getAttribute("href")).pathname, /^\/sessions\/BRK243-/);
+    await result.getByRole("tab", { name: "답변", exact: true }).click();
   }
   assert.equal(await agent.locator(".icn-spectrum__entry").count(), 1);
   await agent.locator('[data-genui-mode=controlled][data-component=comparison] table').waitFor();
@@ -42,6 +50,7 @@ try {
   await comparison.getByRole("button", { name: "두 노트의 차이 이어보기" }).click();
   const next = agent.getByRole("region", { name: "이 두 노트의 핵심 차이를 읽기 가이드로 정리해 줘" });
   await next.locator("[data-genui-mode=declarative]").waitFor();
+  await next.getByRole("tab", { name: "근거", exact: true }).click();
   assert.equal(await next.getByRole("link").count(), 2);
   await next.getByRole("region", { name: "이어서 물어보기" }).waitFor();
   await page.reload();
@@ -59,11 +68,21 @@ try {
     const result = agent.getByRole("region", { name: question, exact: true }).locator(`[data-genui-mode=${mode}]`);
     await result.waitFor();
     if (mode === "controlled") {
-      assert.match(await result.getByRole("link").getAttribute("href"), /\/BRK243-/);
       assert.equal(await result.getAttribute("data-component"), "decision");
       const options = result.locator(".icn-spectrum__option");
       assert.equal(await options.count(), 3);
       assert.match(await options.filter({ hasText: "추천 선택" }).innerText(), /Hosted agent.*실행 순서/s);
+      await agent.getByText("WebMCP 도구 2개 준비됨", { exact: true }).waitFor();
+      const selected = await page.evaluate(async () => JSON.parse(
+        await window.registeredNoteTools.show_ignite_result_tab.execute({ tab: "evidence" })
+      ));
+      assert.equal(selected.changed, true);
+      assert.equal(await result.getByRole("tab", { name: "근거" }).getAttribute("aria-selected"), "true");
+      assert.match(await result.getByRole("link").getAttribute("href"), /\/BRK243-/);
+      const refs = await page.evaluate(async () => JSON.parse(
+        await window.registeredNoteTools.get_ignite_result_evidence.execute({})
+      ));
+      assert.deepEqual(refs.sources.map((note) => note.code), ["BRK243"]);
       await result.locator(".icn-spectrum__evidence summary").click();
       const evidence = result.locator(".icn-spectrum__evidence-section");
       assert.match(await evidence.innerText(), /실행 루프를 직접 제어/);
@@ -73,6 +92,12 @@ try {
       assert.equal(await steps.count(), 4);
       assert.match(await steps.nth(1).innerText(), /Insights/);
       assert.match(await steps.nth(2).innerText(), /Agent Optimizer/);
+      await result.getByRole("tab", { name: "근거" }).focus();
+      await page.keyboard.press("ArrowRight");
+      const protocol = result.getByRole("tabpanel", { name: "실행 기록" });
+      await protocol.getByRole("heading", { name: /CopilotKit.*AG-UI/ }).waitFor();
+      await protocol.getByText("A2UI v0.9 메시지 보기").click();
+      assert.match(await protocol.locator("code").innerText(), /updateComponents/);
     } else {
       const detail = result.locator("iframe").contentFrame();
       await detail.locator("summary").click();
@@ -80,12 +105,13 @@ try {
         ? { code: "BRK244", expected: /Teams Phone Extensibility.*Azure Communication Services/s }
         : { code: "BRK300", expected: /쿼리 분해.*재검색.*Foundry IQ Auto/s };
       assert.match(await detail.locator("details[open] p").innerText(), expected);
-      assert.ok((await result.getByRole("link").getAttribute("href")).includes(code));
       if (code === "BRK244") assert.equal(await detail.locator("ol > li").count(), 3);
       else {
         assert.deepEqual(await detail.locator("dl dt").allTextContents(), ["직접 구현", "Foundry IQ Auto"]);
         assert.match(await detail.locator("blockquote").innerText(), /지식 소스.*평가/);
       }
+      await result.getByRole("tab", { name: "근거" }).click();
+      assert.ok((await result.getByRole("link").getAttribute("href")).includes(code));
     }
     await agent.getByRole("region", { name: question, exact: true }).getByRole("region", { name: "이어서 물어보기" }).waitFor();
   }
