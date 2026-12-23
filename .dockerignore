@@ -18,6 +18,7 @@
 !genui/server.mjs
 !genui/spectrum.mjs
 !genui/protocol.mjs
+!genui/architecture.mjs
 !genui/copilotkit-browser.mjs
 docs/agent.json
 docs/catalog/issues.json

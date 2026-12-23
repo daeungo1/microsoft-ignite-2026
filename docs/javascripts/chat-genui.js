@@ -74,7 +74,7 @@
 
   function architectureCard(view) {
     var panel = node("section", "", "icn-spectrum__decision");
-    panel.appendChild(node("h4", "Foundry 에이전트 선택"));
+    panel.appendChild(node("h4", "등록된 결정 카드"));
     var options = node("ul", "", "icn-spectrum__options");
     view.options.forEach(function (item) {
       var selected = item.id === view.choice;
@@ -83,11 +83,98 @@
         card.dataset.recommended = "true";
         card.appendChild(node("span", "추천 선택", "icn-spectrum__badge"));
       }
-      card.append(node("strong", item.title), node("p", item.criterion), node("small", item.owner));
+      card.append(node("strong", item.title), node("p", item.criterion),
+        node("small", item.team ? "팀 · " + item.team + " / Foundry · " + item.platform : item.owner));
       options.appendChild(card);
     });
     panel.appendChild(options);
     return panel;
+  }
+
+  function architectureBlock(kind, view) {
+    var layout = node("div", "", "icn-spectrum__architecture");
+    var selected = view.options.find(function (item) { return item.id === view.choice; });
+    if (kind === "architect-recommendation") {
+      layout.classList.add("icn-spectrum__callout");
+      layout.append(node("span", "추천", "icn-spectrum__badge"), node("strong", selected.title));
+    } else if (kind === "architect-comparison") {
+      layout.appendChild(node("h4", "선택 기준 비교"));
+      var criteria = node("div", "", "icn-spectrum__matrix");
+      view.options.forEach(function (item) {
+        var cell = node("div", "", "icn-spectrum__tile");
+        if (item.id === view.choice) cell.dataset.recommended = "true";
+        cell.append(node("strong", item.title), node("p", item.criterion));
+        criteria.appendChild(cell);
+      });
+      layout.appendChild(criteria);
+    } else if (kind === "architect-ownership") {
+      layout.appendChild(node("h4", "관리 범위"));
+      var lanes = node("div", "", "icn-spectrum__lanes");
+      [["우리 팀", selected.team], ["Foundry", selected.platform]].forEach(function (item) {
+        var lane = node("section", "", "icn-spectrum__tile");
+        lane.append(node("strong", item[0]), node("p", item[1]));
+        lanes.appendChild(lane);
+      });
+      layout.appendChild(lanes);
+    } else {
+      layout.classList.add("icn-spectrum__constraint");
+      layout.append(node("strong", "충족 조건"), node("span", selected.criterion));
+    }
+    return layout;
+  }
+
+  function generatedDiagram(diagram) {
+    var figure = node("figure", "", "icn-spectrum__diagram");
+    function svg(tag, attributes) {
+      var element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attributes).forEach(function (pair) { element.setAttribute(pair[0], pair[1]); });
+      return element;
+    }
+    var canvas = svg("svg", { xmlns: "http://www.w3.org/2000/svg", class: "ignite-diagram",
+      viewBox: "0 0 360 218", role: "img", "aria-label": diagram.caption });
+    var positions = new Map(diagram.nodes.map(function (item) {
+      return [item.id, { x: 60 + item.column * 120, y: 44 + item.row * 70, node: item }];
+    }));
+    var tipId = "arrow-" + crypto.randomUUID();
+    var defs = svg("defs", {});
+    var tip = svg("marker", { id: tipId, viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "5", markerHeight: "5", orient: "auto" });
+    tip.appendChild(svg("path", { d: "M0 0 L10 5 L0 10 Z", class: "icn-diagram__tip" }));
+    defs.appendChild(tip);
+    canvas.appendChild(defs);
+    diagram.edges.forEach(function (edge) {
+      var from = positions.get(edge.from);
+      var to = positions.get(edge.to);
+      var dx = to.x - from.x;
+      var dy = to.y - from.y;
+      var distance = Math.hypot(dx, dy);
+      function inset(point) {
+        return point.node.shape === "dot" ? 11 : Math.min(dx ? 54 * distance / Math.abs(dx) : Infinity,
+          dy ? 24 * distance / Math.abs(dy) : Infinity);
+      }
+      var start = inset(from);
+      var end = inset(to) + 3;
+      canvas.appendChild(svg("line", { x1: from.x + dx / distance * start, y1: from.y + dy / distance * start,
+        x2: to.x - dx / distance * end, y2: to.y - dy / distance * end, class: "icn-diagram__edge",
+        "marker-end": "url(#" + tipId + ")" }));
+    });
+    positions.forEach(function (point) {
+      var item = point.node;
+      var dot = item.shape === "dot";
+      var group = svg("g", { class: "icn-diagram__node", "data-node": item.id, "data-emphasized": item.emphasized });
+      group.appendChild(dot ? svg("circle", { cx: point.x, cy: point.y, r: "10" })
+        : svg("rect", { x: point.x - 54, y: point.y - 24, width: "108", height: "48", rx: "10" }));
+      item.lines.forEach(function (line, index) {
+        var label = svg("text", { x: point.x, y: point.y + (dot ? -20 : item.lines.length > 1 ? -2 : 4) + index * 15 });
+        label.textContent = line;
+        group.appendChild(label);
+      });
+      canvas.appendChild(group);
+    });
+    var preview = frame(new XMLSerializer().serializeToString(canvas));
+    preview.title = diagram.caption;
+    preview.classList.add("icn-spectrum__diagram-frame");
+    figure.append(preview, node("figcaption", diagram.caption));
+    return figure;
   }
 
   function frame(markup) {
@@ -108,7 +195,12 @@
       "dt,dd{margin:0;padding:7px 9px;border:1px solid GrayText;background:color-mix(in srgb,Highlight 9%,Canvas)}" +
       "dt{grid-row:1;font-weight:bold;border-radius:8px 8px 0 0}dd{grid-row:2;border-top:0;border-radius:0 0 8px 8px}" +
       "dt:first-of-type,dd:first-of-type{grid-column:1}dt:nth-of-type(2),dd:nth-of-type(2){grid-column:2}" +
-      "blockquote{border-inline-start:4px solid Highlight}</style>" +
+      "blockquote{border-inline-start:4px solid Highlight}" +
+      "body:has(.ignite-diagram){padding:0}.ignite-diagram{--ink:light-dark(#6938a5,#d8b4fe);display:block;width:100%;height:auto}" +
+      ".icn-diagram__node :is(rect,circle){stroke:var(--ink);stroke-width:1.5;fill:Canvas}" +
+      ".icn-diagram__node[data-emphasized='true'] :is(rect,circle){fill:color-mix(in srgb,var(--ink) 24%,Canvas);stroke-width:2.5}" +
+      ".icn-diagram__node text{fill:CanvasText;text-anchor:middle;font-size:13px;font-weight:650}" +
+      ".icn-diagram__edge{stroke:var(--ink);stroke-width:2.5}.icn-diagram__tip{fill:var(--ink)}</style>" +
       "</head><body>" + markup + "</body></html>";
     return el;
   }
@@ -248,7 +340,6 @@
       node("span", result.sample ? "샘플 (모델 미호출)" : result.model, "icn-spectrum__model"));
     var panels = { answer: node("div"), evidence: node("div"), protocol: node("div") };
     article.appendChild(title);
-    panels.answer.appendChild(node("p", result.answer, "icn-spectrum__answer"));
     var view = result.view;
     if (view) {
       function items(refs) {
@@ -272,7 +363,8 @@
         blocks.forEach(function (block) {
           var section = node("section", "", "icn-spectrum__block");
           section.dataset.block = block.kind;
-          if (block.kind === "heading") section.appendChild(node("h3", "노트 읽기 가이드"));
+          if (block.kind.startsWith("architect-")) section.appendChild(architectureBlock(block.kind, view));
+          else if (block.kind === "heading") section.appendChild(node("h3", "노트 읽기 가이드"));
           else if (block.kind === "comparison") section.appendChild(table(items(block.refs)));
           else if (block.kind === "steps") {
             var steps = node("ol", "", "icn-spectrum__steps");
@@ -290,13 +382,13 @@
           panels.answer.appendChild(section);
         });
       } else {
-        structure = view.html;
-        panels.answer.appendChild(frame(view.html));
+        structure = view.diagram || view.html;
+        panels.answer.appendChild(view.diagram ? generatedDiagram(view.diagram) : frame(view.html));
       }
       var inspect = node("details", "", "icn-spectrum__inspect");
       var pre = node("pre");
       pre.appendChild(node("code", typeof structure === "string" ? structure : JSON.stringify(structure, null, 2)));
-      inspect.append(node("summary", result.mode === "open" ? "렌더링된 HTML 보기" :
+      inspect.append(node("summary", view.diagram ? "모델이 배치한 노드·연결선 보기" : result.mode === "open" ? "렌더링된 HTML 보기" :
         result.a2ui?.length ? "A2UI v0.9 메시지 보기" : "모델이 선택한 구조 보기"), pre);
       panels.protocol.appendChild(inspect);
       var links = node("ul", "", "icn-spectrum__sources");
@@ -308,6 +400,7 @@
     } else {
       panels.evidence.appendChild(node("p", "연결된 근거가 없습니다."));
     }
+    panels.answer.appendChild(node("p", result.answer, "icn-spectrum__answer"));
     if (result.trace) {
       var progress = node("ol", "", "icn-spectrum__trace");
       result.trace.forEach(function (step) {
@@ -360,6 +453,20 @@
       });
       starter.hidden = !starterChips.childElementCount;
       starter.appendChild(starterChips);
+      if (config.visualExamples?.length) {
+        var visual = node("div", "", "icn-spectrum__visual-examples");
+        var visualChips = node("div", "", "icn-chat__chips");
+        visual.append(node("h3", "세 모드 도식 비교"),
+          node("p", "조건을 고르면 같은 질문으로 카드·A2UI·생성 도식을 비교합니다.", "icn-chat__fine"), visualChips);
+        config.visualExamples.forEach(function (item) {
+          var button = node("button", item.label, "icn-chat__chip");
+          button.type = "button";
+          button.title = item.question;
+          button.onclick = function () { run(item.question, Object.keys(MODES)); };
+          visualChips.appendChild(button);
+        });
+        starter.appendChild(visual);
+      }
       var row = node("div", "", "icn-chat__row");
       row.append(question, send);
       form.append(controls, guide, example, row);
