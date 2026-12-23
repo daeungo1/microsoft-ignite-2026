@@ -90,7 +90,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 <div class="dg-pillar-foot" markdown="1">
 
 <!-- gen:pillar-ambition -->
-<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Copilot">Copilot<small>91</small></a><a href="catalog/?topic=Agentic%20Business%20Applications">Agentic Business Applications<small>87</small></a></p>
+<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Copilot">Copilot<small>89</small></a><a href="catalog/?topic=Agentic%20Business%20Applications">Agentic Business Applications<small>86</small></a></p>
 <!-- /gen:pillar-ambition -->
 
 <p class="dg-pillar-read" markdown="1">발표 글 · [Copilot at Microsoft Ignite](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/) · [Salesforce in Copilot](https://news.microsoft.com/source/2026/11/17/microsoft-and-salesforce-announce-copilotforce-bringing-trusted-customer-context-and-action-into-microsoft-ai-experiences/)</p>
@@ -125,7 +125,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 <div class="dg-pillar-foot" markdown="1">
 
 <!-- gen:pillar-intelligence -->
-<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Microsoft%20IQ">Microsoft IQ<small>43</small></a><a href="catalog/?topic=Agent%20Platform">Agent Platform<small>133</small></a></p>
+<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Microsoft%20IQ">Microsoft IQ<small>41</small></a><a href="catalog/?topic=Agent%20Platform">Agent Platform<small>130</small></a></p>
 <!-- /gen:pillar-intelligence -->
 
 <p class="dg-pillar-read" markdown="1">발표 글 · [Microsoft IQ](https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/) · [Microsoft Foundry](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/from-model-choice-to-your-durable-advantage-build-ai-that-keeps-improving/4573609) · [Microsoft-Decision-1.1 GA](https://commandline.microsoft.com/microsoft-decision-model-ga/) · [신규 MAI 모델](https://microsoft.ai/news/microsoft-ignite-2026/)</p>
@@ -159,7 +159,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 <div class="dg-pillar-foot" markdown="1">
 
 <!-- gen:pillar-trust -->
-<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Security">Security<small>116</small></a><a href="catalog/?topic=Windows">Windows<small>56</small></a></p>
+<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Security">Security<small>114</small></a><a href="catalog/?topic=Windows">Windows<small>54</small></a></p>
 <!-- /gen:pillar-trust -->
 
 <p class="dg-pillar-read" markdown="1">발표 글 · [Microsoft Perception GA](https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/) · [Agent 365 Business Analytics](https://techcommunity.microsoft.com/blog/ai-finops-blog/introducing-microsoft-agent-365-business-analytics-turn-ai-investment-into-busin/4574149) · [Windows](https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/) · [AI Transparency Initiative](https://news.microsoft.com/source/2026/11/17/microsoft-and-organizations-across-industries-launch-ai-transparency-initiative-to-strengthen-enterprise-trust-in-ai-models-and-agents/)</p>
@@ -194,7 +194,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 <div class="dg-pillar-foot" markdown="1">
 
 <!-- gen:pillar-infra -->
-<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Cloud%20%26%20AI">Cloud &amp; AI<small>192</small></a><a href="catalog/?topic=Data">Data<small>75</small></a></p>
+<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Cloud%20%26%20AI">Cloud &amp; AI<small>187</small></a><a href="catalog/?topic=Data">Data<small>72</small></a></p>
 <!-- /gen:pillar-infra -->
 
 <p class="dg-pillar-read" markdown="1">발표 글 · [Cobalt 200 VMs GA](https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/) · [Azure HorizonDB GA](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498) · [Azure Catalyst GA](https://techcommunity.microsoft.com/blog/azuremigrationblog/azure-catalyst-one-connected-agent-led-modernization-experience-across-apps-data/4573988) · [AKS](https://techcommunity.microsoft.com/blog/appsonazureblog/run-models-and-agents-on-your-own-kubernetes-clusters-aks-at-microsoft-ignite-20/4573912)</p>

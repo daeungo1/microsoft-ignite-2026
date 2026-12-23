@@ -43,7 +43,7 @@
 
 ## Catalog
 
-- [세션 카탈로그](https://daeungo1.github.io/microsoft-ignite-2026/catalog/): Ignite 2026 공식 카탈로그 스냅샷 — 1,423개 세션, 온라인 930개. 필터를 URL 로 지정 가능 (예: `catalog/?type=Keynote&topic=Security`)
+- [세션 카탈로그](https://daeungo1.github.io/microsoft-ignite-2026/catalog/): Ignite 2026 공식 카탈로그 스냅샷 — 1,402개 세션, 온라인 909개. 필터를 URL 로 지정 가능 (예: `catalog/?type=Keynote&topic=Security`)
 - [sessions.json](https://daeungo1.github.io/microsoft-ignite-2026/catalog/sessions.json): 카탈로그 데이터 (JSON, 세션별 노트 경로 `n` 포함)
 
 ## Optional

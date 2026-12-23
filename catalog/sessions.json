@@ -22335,42 +22335,6 @@
   "online": false
  },
  {
-  "code": "LAB652D",
-  "title": "Digital Lab: Delegate complex work: Hands-on with Copilot Cowork",
-  "type": "Digital Lab",
-  "topics": [
-   "Copilot"
-  ],
-  "tags": [
-   "Agents",
-   "Copilot Chat",
-   "Microsoft Copilot"
-  ],
-  "level": 300,
-  "audiences": [
-   "Technical Practitioner"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB652D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Agent usage is up 15× year over year, and more multi-step workflows can now be delegated end to end. In this hands-on session, build a real workflow with Copilot Cowork: turn a complex process into a skill, extend it with plugins and automations, and see how Cowork plans, executes, and delivers work across systems and apps. Leave with a publishable skill and a practical model for deciding what to delegate, how to scope it, and how to move work from intent to done.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792433479707001DoHD",
-  "slots": [],
-  "online": true
- },
- {
   "code": "LAB654",
   "title": "Copilot Connectors: Connect once. Use enterprise knowledge everywhere.",
   "type": "Lab",
@@ -22489,40 +22453,6 @@
   "online": false
  },
  {
-  "code": "LAB655D",
-  "title": "Digital Lab: The Next Generation of Teams Administration",
-  "type": "Digital Lab",
-  "topics": [
-   "Copilot"
-  ],
-  "tags": [
-   "Microsoft Teams"
-  ],
-  "level": 200,
-  "audiences": [
-   "Technical Practitioner"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB655D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Get hands-on with the latest Teams administration innovations. Explore advanced AI-powered administration and troubleshooting with TCH Insights in TAC Copilot, Custom RBAC, Remote Log Collection, Client Repair, and unified monitoring across meetings, calls, and rooms. Set up and administer Teams devices with Teams Device Management in the Pro Management Portal. Learn how these capabilities simplify day-to-day administration and help IT operate proactively at scale.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792434097031001eUb4",
-  "slots": [],
-  "online": true
- },
- {
   "code": "LAB660",
   "title": "Configuring, monitoring, and managing AI spend with Agent 365",
   "type": "Lab",
@@ -22633,38 +22563,6 @@
    }
   ],
   "online": false
- },
- {
-  "code": "LAB661D",
-  "title": "Digital Lab: Hill climbing for agents: From 60% to 90% with Open Source and Foundry",
-  "type": "Digital Lab",
-  "topics": [
-   "Agent Platform"
-  ],
-  "tags": [],
-  "level": 400,
-  "audiences": [
-   "Technical Decision Maker"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB661D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Take a working agent that misses its target and improve it through hill climbing: a repeatable process for making one measured change at a time. Use ASSERT to generate evaluations and test data from requirements, create scoring criteria with Rubrics, and implement controls with Agent Control Specification (ACS). Then use Microsoft Foundry observability, tracing, and evaluation signals to identify improvements, measure results, and iterate toward higher quality, lower cost, and safer outcomes.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792434772910001uRPU",
-  "slots": [],
-  "online": true
  },
  {
   "code": "LAB662",
@@ -22787,38 +22685,6 @@
   "online": false
  },
  {
-  "code": "LAB663D",
-  "title": "Digital Lab: Build smarter AI systems with model router and agent optimizer",
-  "type": "Digital Lab",
-  "topics": [
-   "Agent Platform"
-  ],
-  "tags": [],
-  "level": 200,
-  "audiences": [
-   "Technical Practitioner"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB663D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "As organizations scale AI, choosing a single model for every workload can lead to unnecessary costs and missed opportunities. In this lab, explore how model router in Foundry Models and agent optimizer can helps organizations balance quality, performance, and cost across diverse use cases. We will break down popular design patterns that developers can use to optimize and scale agentic applications.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792435742569001ucrY",
-  "slots": [],
-  "online": true
- },
- {
   "code": "LAB664",
   "title": "Build agentic document workflows with Content Understanding",
   "type": "Lab",
@@ -22873,38 +22739,6 @@
    }
   ],
   "online": false
- },
- {
-  "code": "LAB664D",
-  "title": "Digital Lab: Build agentic document workflows with Content Understanding",
-  "type": "Digital Lab",
-  "topics": [
-   "Agent Platform"
-  ],
-  "tags": [],
-  "level": 200,
-  "audiences": [
-   "Technical Practitioner"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB664D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Enterprise processes start with unstructured content—documents, images, audio, video, emails. Before AI agents can act, they must understand and structure it. In this hands-on lab, use Azure Content Understanding (CLI, SDKs) in an agent loop to build an end-to-end workflow. Process real business content, extract and classify information, and route work through automated decision paths. Learn confidence-based automation and human-in-the-loop review for straight-through processing.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792435983854001TDvl",
-  "slots": [],
-  "online": true
  },
  {
   "code": "LAB665",
@@ -23243,38 +23077,6 @@
   "online": false
  },
  {
-  "code": "LAB672D",
-  "title": "Digital Lab: Ground agents in your business with an ontology in Fabric IQ",
-  "type": "Digital Lab",
-  "topics": [
-   "Microsoft IQ"
-  ],
-  "tags": [],
-  "level": 100,
-  "audiences": [
-   "Technical Practitioner"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB672D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Learn how to build, govern, and share business context with Fabric IQ. In this hands-on lab, you'll create an ontology from Power BI semantic models and OneLake data, define business concepts and relationships using Copilot, and publish reusable intelligence across teams. See how OneLake sharing extends governed semantic models and ontologies beyond organizational boundaries, helping AI agents, analytics, and applications reason from a common understanding of the business.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792437736659001b6y6",
-  "slots": [],
-  "online": true
- },
- {
   "code": "LAB673",
   "title": "Foundry IQ: Hands-on with knowledge graphs and agentic retrieval",
   "type": "Lab",
@@ -23329,38 +23131,6 @@
    }
   ],
   "online": false
- },
- {
-  "code": "LAB673D",
-  "title": "Digital Lab: Turning data into agent-ready knowledge with Foundry IQ",
-  "type": "Digital Lab",
-  "topics": [
-   "Microsoft IQ"
-  ],
-  "tags": [],
-  "level": 200,
-  "audiences": [
-   "Technical Practitioner"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB673D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Use Foundry IQ to build a graph-enhanced knowledge base for agentic retrieval. Use the graph toolkit to propose and review an ontology, then extract entities and relationships from your documents to create an enterprise knowledge graph. Build an agent that combines graph retrieval with hybrid search to answer multi-hop questions, uncover connections across documents, and ground its responses in source evidence.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792437954073001etu5",
-  "slots": [],
-  "online": true
  },
  {
   "code": "LAB680",
@@ -23440,48 +23210,6 @@
    }
   ],
   "online": false
- },
- {
-  "code": "LAB680D",
-  "title": "Digital Lab: AI Agents Are Sending Signals. Make Access Respond.",
-  "type": "Digital Lab",
-  "topics": [
-   "Security"
-  ],
-  "tags": [
-   "AI",
-   "Security",
-   "AI controls",
-   "Agents",
-   "Defend with AI",
-   "Defend with agents"
-  ],
-  "level": 200,
-  "audiences": [
-   "Business Decision Maker",
-   "Technical Decision Maker",
-   "Technical Practitioner",
-   "Partner Business"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB680D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "AI agents need access to corporate resources to be useful, but risk can change what that access should allow. Identity teams, put your policy plans into practice: scale Conditional Access across humans and AI agents, use agent risk to drive access decisions, and adapt enforcement in real time.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792438662775001wa6r",
-  "slots": [],
-  "online": true
  },
  {
   "code": "LAB681",
@@ -23798,48 +23526,6 @@
   "online": false
  },
  {
-  "code": "LAB684D",
-  "title": "Digital Lab: Ready for AI: A Zero Trust Workshop",
-  "type": "Digital Lab",
-  "topics": [
-   "Security"
-  ],
-  "tags": [
-   "AI",
-   "Security",
-   "Zero Trust",
-   "Zero Trust for AI",
-   "Get Ready for AI",
-   "Secure your foundation"
-  ],
-  "level": 400,
-  "audiences": [
-   "Business Decision Maker",
-   "Technical Decision Maker",
-   "Technical Practitioner",
-   "Partner Business"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB684D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Work the Zero Trust for AI Workshop hands-on. Baseline your environment, apply the new DevSecOps and AI memory guidance, and leave with a prioritized 12-24 month roadmap across identity, devices, data, network, AI and SecOps.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792440511316001FWEI",
-  "slots": [],
-  "online": true
- },
- {
   "code": "LAB685",
   "title": "Deploy Copilot with confidence: Find & protect exposed sensitive data",
   "type": "Lab",
@@ -23960,38 +23646,6 @@
   "online": false
  },
  {
-  "code": "LAB690D",
-  "title": "Digital Lab: Ship AI apps fast with Rayfin, a managed backend as a service",
-  "type": "Digital Lab",
-  "topics": [
-   "Data"
-  ],
-  "tags": [],
-  "level": 200,
-  "audiences": [
-   "Technical Practitioner"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB690D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Build a field technician productivity app with Rayfin using coding agents. Generate a full-stack app on Microsoft Fabric without manually configuring backend services, then connect to Foundry and Fabric data agents to surface service insights in the experience. Leave with a working app and a repeatable pattern to ship data-driven, production-ready apps faster, without backend complexity.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792441542487001b4WH",
-  "slots": [],
-  "online": true
- },
- {
   "code": "LAB691",
   "title": "Build an AI-ready data foundation with Microsoft OneLake",
   "type": "Lab",
@@ -24046,38 +23700,6 @@
    }
   ],
   "online": false
- },
- {
-  "code": "LAB691D",
-  "title": "Digital Lab: Build an AI-ready data foundation with Microsoft OneLake",
-  "type": "Digital Lab",
-  "topics": [
-   "Data"
-  ],
-  "tags": [],
-  "level": 200,
-  "audiences": [
-   "Technical Practitioner"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB691D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Learn how to unify and govern your data estate with Microsoft OneLake. In this hands-on lab, you'll connect data from multiple sources, explore zero-copy data access patterns, discover and share data across teams, and apply governance controls to create trusted, reusable data assets. Leave with practical skills for preparing data for analytics, AI, and intelligent applications.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792442072095001erYr",
-  "slots": [],
-  "online": true
  },
  {
   "code": "LAB692",
@@ -24135,39 +23757,6 @@
    }
   ],
   "online": false
- },
- {
-  "code": "LAB692D",
-  "title": "Digital Lab: Build a grounded AI agent with Azure HorizonDB",
-  "type": "Digital Lab",
-  "topics": [
-   "Data"
-  ],
-  "tags": [],
-  "level": 400,
-  "audiences": [
-   "Technical Decision Maker",
-   "Technical Practitioner"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB692D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Your agent is only as good as the data behind it. Join us to build a working agent that retrieves trusted context from operational PostgreSQL data in Azure HorizonDB. Create an AI pipeline, generate embeddings, combine vector and keyword retrieval, apply filters, and connect results to an agent workflow. Leave with a reusable architecture and working implementation.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792442922557001bSuI",
-  "slots": [],
-  "online": true
  },
  {
   "code": "LAB693",
@@ -24287,45 +23876,6 @@
    }
   ],
   "online": false
- },
- {
-  "code": "LAB700D",
-  "title": "Digital Lab: Accelerate Salesforce Migration with Dynamics 365 Activate",
-  "type": "Digital Lab",
-  "topics": [
-   "Agentic Business Applications"
-  ],
-  "tags": [
-   "Agents"
-  ],
-  "level": 300,
-  "audiences": [
-   "Business Decision Maker",
-   "Technical Decision Maker",
-   "Technical Practitioner"
-  ],
-  "industries": [
-   "Manufacturing and Mobility",
-   "Financial Services"
-  ],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB700D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Get hands-on with Dynamics 365 Activate and experience an end-to-end Salesforce-to-Dynamics 365 migration. Connect Activate to a provided Salesforce test environment, run discovery, explore schema and migration scope, configure Dataverse mappings, and execute a trial migration. See how Activate unifies discovery, mapping, and migration in a guided workflow. By the end, you'll know how to assess, prepare, and validate a Salesforce migration to Dynamics 365.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792443489921001wCGb",
-  "slots": [],
-  "online": true
  },
  {
   "code": "LAB701",
@@ -24524,53 +24074,6 @@
   "online": false
  },
  {
-  "code": "LAB711D",
-  "title": "Digital Lab: Build an AI-Ready Secure Foundation with Zero Trust",
-  "type": "Digital Lab",
-  "topics": [
-   "Windows"
-  ],
-  "tags": [
-   "Security",
-   "Identity and network access",
-   "Multicloud security",
-   "Management controls",
-   "Azure Container Apps",
-   "Zero Trust",
-   "Microsoft Intune",
-   "Governance",
-   "Community",
-   "Intune",
-   "Cloud Endpoints"
-  ],
-  "level": 200,
-  "audiences": [
-   "Business Decision Maker",
-   "Technical Decision Maker",
-   "Technical Practitioner",
-   "Partner Business"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB711D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "AI is transforming how people work, but secure adoption starts with a strong foundation. In this hands-on lab, assess your security posture and apply Zero Trust principles across identities, devices, threats, and data. Gain practical experience strengthening access controls, reducing risk, protecting sensitive information, and responding to threats. Leave with the skills to build an AI-ready security foundation that enables confident AI adoption.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792444320801001wekP",
-  "slots": [],
-  "online": true
- },
- {
   "code": "LAB712",
   "title": "Strengthen endpoint protection from onboarding to offboarding",
   "type": "Lab",
@@ -24644,54 +24147,6 @@
   "online": false
  },
  {
-  "code": "LAB712D",
-  "title": "Digital Lab: Strengthen endpoint protection from onboarding to offboarding",
-  "type": "Digital Lab",
-  "topics": [
-   "Windows"
-  ],
-  "tags": [
-   "Security in Windows",
-   "Security",
-   "Azure Cosmos DB",
-   "Microsoft Defender XDR",
-   "Management controls",
-   "Zero Trust",
-   "Microsoft Intune",
-   "Intune",
-   "Cloud Endpoints",
-   "Microsoft Defender for Endpoint",
-   "Get Ready for AI",
-   "Microsoft Defender"
-  ],
-  "level": 200,
-  "audiences": [
-   "Business Decision Maker",
-   "Technical Decision Maker",
-   "Technical Practitioner",
-   "Partner Business"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB712D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Bring IT and Security together to establish and maintain endpoint protection. In this hands-on lab, onboard devices and validate successful onboarding through reporting, configure and target security policies to manage protection settings, and complete device offboarding. Leave with practical experience using Microsoft Intune and Defender to connect IT and Security workflows across onboarding, policy management, and offboarding.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792444651677001e4a7",
-  "slots": [],
-  "online": true
- },
- {
   "code": "LAB720",
   "title": "Hands-on: Modernize apps and databases and automate operations",
   "type": "Lab",
@@ -24747,38 +24202,6 @@
    }
   ],
   "online": false
- },
- {
-  "code": "LAB720D",
-  "title": "Digital Lab: Hands-on: Modernize apps and databases and automate operations",
-  "type": "Digital Lab",
-  "topics": [
-   "Cloud & AI"
-  ],
-  "tags": [],
-  "level": 300,
-  "audiences": [
-   "Technical Decision Maker"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB720D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Get hands-on using AI to modernize applications, databases, and operations. Use GitHub Copilot to assess and upgrade a Java or .NET app, remediate dependencies, containerize workloads, and modernize the database. Then use Azure SRE Agent to investigate incidents, identify root causes, and automate remediation. Leave with practical experience applying AI agents across the modernization and operations lifecycle.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792444828033001nifI",
-  "slots": [],
-  "online": true
  },
  {
   "code": "LAB721",
@@ -24837,38 +24260,6 @@
   "online": false
  },
  {
-  "code": "LAB721D",
-  "title": "Digital Lab: Hands-on with the resiliency in Azure: Assess, recommend, recover",
-  "type": "Digital Lab",
-  "topics": [
-   "Cloud & AI"
-  ],
-  "tags": [],
-  "level": 300,
-  "audiences": [
-   "Technical Decision Maker"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB721D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "In this hands-on lab, experience Azure resiliency across availability, disaster recovery, data resiliency, and cyber recovery. Define resiliency goals for a sample workload, assess readiness against zonal and regional failures, identify gaps against RTO/RPO targets, and apply guided recommendations to improve resiliency. Perform clean-room recovery to restore trusted data after an attack and leave with a practical, repeatable approach using Azure resiliency capabilities and AI-assisted guidance.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792445110956001Vs4f",
-  "slots": [],
-  "online": true
- },
- {
   "code": "LAB722",
   "title": "Operate secure, multi-tenant agentic apps on Azure Container Apps",
   "type": "Lab",
@@ -24923,38 +24314,6 @@
    }
   ],
   "online": false
- },
- {
-  "code": "LAB722D",
-  "title": "Digital Lab: Operate secure, multi-tenant agentic apps on Azure Container Apps",
-  "type": "Digital Lab",
-  "topics": [
-   "Cloud & AI"
-  ],
-  "tags": [],
-  "level": 300,
-  "audiences": [
-   "Technical Decision Maker"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB722D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Build the skills to run multi-tenant isolated AI workloads in production. You will place a workload in the right isolation boundary for user separation, contain untrusted code, scale from zero, right size CPU and memory for per second billing, and snapshot and resume sessions so stateful work can continue. Everything runs on Azure Container Apps with microVM-backed compute. Leave with a decision tree and patterns you can apply to your own workloads.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792445314562001n7KO",
-  "slots": [],
-  "online": true
  },
  {
   "code": "LAB723",
@@ -25069,38 +24428,6 @@
   "online": false
  },
  {
-  "code": "LAB724D",
-  "title": "Digital Lab: Govern your estate with Azure Arc and Azure Resource Manager MCP",
-  "type": "Digital Lab",
-  "topics": [
-   "Cloud & AI"
-  ],
-  "tags": [],
-  "level": 300,
-  "audiences": [
-   "Technical Decision Maker"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB724D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Roll up your sleeves for a 75-minute interactive lab. Use your own AI agents and Azure Resource Manager MCP Server to explore real-time inventory, policy compliance, cost insights, and user-controlled deployments. Onboard, monitor, govern, and secure Azure VMs and on-premises servers through Azure Arc. You’ll also enable Extended Security Updates for Windows Server 2016 while building a practical modernization plan for your hybrid estate.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792445583382001xj92",
-  "slots": [],
-  "online": true
- },
- {
   "code": "LAB725",
   "title": "Hands-on: Network monitoring and troubleshooting",
   "type": "Lab",
@@ -25155,38 +24482,6 @@
    }
   ],
   "online": false
- },
- {
-  "code": "LAB725D",
-  "title": "Digital Lab: Hands-on: Network monitoring and troubleshooting",
-  "type": "Digital Lab",
-  "topics": [
-   "Cloud & AI"
-  ],
-  "tags": [],
-  "level": 200,
-  "audiences": [
-   "Technical Practitioner"
-  ],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB725D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "Join to gain practical experience with Azure network monitoring, troubleshooting, traffic analytics, and security insights. Through real-world scenarios such as ExpressRoute monitoring and Private Link traffic visibility, you'll learn which tools to use, when to use them, and how to interpret data effectively. By the end, you'll be equipped to improve network resilience, strengthen security, accelerate issue resolution, reduce operational overhead, and enhance application performance.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792445839739001ee2q",
-  "slots": [],
-  "online": true
  },
  {
   "code": "LAB730",
@@ -25299,42 +24594,6 @@
    }
   ],
   "online": false
- },
- {
-  "code": "LAB740D",
-  "title": "Digital Lab: Build your Copilot Chief of Staff and turn AI into ROI",
-  "type": "Digital Lab",
-  "topics": [
-   "Frontier Transformation"
-  ],
-  "tags": [
-   "AI",
-   "Agents",
-   "Work management",
-   "Microsoft Copilot",
-   "Get Ready for AI"
-  ],
-  "level": 100,
-  "audiences": [],
-  "industries": [],
-  "delivery": [
-   "Online"
-  ],
-  "speakers": [],
-  "duration_min": null,
-  "recorded": [
-   "Will not be recorded"
-  ],
-  "url": "https://ignite.microsoft.com/en-US/sessions/LAB740D",
-  "video": "",
-  "transcript": "",
-  "slides": "",
-  "resources": [],
-  "description": "You're buried in email, chats, and meetings while priorities keep shifting. In this workshop, you'll build a Chief of Staff agent that transforms your Microsoft 365 Copilot prompts into a consistent leadership persona, helping you streamline meeting prep, accelerate drafting, and make better day-to-day decisions.\nThis is a self-paced, digitally-delivered lab experience that you complete on your own schedule. Click the 'Launch' button to start the lab, and then after authentication, follow the instructions listed on the lab page to complete the activity. For technical issues or support, please contact the support team via this link: https://help.skillable.com/\nNOTE: This lab will be available to complete on November 17, 2026, starting at 12:00 PM Pacific Time.",
-  "has_ai_summary": false,
-  "catalog_id": "1792446274702001uf93",
-  "slots": [],
-  "online": true
  },
  {
   "code": "LAB741",
