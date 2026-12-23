@@ -28,30 +28,29 @@ try {
   const agent = page.getByRole("region", { name: "노트 Agent" });
   await agent.getByRole("heading", { name: "Generative UI 노트 Agent" }).waitFor();
   assert.equal(await agent.getByRole("button", { name: "GitHub 로 로그인" }).count(), 0);
-  await agent.getByRole("button", { name: "같은 질문으로 비교" }).click();
-  await agent.getByRole("button", { name: "세 모드 한 번에 실행" }).click();
+  await agent.getByRole("button", { name: "설계·검색·운영 한눈에", exact: true }).click();
   const comparison = agent.getByRole("region", { name: comparisonQuestion, exact: true });
   for (const mode of ["controlled", "declarative", "open"]) {
     const result = comparison.locator(`[data-genui-mode=${mode}]`);
     await result.waitFor();
     await result.getByRole("tab", { name: "근거", exact: true }).click();
-    assert.equal(await result.getByRole("link").count(), 2);
+    assert.equal(await result.getByRole("link").count(), 3);
     assert.match(new URL(await result.getByRole("link").first().getAttribute("href")).pathname, /^\/sessions\/BRK243-/);
     await result.getByRole("tab", { name: "답변", exact: true }).click();
   }
   assert.equal(await agent.locator(".icn-spectrum__entry").count(), 1);
   await agent.locator('[data-genui-mode=controlled][data-component=comparison] table').waitFor();
-  await agent.locator("[data-genui-mode=declarative] [data-block=highlight]").waitFor();
+  await agent.locator("[data-genui-mode=declarative] [data-block=comparison] table").waitFor();
   const iframe = agent.locator("[data-genui-mode=open] iframe");
   assert.equal(await iframe.getAttribute("sandbox"), "");
   const content = iframe.contentFrame();
-  await content.locator("summary").first().click();
-  await content.locator("details[open] p").first().waitFor();
-  await comparison.getByRole("button", { name: "두 노트의 차이 이어보기" }).click();
-  const next = agent.getByRole("region", { name: "이 두 노트의 핵심 차이를 읽기 가이드로 정리해 줘" });
+  await content.locator("ol > li").last().waitFor();
+  assert.deepEqual(await content.locator("ol > li strong").allTextContents(), ["에이전트 설계", "근거 검색", "운영·평가"]);
+  await comparison.getByRole("button", { name: "노트의 차이 이어보기" }).click();
+  const next = agent.getByRole("region", { name: "이 노트들의 차이를 읽기 가이드로 정리해 줘" });
   await next.locator("[data-genui-mode=declarative]").waitFor();
   await next.getByRole("tab", { name: "근거", exact: true }).click();
-  assert.equal(await next.getByRole("link").count(), 2);
+  assert.equal(await next.getByRole("link").count(), 3);
   await next.getByRole("region", { name: "이어서 물어보기" }).waitFor();
   await page.reload();
   await comparison.locator("[data-genui-mode=open]").waitFor();
@@ -101,7 +100,7 @@ try {
     } else {
       const detail = result.locator("iframe").contentFrame();
       await detail.locator("summary").click();
-      const { code, expected } = question.startsWith("Landis")
+      const { code, expected } = question.includes("Teams")
         ? { code: "BRK244", expected: /Teams Phone Extensibility.*Azure Communication Services/s }
         : { code: "BRK300", expected: /쿼리 분해.*재검색.*Foundry IQ Auto/s };
       assert.match(await detail.locator("details[open] p").innerText(), expected);
