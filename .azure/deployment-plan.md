@@ -23,14 +23,14 @@ description: 개인 포크의 노트 Agent에 세 가지 Generative UI 모드를
 
 ## Azure 구성 및 배포 조건
 
-작은 공개 POC로 시작합니다. 앱과 이미지 레지스트리는 East US 2, 모델은 두 후보가 직접 배포 가능한 East US를 사용합니다. Bicep으로 전용 리소스 그룹과 레지스트리를 먼저 만들고, 이미지 빌드 후 애플리케이션을 배포합니다. 한 컨테이너가 MkDocs와 API를 같은 HTTPS origin으로 제공합니다. App Service 고정 플랜 대신 Azure Container Apps Consumption을 사용해 데모가 유휴 상태일 때 0개로 축소합니다. 상위 저장소 Pages는 변경하지 않습니다.
+작은 공개 POC로 시작합니다. 앱과 이미지 레지스트리는 East US 2, 모델은 두 후보가 직접 배포 가능한 East US를 사용합니다. Bicep으로 전용 리소스 그룹과 레지스트리를 먼저 만들고, 이미지 빌드 후 애플리케이션을 배포합니다. 한 컨테이너가 MkDocs와 API를 같은 HTTPS origin으로 제공합니다. Azure Container Apps Consumption에서 콜드 스타트를 줄이기 위해 유휴 상태에도 복제본 1개를 유지합니다. 상위 저장소 Pages는 변경하지 않습니다.
 
 | 리소스 | 수량 | 비용 및 사용량 조건 | 사전 확인 |
 |---|---:|---|---|
 | `Microsoft.ContainerRegistry/registries` | 1 | Basic, 관리자 계정 비활성 | 정책/이름 |
 | `Microsoft.ManagedIdentity/userAssignedIdentities` | 1 | 레지스트리 pull 및 Foundry 추론 | 역할 할당 권한 |
 | `Microsoft.App/managedEnvironments` | 1 | Consumption 워크로드 | East US 2 환경 1/50개 사용, 배포 후 2/50 |
-| `Microsoft.App/containerApps` | 1 | 0–1 replica, 0.5 vCPU / 1 GiB | 플랫폼 정책과 HTTPS ingress |
+| `Microsoft.App/containerApps` | 1 | 최소·최대 복제본 1개, 0.5 vCPU / 1 GiB | 플랫폼 정책과 HTTPS ingress |
 | `Microsoft.CognitiveServices/accounts` | 1 | Microsoft Foundry Azure OpenAI, 로컬 인증 비활성 | 리소스 및 데이터 거주 정책 |
 | `Microsoft.CognitiveServices/accounts/deployments` | 2 | Global Standard, 모델별 용량 10 | Terra `2026-10-26` 100/1,000 사용, Luna `2026-09-22` 240/1,000 사용 |
 
