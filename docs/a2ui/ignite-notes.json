@@ -18,7 +18,7 @@
       "properties": {
         "id": { "type": "string" },
         "component": { "const": "NoteBlock" },
-        "kind": { "enum": ["heading", "list", "comparison", "highlight", "steps"] },
+        "kind": { "enum": ["heading", "list", "comparison", "highlight", "steps", "architect-recommendation", "architect-comparison", "architect-ownership", "architect-constraint"] },
         "refs": { "type": "array", "items": { "type": "integer", "minimum": 1 } }
       },
       "required": ["id", "component", "kind", "refs"],

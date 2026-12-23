@@ -8,7 +8,7 @@ import { demoQuestions, eligibleNotes } from "./spectrum.mjs";
 const index = JSON.parse(await readFile(new URL("../_site/sessions/notes.json", import.meta.url), "utf8"));
 const search = JSON.parse(await readFile(new URL("../_site/search/search_index.json", import.meta.url), "utf8"));
 const notes = eligibleNotes(index, search.docs);
-const { comparisonQuestion, starters } = demoQuestions(notes);
+const { comparisonQuestion, starters, visualExamples } = demoQuestions(notes);
 const server = createApp({ notes, models: ["sample"], sample: true }).listen(0, "127.0.0.1");
 await once(server, "listening");
 let browser;
@@ -121,7 +121,26 @@ try {
   assert.equal(await turns.locator(".icn-spectrum__question").count(), 4);
   const accents = await agent.locator(".icn-spectrum__mode").evaluateAll((labels) => labels.map((label) => getComputedStyle(label).color));
   assert.equal(new Set(accents).size, 3);
-  console.log("Verified four Ignite-specific starters across the three UI modes, rendered evidence, comparison, follow-up, and tab session.");
+  for (const [index, example] of visualExamples.entries()) {
+    await agent.getByRole("button", { name: example.label, exact: true }).click();
+    const turn = agent.getByRole("region", { name: example.question, exact: true }).last();
+    const decision = turn.locator('[data-genui-mode="controlled"] [data-recommended]');
+    await decision.waitFor();
+    assert.match(await decision.innerText(), index === 0 ? /Prompt agent/ : /Hosted agent/);
+    const piece = turn.locator(index === 0 ? "[data-block=architect-comparison]" : "[data-block=architect-ownership]");
+    await piece.waitFor();
+    assert.equal(await piece.locator(".icn-spectrum__tile").count(), index === 0 ? 3 : 2);
+    const frame = turn.locator(".icn-spectrum__diagram-frame");
+    await frame.waitFor();
+    assert.equal(await frame.getAttribute("sandbox"), "");
+    const graph = frame.contentFrame().locator("svg[role=img]");
+    await graph.waitFor();
+    assert.equal(await graph.locator(".icn-diagram__node").count(), 3);
+    assert.equal(await graph.locator(".icn-diagram__edge").count(), 2);
+    assert.equal(await graph.locator(index === 0 ? "circle" : "rect").count(), 3);
+    await turn.getByRole("region", { name: "이어서 물어보기" }).waitFor();
+  }
+  console.log("Verified real SVG geometry, two distinct A2UI layouts, and the same Controlled template with different choices.");
 } finally {
   await browser?.close();
   await new Promise((done) => server.close(done));

@@ -18,7 +18,7 @@ ENV NODE_ENV=production
 WORKDIR /app
 COPY genui/package.json genui/package-lock.json ./genui/
 RUN npm ci --omit=dev --prefix genui
-COPY genui/server.mjs genui/spectrum.mjs genui/protocol.mjs ./genui/
+COPY genui/server.mjs genui/spectrum.mjs genui/protocol.mjs genui/architecture.mjs ./genui/
 COPY --from=site /build/_site/ ./_site/
 USER node
 EXPOSE 8080

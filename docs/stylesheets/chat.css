@@ -44,10 +44,24 @@
 .icn-spectrum__decision h4 { margin: 0.35rem 0; font-size: 0.75rem; }
 .icn-spectrum__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 0.35rem; padding: 0; list-style: none; }
 .icn-spectrum__option { display: grid; align-content: start; gap: 0.22rem; padding: 0.4rem; border: 1px solid var(--dg-border); border-radius: 0.4rem; }
-.icn-spectrum__option[data-recommended] { order: -1; border-color: var(--icn-mode); background: color-mix(in srgb, var(--icn-mode) 10%, transparent); }
+.icn-spectrum__option[data-recommended], .icn-spectrum__tile[data-recommended] { border-color: var(--icn-mode); background: color-mix(in srgb, var(--icn-mode) 10%, transparent); }
 .icn-spectrum__option .icn-spectrum__badge { justify-self: start; }
 .icn-spectrum__option p { margin: 0; }
 .icn-spectrum__option small { color: var(--dg-muted); }
+.icn-spectrum__visual-examples { margin-block: 0.65rem; padding: 0.5rem; border: 1px dashed var(--dg-border); border-radius: 0.55rem; }
+.icn-spectrum__matrix, .icn-spectrum__lanes { display: grid; gap: 0.3rem; }
+.icn-spectrum__matrix { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr)); }
+.icn-spectrum__lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.icn-spectrum__tile { min-width: 0; border: 1px solid var(--dg-border); border-radius: 0.4rem; padding: 0.4rem; }
+.icn-spectrum__tile p { margin: 0.15rem 0 0; }
+.icn-spectrum__callout, .icn-spectrum__constraint {
+  display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;
+  padding: 0.4rem; border-radius: 0.4rem; background: color-mix(in srgb, var(--icn-mode) 12%, transparent);
+}
+.icn-spectrum__architecture h4 { margin: 0.25rem 0; }
+.icn-spectrum__diagram { margin: 0; border: 1px solid var(--dg-border); border-radius: 0.55rem; background: var(--dg-surface); }
+.icn-spectrum__diagram .icn-spectrum__diagram-frame { display: block; min-height: 0; aspect-ratio: 360 / 218; border: 0; }
+.icn-spectrum__diagram figcaption { margin: 0; padding: 0.4rem; color: var(--dg-muted); text-align: center; }
 .icn-spectrum__inspect { margin-block: 0.5rem; }
 .icn-spectrum__inspect summary { cursor: pointer; }
 .icn-spectrum__inspect pre { max-height: 10rem; overflow: auto; white-space: pre-wrap; }

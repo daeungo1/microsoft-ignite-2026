@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import test from "node:test";
 import { createApp, foundryInference } from "./server.mjs";
-import { eligibleNotes, findNotes, resultFor } from "./spectrum.mjs";
+import { demoQuestions, eligibleNotes, findNotes, resultFor, sampleDraft } from "./spectrum.mjs";
 
 const notes = eligibleNotes({
   BRK243: { t: "Agent architecture", n: "BRK243-agent-architecture", ds: "Foundry agent options", pr: "done", sb: ["video"] },
@@ -204,6 +204,30 @@ test("more than thirty sequential requests are allowed and CopilotKit gets an A2
   assert.equal(operations[1].updateComponents.components[1].component, "NoteBlock");
 });
 
+test("the same two architecture questions yield different visuals grounded in the same note", () => {
+  const grounds = [{
+    ...notes[0], passages: [{ title: "Architecture", text: "Hosted agents let the team control the execution loop.", anchor: "tldr" }],
+  }];
+  const [unconstrained, requirement] = demoQuestions(grounds).visualExamples.map((item) => item.question);
+  function render(mode, question) {
+    const candidates = findNotes(grounds, question);
+    return resultFor(mode, sampleDraft(mode, question, candidates), candidates, question);
+  }
+  const first = render("controlled", unconstrained);
+  const next = render("controlled", requirement);
+  assert.equal(first.view.component, next.view.component);
+  assert.equal(first.view.choice, "prompt");
+  assert.equal(next.view.choice, "hosted");
+  assert.deepEqual(render("declarative", unconstrained).view.blocks.map((block) => block.kind), ["architect-comparison"]);
+  assert.ok(render("declarative", requirement).view.blocks.some((block) => block.kind === "architect-ownership"));
+  const open = render("open", requirement);
+  assert.deepEqual(open.sources.map((note) => note.code), ["BRK243"]);
+  assert.deepEqual(open.view.diagram.edges, [{ from: "hosted", to: "team" }, { from: "hosted", to: "platform" }]);
+  const candidates = findNotes(grounds, requirement);
+  const draft = sampleDraft("open", requirement, candidates);
+  draft.nodes[1].column = 8;
+  assert.throws(() => resultFor("open", draft, candidates, requirement));
+});
 test("open output is sanitized, restricted to known note placeholders, and escaped", () => {
   const sources = findNotes(notes, question);
   sources[0].summary = "A < B & C";
