@@ -4,12 +4,14 @@ import { architectureBlocks, architectureChoices, architectureIntent, controlQue
 const modes = ["controlled", "declarative", "open"];
 const components = ["cards", "comparison"];
 const blocks = ["heading", "list", "comparison", "highlight", "steps"];
-const comparisonQuestion = "Foundry에서 에이전트를 설계할 때와 운영 중 품질을 개선할 때, 무엇을 기준으로 판단하나요? 두 기준을 비교해 주세요.";
+const comparisonQuestion = "에이전트는 어떻게 설계하고, 검색하고, 개선하나요?";
+const overviewTopics = { BRK243: "에이전트 설계", BRK300: "근거 검색", BRK249: "운영·평가" };
+const overviewCodes = Object.keys(overviewTopics);
 const scenarios = [
   { mode: "controlled", codes: ["BRK243"], question: controlQuestion },
-  { mode: "declarative", codes: ["BRK249"], question: "Foundry의 운영 트레이스에서 반복 실패를 찾으면 다음 버전까지 어떻게 개선하나요?" },
-  { mode: "open", codes: ["BRK244"], question: "Landis는 Teams 통화를 끊지 않고 어떻게 AI에서 상담원으로 연결했나요?" },
-  { mode: "open", codes: ["BRK300"], question: "검색을 직접 구현할 때와 Foundry IQ Auto를 쓸 때, 재검색은 누가 관리하나요?" },
+  { mode: "declarative", codes: ["BRK249"], question: "운영 중인 에이전트는 어떻게 개선하나요?" },
+  { mode: "open", codes: ["BRK244"], question: "Teams에서 AI는 상담원에게 어떻게 넘기나요?" },
+  { mode: "open", codes: ["BRK300"], question: "Foundry IQ Auto는 검색에서 무엇을 맡나요?" },
 ];
 const passageAnchors = {
   BRK243: ["tldr"],
@@ -55,7 +57,7 @@ const instructions = {
     "<section><p>{{1.summary}}</p><details><summary>{{1.highlight}}</summary><p>{{1.detail}}</p></details></section>",
     "When step1, step2 and step3 are available, include <ol><li>{{1.step1}}</li><li>{{1.step2}}</li><li>{{1.step3}}</li></ol> before the details, using that note's id.",
     "When diy, diyWork, auto, autoWork and shared are available, compose two branches with <dl><dt>{{1.diy}}</dt><dd>{{1.diyWork}}</dd><dt>{{1.auto}}</dt><dd>{{1.autoWork}}</dd></dl><blockquote>{{1.shared}}</blockquote> before the details, using that note's id.",
-    "In markup, use only title, summary, code, highlight, detail, step1, step2, step3, diy, diyWork, auto, autoWork, and shared placeholders with actual candidate ids; no other field paths.",
+    "In markup, use only title, summary, code, highlight, detail, topic, step1, step2, step3, diy, diyWork, auto, autoWork, and shared placeholders with actual candidate ids; no other field paths.",
     "Use .summary for every note shown; use .highlight and .detail only when nonempty. Do not use attributes, scripts, styles, or links.",
   ].join(" "),
 };
@@ -107,7 +109,7 @@ export function demoQuestions(notes) {
   return {
     starters: scenarios.filter((item) => item.codes.every((code) => codes.has(code)))
       .map(({ mode, question }) => ({ mode, question })),
-    comparisonQuestion: codes.has("BRK243") && codes.has("BRK249") ? comparisonQuestion : "",
+    comparisonQuestion: overviewCodes.every((code) => codes.has(code)) ? comparisonQuestion : "",
     visualExamples: notes.some((note) => note.code === "BRK243" && note.passages.length) ? [
       { label: "조건 없이 추천", question: openQuestion },
       { label: "실행 순서 제어", question: controlQuestion },
@@ -137,7 +139,7 @@ export function findNotes(notes, question, context) {
   const explicit = (question.normalize("NFKC").toLowerCase().match(/\b[a-z]+\d+[a-z0-9]*\b/g) || [])
     .filter((term) => knownCodes.has(term));
   const starterCodes = (scenarios.find((item) => item.question === question)?.codes ||
-    (architectureIntent(question) ? ["BRK243"] : question === comparisonQuestion ? ["BRK243", "BRK249"] : []))
+    (architectureIntent(question) ? ["BRK243"] : question === comparisonQuestion ? overviewCodes : []))
     .map((code) => code.toLowerCase());
   const previous = !explicit.length && validContext(context)
     ? context.codes.map((code) => code.toLowerCase()).filter((code) => knownCodes.has(code)) : [];
@@ -180,6 +182,17 @@ function architectureQuestion(question, candidates) {
     ? architectureIntent(question) : null;
 }
 
+function overviewQuestion(question, candidates) {
+  return question === comparisonQuestion && overviewCodes.every((code) => candidates.some((note) => note.code === code));
+}
+
+function overviewInstructions(mode) {
+  const context = "Use all three notes in input order: design, retrieval, operations. Present a reading map across separate sessions, not a required product pipeline.";
+  if (mode === "controlled") return `${context} Select comparison and reference all three ids.`;
+  if (mode === "declarative") return `${context} Assemble at least one comparison block containing all three refs; a steps block may explain the operating loop when useful.`;
+  return `${context} Generate one visual path using <ol> with three <li> entries, in input order. Each entry must use its .topic in <strong> and its .summary in <p>, e.g. <li><strong>{{1.topic}}</strong><p>{{1.summary}}</p></li>. Do not add a separate HTML summary or additional lists.`;
+}
+
 function architectureInstructions(mode, intent) {
   const condition = intent === "ownership"
     ? "The question requires controlling execution order in code. Select the matching agent."
@@ -199,8 +212,11 @@ function architectureInstructions(mode, intent) {
 
 export function requestForModel(mode, model, question, candidates, context) {
   const intent = architectureQuestion(question, candidates);
+  const overview = overviewQuestion(question, candidates);
   const schema = intent
     ? architectureSchemas[mode]
+    : overview && mode === "controlled"
+      ? object({ answer: text, component: choices(["comparison"]), refs })
     : mode === "controlled" && candidates.length === 1
       ? object({ answer: text, component: choices(["cards"]), refs })
       : schemas[mode];
@@ -212,19 +228,20 @@ export function requestForModel(mode, model, question, candidates, context) {
       "Mention measurements only when the question asks for them or they are essential to the answer. Preserve the exact number and unit spelling as written in the evidence. Never convert, round, translate or abbreviate a measurement (for example, '250 millicores' must not become '250m'). If you cannot preserve it exactly, omit it.",
       "If these candidates do not answer the question, explain insufficient evidence and return an empty refs/blocks/markup field.",
       intent ? architectureInstructions(mode, intent)
-        : instructions[mode],
+        : overview ? `${instructions[mode]} ${overviewInstructions(mode)}` : instructions[mode],
     ].join(" "),
     input: JSON.stringify({
       question,
       ...(context && candidates.some((note) => note.continued) ? { previousQuestion: context.question } : {}),
       ...(intent ? { options: architectureChoices } : {}),
-      notes: candidates.map(({ id, code, title, summary, highlight, passages, overview, flow, lanes }) => ({
+      notes: candidates.map(({ id, code, title, summary, highlight, passages, overview: introduction, flow, lanes }) => ({
         id, code, title, summary, highlight,
-        ...(overview && !passages.includes(overview) ? { overview: overview.text } : {}),
+        ...(overview ? { topic: overviewTopics[code] } : {}),
+        ...(introduction && !passages.includes(introduction) ? { overview: introduction.text } : {}),
         ...(mode === "open" && !intent ? {
-          detail: passages[0]?.text || overview?.text || "",
+          detail: passages[0]?.text || introduction?.text || "",
           ...(flow ? { step1: flow[0], step2: flow[1], step3: flow[2] } : {}),
-          ...lanes,
+          ...(!overview ? lanes : {}),
         } : {
           passages: passages.map(({ title, text }) => ({ title, text })),
         }),
@@ -254,7 +271,7 @@ function openView(markup, lookup) {
     allowedAttributes: {},
     disallowedTagsMode: "completelyDiscard",
     textFilter(value) {
-      const placeholders = /\{\{(\d+)\.(title|summary|code|highlight|detail|step[1-3]|diy|diyWork|auto|autoWork|shared)\}\}/g;
+      const placeholders = /\{\{(\d+)\.(title|summary|code|highlight|detail|topic|step[1-3]|diy|diyWork|auto|autoWork|shared)\}\}/g;
       if (value.replace(placeholders, "").trim()) throw invalid();
       return value.replace(placeholders, (_, rawId, field) => {
         const id = Number(rawId);
@@ -262,7 +279,8 @@ function openView(markup, lookup) {
         if (!item) throw invalid();
         ids.add(id);
         if (field === "summary") summaries.add(id);
-        const content = field === "detail" ? item.passages[0]?.text || item.overview?.text
+        const content = field === "topic" ? overviewTopics[item.code]
+          : field === "detail" ? item.passages[0]?.text || item.overview?.text
           : field.startsWith("step") ? item.flow?.[Number(field.at(-1)) - 1] : item[field] ?? item.lanes?.[field];
         if (!content) throw invalid();
         return content.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -286,7 +304,7 @@ function followupsFor(sources, question) {
   const suggestions = [
     { label: `${first} 읽기 카드`, question: `${first} 노트의 핵심을 카드로 정리해 줘`, mode: "controlled" },
     sources.length > 1
-      ? { label: "두 노트의 차이 이어보기", question: "이 두 노트의 핵심 차이를 읽기 가이드로 정리해 줘", mode: "declarative" }
+      ? { label: "노트의 차이 이어보기", question: "이 노트들의 차이를 읽기 가이드로 정리해 줘", mode: "declarative" }
       : { label: "핵심 포인트 이어보기", question: "이 노트의 핵심 포인트를 읽기 가이드로 정리해 줘", mode: "declarative" },
     { label: "출처를 펼쳐 보기", question: "이 노트에서 확인할 수 있는 내용을 접이식 화면으로 구성해 줘", mode: "open" },
   ];
@@ -360,6 +378,11 @@ export function sampleDraft(mode, question, notes) {
     if (mode === "declarative") return { ...draft, blocks: intent === "ownership"
       ? ["architect-recommendation", "architect-ownership", "architect-constraint"] : ["architect-comparison", "architect-ownership"] };
     return { ...draft, ...sampleDiagram(intent) };
+  }
+  if (overviewQuestion(question, notes)) {
+    if (mode === "controlled") return { answer, component: "comparison", refs };
+    if (mode === "declarative") return { answer, blocks: [{ kind: "heading", refs: [] }, { kind: "comparison", refs }] };
+    return { answer, markup: `<ol>${refs.map((id) => `<li><strong>{{${id}.topic}}</strong><p>{{${id}.summary}}</p></li>`).join("")}</ol>` };
   }
   if (mode === "controlled") {
     return { answer, component: refs.length > 1 && /비교|compare/i.test(question) ? "comparison" : "cards", refs };

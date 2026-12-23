@@ -437,10 +437,6 @@
       question.maxLength = 500;
       var send = node("button", "보내기", "icn-chat__send");
       send.type = "submit";
-      var example = node("button", "같은 질문으로 비교", "icn-chat__chip");
-      example.type = "button";
-      example.hidden = !config.comparisonQuestion;
-      example.onclick = function () { question.value = config.comparisonQuestion; question.focus(); };
       var compare = node("button", "세 모드 한 번에 실행", "icn-chat__send");
       compare.type = "submit";
       controls.appendChild(compare);
@@ -451,14 +447,16 @@
       (config.starters || []).forEach(function (item) {
         starterChips.appendChild(action({ label: item.question, question: item.question, mode: item.mode }, null, MODES[item.mode][0] + " · "));
       });
-      starter.hidden = !starterChips.childElementCount;
+      starter.hidden = !starterChips.childElementCount && !config.comparisonQuestion && !config.visualExamples?.length;
       starter.appendChild(starterChips);
-      if (config.visualExamples?.length) {
+      if (config.comparisonQuestion || config.visualExamples?.length) {
         var visual = node("div", "", "icn-spectrum__visual-examples");
         var visualChips = node("div", "", "icn-chat__chips");
         visual.append(node("h3", "세 모드 도식 비교"),
-          node("p", "조건을 고르면 같은 질문으로 카드·A2UI·생성 도식을 비교합니다.", "icn-chat__fine"), visualChips);
-        config.visualExamples.forEach(function (item) {
+          node("p", "한 번 눌러 같은 질문의 세 화면을 비교합니다.", "icn-chat__fine"), visualChips);
+        var examples = config.visualExamples || [];
+        if (config.comparisonQuestion) examples = [{ label: "설계·검색·운영 한눈에", question: config.comparisonQuestion }].concat(examples);
+        examples.forEach(function (item) {
           var button = node("button", item.label, "icn-chat__chip");
           button.type = "button";
           button.title = item.question;
@@ -469,7 +467,7 @@
       }
       var row = node("div", "", "icn-chat__row");
       row.append(question, send);
-      form.append(controls, guide, example, row);
+      form.append(controls, guide, row);
       host.append(node("h2", "Generative UI 노트 Agent"),
         node("p", config.sample ? "로컬 샘플 · 실제 모델을 호출하지 않습니다." : "daeungo1 GenUI · Azure AI · 로그인 없이 시작"),
         starter, log, status, form);
@@ -539,7 +537,7 @@
       session.turns.forEach(function (turn) { drawFollowups(turn, drawTurn(turn).entry); });
 
       function lockControls(locked) {
-        compare.disabled = example.disabled = mode.disabled = model.disabled = question.disabled = locked;
+        compare.disabled = mode.disabled = model.disabled = question.disabled = locked;
         host.querySelectorAll(".icn-spectrum__starters button, .icn-spectrum__followups button").forEach(function (button) {
           button.disabled = locked;
         });

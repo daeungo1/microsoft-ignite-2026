@@ -230,6 +230,19 @@ test("the same two architecture questions yield different visuals grounded in th
   draft.nodes[1].column = 8;
   assert.throws(() => resultFor("open", draft, candidates, requirement));
 });
+
+test("the one-click overview is offered only with all three notes and lays out each topic in order", () => {
+  const searchNote = eligibleNotes({
+    BRK300: { t: "Foundry IQ", n: "BRK300-foundry-iq", ds: "Search grounding", pr: "done", sb: ["video"] },
+  })[0];
+  assert.equal(demoQuestions(notes).comparisonQuestion, "");
+  const catalog = [...notes, searchNote];
+  const { comparisonQuestion } = demoQuestions(catalog);
+  const candidates = findNotes(catalog, comparisonQuestion);
+  const result = resultFor("open", sampleDraft("open", comparisonQuestion, candidates), candidates, comparisonQuestion);
+  assert.deepEqual(result.sources.map((note) => note.code), ["BRK243", "BRK300", "BRK249"]);
+  assert.match(result.view.html, /<ol>.*<strong>에이전트 설계<\/strong>.*<strong>근거 검색<\/strong>.*<strong>운영·평가<\/strong>.*<\/ol>/);
+});
 test("open output is sanitized, restricted to known note placeholders, and escaped", () => {
   const sources = findNotes(notes, question);
   sources[0].summary = "A < B & C";

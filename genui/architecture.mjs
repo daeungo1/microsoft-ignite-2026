@@ -1,5 +1,5 @@
-export const openQuestion = "우리 팀에 맞는 Foundry 에이전트를 골라줘.";
-export const controlQuestion = "실행 순서를 코드로 고정해야 한다면 Foundry에서 어떤 에이전트를 선택하나요?";
+export const openQuestion = "어떤 Foundry 에이전트부터 쓰면 좋나요?";
+export const controlQuestion = "실행 순서를 고정하려면 어떤 에이전트가 맞나요?";
 
 export const architectureChoices = [
   { id: "prompt", title: "Prompt agent", criterion: "지침·도구로 충분할 때", team: "지침·도구 정의", platform: "실행 루프 관리" },
@@ -22,8 +22,9 @@ export const diagramLabels = Object.keys(labels);
 export function architectureIntent(question) {
   const normalize = (value) => value?.trim().replace(/[.!?。！？]+$/, "");
   const actual = normalize(question);
-  if (actual === normalize(openQuestion)) return "explore";
-  if (actual === normalize(controlQuestion)) return "ownership";
+  if ([openQuestion, "우리 팀에 맞는 Foundry 에이전트를 골라줘."].some((item) => actual === normalize(item))) return "explore";
+  if ([controlQuestion, "실행 순서를 코드로 고정해야 한다면 Foundry에서 어떤 에이전트를 선택하나요?"]
+    .some((item) => actual === normalize(item))) return "ownership";
   return null;
 }
 
