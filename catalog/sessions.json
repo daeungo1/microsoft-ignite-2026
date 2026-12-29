@@ -32694,6 +32694,43 @@
   "online": false
  },
  {
+  "code": "LTG1292",
+  "title": "Data modernization decision tree for growing businesses",
+  "type": "Lightning Talk",
+  "topics": [
+   "Cloud & AI"
+  ],
+  "tags": [
+   "SMB",
+   "Small Business"
+  ],
+  "level": 200,
+  "audiences": [
+   "Technical Practitioner"
+  ],
+  "industries": [],
+  "delivery": [
+   "In-person"
+  ],
+  "speakers": [
+   "Bob Ward"
+  ],
+  "duration_min": null,
+  "recorded": [
+   "Will not be recorded"
+  ],
+  "url": "https://ignite.microsoft.com/en-US/sessions/LTG1292",
+  "video": "https://medius.microsoft.com/Embed/video-nc/2bc4b778-04ab-4bf4-b0c1-1ad2ea912a16",
+  "transcript": "",
+  "slides": "",
+  "resources": [],
+  "description": "This short session will map out options for migrating and modernizing on-premises SQL Servers, prioritizing cost efficiency, ease of transition, and future readiness. Get tips for assessing your current environment and choose options that are optimal for your business as it grows.",
+  "has_ai_summary": false,
+  "catalog_id": "1787856681905001EjkK",
+  "slots": [],
+  "online": true
+ },
+ {
   "code": "LTG1293",
   "title": "Design serverless architectures for speed, cost efficiency and AI apps",
   "type": "Lightning Talk",
@@ -51596,6 +51633,55 @@
   "online": true
  },
  {
+  "code": "THRSP1080",
+  "title": "Move from AI proof of concepts to enterprise-grade production on Ubuntu",
+  "type": "Theater",
+  "topics": [
+   "Cloud & AI"
+  ],
+  "tags": [
+   "AI",
+   "Resiliency",
+   "Security",
+   "Multicloud",
+   "Multicloud security",
+   "Partner",
+   "Azure Container Apps",
+   "Secure AI",
+   "Get Ready for AI",
+   "Unified SecOps"
+  ],
+  "level": 100,
+  "audiences": [],
+  "industries": [],
+  "delivery": [
+   "In-person"
+  ],
+  "speakers": [
+   "Aaron Whitehouse"
+  ],
+  "duration_min": 25,
+  "recorded": [
+   "Will be recorded"
+  ],
+  "url": "https://ignite.microsoft.com/en-US/sessions/THRSP1080",
+  "video": "https://medius.microsoft.com/Embed/video-nc/2898d920-e65d-4a6e-9744-ff19fd470e26",
+  "transcript": "",
+  "slides": "",
+  "resources": [],
+  "description": "AI stacks are complex, interdependent, and high stakes. Spinning an AI prototype is easy making it enterprise-ready is much more challenging. Many organizations can�t keep track of their dependencies within their AI projects, leading to solutions that fail security checks and break easily. How do you move to a robust, secure AI solution that is built to last? Learn how to architect, secure, and maintain a resilient enterprise-grade AI infrastructure on Ubuntu, without sacrificing speed.",
+  "has_ai_summary": true,
+  "catalog_id": "1787858589207001So7i",
+  "slots": [
+   {
+    "start": "2026-11-18T19:05:00Z",
+    "end": "2026-11-18T19:30:00Z",
+    "location": "Moscone South | The Hub, Theater G"
+   }
+  ],
+  "online": true
+ },
+ {
   "code": "THRSP1081",
   "title": "Build your frontier blueprint to turn AI potential into value",
   "type": "Theater",
@@ -52141,6 +52227,52 @@
     "start": "2026-11-20T01:15:00Z",
     "end": "2026-11-20T01:40:00Z",
     "location": "Moscone South | Level 2, Room 203"
+   }
+  ],
+  "online": true
+ },
+ {
+  "code": "THRSP1095",
+  "title": "Your file estate has a second audience now. Is it ready for Copilot?",
+  "type": "Theater",
+  "topics": [
+   "Copilot"
+  ],
+  "tags": [
+   "Identity and network access",
+   "AI Security",
+   "Data governance",
+   "Azure Container Apps",
+   "Governance",
+   "Microsoft Copilot",
+   "Secure AI"
+  ],
+  "level": 200,
+  "audiences": [],
+  "industries": [],
+  "delivery": [
+   "In-person"
+  ],
+  "speakers": [
+   "Jason Pope"
+  ],
+  "duration_min": 25,
+  "recorded": [
+   "Will be recorded"
+  ],
+  "url": "https://ignite.microsoft.com/en-US/sessions/THRSP1095",
+  "video": "https://medius.microsoft.com/Embed/video-nc/82b15015-9a74-47e6-bf50-54f3c9c30770",
+  "transcript": "",
+  "slides": "",
+  "resources": [],
+  "description": "Copilot and enterprise agents are creating a second audience for your file estate, with different access patterns and governance considerations. Serving that second audience doesn’t require a second copy or a second permission model. See how enterprises on Azure activate one file estate for fast, VPN-less access for people and governed, permission-aware access for AI. Then measure your approach against PSYCHIC, a vendor-neutral framework for understanding what enterprise AI needs from file data.",
+  "has_ai_summary": true,
+  "catalog_id": "1787858592637001SMgf",
+  "slots": [
+   {
+    "start": "2026-11-18T21:40:00Z",
+    "end": "2026-11-18T22:05:00Z",
+    "location": "Moscone South | The Hub, Theater C"
    }
   ],
   "online": true

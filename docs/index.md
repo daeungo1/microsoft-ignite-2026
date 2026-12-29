@@ -90,7 +90,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 <div class="dg-pillar-foot" markdown="1">
 
 <!-- gen:pillar-ambition -->
-<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Copilot">Copilot<small>89</small></a><a href="catalog/?topic=Agentic%20Business%20Applications">Agentic Business Applications<small>86</small></a></p>
+<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Copilot">Copilot<small>90</small></a><a href="catalog/?topic=Agentic%20Business%20Applications">Agentic Business Applications<small>86</small></a></p>
 <!-- /gen:pillar-ambition -->
 
 <p class="dg-pillar-read" markdown="1">발표 글 · [Copilot at Microsoft Ignite](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/) · [Salesforce in Copilot](https://news.microsoft.com/source/2026/11/17/microsoft-and-salesforce-announce-copilotforce-bringing-trusted-customer-context-and-action-into-microsoft-ai-experiences/)</p>
@@ -194,7 +194,7 @@ AI 를 사람 자리에 넣는 것이 아니라, 사람의 의도와 판단이 �
 <div class="dg-pillar-foot" markdown="1">
 
 <!-- gen:pillar-infra -->
-<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Cloud%20%26%20AI">Cloud &amp; AI<small>187</small></a><a href="catalog/?topic=Data">Data<small>72</small></a></p>
+<p class="dg-pillar-topics"><span>이 영역의 세션</span><a href="catalog/?topic=Cloud%20%26%20AI">Cloud &amp; AI<small>189</small></a><a href="catalog/?topic=Data">Data<small>72</small></a></p>
 <!-- /gen:pillar-infra -->
 
 <p class="dg-pillar-read" markdown="1">발표 글 · [Cobalt 200 VMs GA](https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/) · [Azure HorizonDB GA](https://techcommunity.microsoft.com/blog/adforpostgresql/horizondb-postgresql-for-enterprises-developers-and-agents-on-azure-and-fabric/4573498) · [Azure Catalyst GA](https://techcommunity.microsoft.com/blog/azuremigrationblog/azure-catalyst-one-connected-agent-led-modernization-experience-across-apps-data/4573988) · [AKS](https://techcommunity.microsoft.com/blog/appsonazureblog/run-models-and-agents-on-your-own-kubernetes-clusters-aks-at-microsoft-ignite-20/4573912)</p>
